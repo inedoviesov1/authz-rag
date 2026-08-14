@@ -1,0 +1,31 @@
+# derived corpus artifacts: reproducible from data/sources.json
+data/raw/*
+data/normalized/*
+data/index/*
+!**/.gitkeep
+
+# eval cache is never shared
+evals/cache/*
+
+# eval runs: commit milestone runs deliberately, ignore ad hoc ones
+evals/runs/*
+!evals/runs/.gitkeep
+!evals/runs/milestone-*.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# secrets
+.env
+.env.*
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/

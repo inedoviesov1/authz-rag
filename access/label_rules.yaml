@@ -1,0 +1,17 @@
+# Deterministic path-prefix rules. First match wins; last rule is the default.
+# rule_id values land in labels.jsonl as label_source, and in audit log entries.
+rules: []
+#  - rule_id: assets-admin-internal
+#    match: "help/assets/admin/**"
+#    label:
+#      classification: internal
+#      owner_group: platform-eng
+#      region: global
+#      deny_groups: []
+default:
+  rule_id: default-public
+  label:
+    classification: public
+    owner_group: null
+    region: global
+    deny_groups: []

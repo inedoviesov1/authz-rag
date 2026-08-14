@@ -1,0 +1,5 @@
+{"id":"anonymous","clearance":"public","groups":[],"region":"global"}
+{"id":"contractor","clearance":"public","groups":["marketing","contractor"],"region":"global"}
+{"id":"eu-marketing-analyst","clearance":"internal","groups":["marketing"],"region":"eu"}
+{"id":"us-platform-engineer","clearance":"confidential","groups":["platform-eng"],"region":"us"}
+{"id":"global-admin","clearance":"restricted","groups":["marketing","platform-eng","admin"],"region":"global"}

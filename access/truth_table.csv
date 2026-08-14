@@ -1,0 +1,3 @@
+# One row per (principal, label fixture). Fill by hand before writing the PDP.
+# expected_rule_id must name the rule that decides, not just the outcome.
+case_id,principal,classification,owner_group,region,deny_groups,effective_date,expected_allowed,expected_rule_id,note
