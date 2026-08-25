@@ -247,6 +247,92 @@ questions like this can be answered without re-fetching.
 
 ---
 
+## 2026-08-17 — Normalization: flatten, keep marked, or drop admonition bodies?
+
+**Options considered**
+
+- A: Flatten into surrounding prose, dropping the type marker entirely.
+- B: Flatten into prose but keep the type as a text-level label (`Note: ...`,
+  `Caution: ...`).
+- C: Keep as a structured, distinctly-tagged block through chunking.
+- D: Drop admonition content entirely.
+
+**Chosen** B. Sampled several blocks before deciding: `private-folder.md`'s
+NOTE states the `Read`/`Modify` permission prerequisite for creating a private
+folder, and `asset-microservices-configure-and-use.md`'s CAUTION states a hard
+constraint on Firefly app integration. These are exactly the kind of fact a
+`factual_lookup` or `must_mention` golden question could hinge on — losing
+them is a real content cost, not a formatting one. Between A and B, B is
+free: `must_mention` and `citation_correctness` (design §9.2) score on
+substring/source presence, not on whether a sentence was in a blockquote, so
+the label costs nothing measurable while preserving the "this is a caveat"
+signal for anyone reading a citation later.
+
+**Rejected** C, because a structured block type ripples into the chunker and
+citation logic for a signal no current eval metric consumes — pay that cost
+if a future metric needs it, not speculatively. D, because it discards
+measured content with no offsetting benefit.
+
+`[!MORELIKETHIS]` (61 blocks) is a separate, non-blocking call: every sampled
+instance is a bare related-links list, zero prose. Dropped entirely.
+
+**Implementation turned up three admonition types absent from the original
+tally** (876 NOTE + 103 CAUTION + 58 IMPORTANT + 18 TIP + 2 WARNING = 1,057,
+not the 1,059 in `.claude/PLAN.md` — the gap was never reconciled and doesn't
+matter now): `PREREQUISITES` (2, same shape as NOTE — folded into the flatten
+rule), `VIDEO` (10, a single-line embed, not a prose body — dropped like image
+embeds, consistent with design §12's "skip externally hosted images and
+video"), and `BEGINTABS`/`TAB`/`ENDTABS` (1 pair, wrapping code samples in
+`video.md` — not blockquoted, so only the marker lines are dropped and the
+wrapped content passes through unchanged). None of these needed a judgment
+call; they're the same rule already chosen, applied to a shape measurement
+turned up during implementation rather than during planning.
+
+**What would change this** A metric that scores whether an answer correctly
+distinguishes a caveat from a normal statement — at that point B's cheap text
+label stops being enough and C's structured type becomes worth its cost.
+
+---
+
+## 2026-08-17 — Normalization: reconcile the 79 cross-repo documents, or normalize independently?
+
+**Options considered**
+
+- A: Normalize each repo's copy independently; apply no cross-repo
+  reconciliation or deduplication.
+- B: Deduplicate documents that end up textually close after normalization,
+  to save embedding/index cost.
+- C: A, plus compute and store a per-pair divergence signal for reporting.
+
+**Chosen** A. Measured rather than assumed: of 35 documents sharing an exact
+relative path under `help/assets/**` in both repos (the true 79 in the
+`## Open` section below is a broader match, not yet reconciled to this
+narrower measurement), zero are byte-identical and zero have identical bodies
+even after stripping frontmatter. Similarity ranges from 0.09
+(`configure-aem-assets-with-brand-portal.md`) to 0.996
+(`content-fragments-markdown.md`) by `difflib` ratio — even the closest pair
+isn't a true duplicate. `accessibility.md` diverges in `exl-id`, `role`,
+prose wording, and at least one internal link target between versions.
+
+This divergence is not incidental — design §5.1 calls the two repos
+"deliberate...two natural tenants," and §9.1's `version_comparison` (5
+questions) and `version_specific` (4) categories exist specifically to test
+it. §5.3 calls overlapping content "where cross-tenant leaks actually
+happen." B would delete the signal those eval categories are built to
+measure.
+
+**Rejected** B, for the reason above — not a close call given how the design
+already commits to this divergence being load-bearing. C, as scope beyond
+what `normalize.py` needs to do; a per-pair divergence metric is useful input
+to golden-set authoring later, but building it now is speculative until
+someone is actually picking `version_comparison` questions.
+
+**What would change this** Nothing about the normalization step itself. If
+the broader 79-document count needs reconciling against this measurement's
+35, that's a separate, non-blocking follow-up — not a reason to revisit A.
+
+---
+
 ## Open
 
 - Label granularity: document vs chunk (A4)
