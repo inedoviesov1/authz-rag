@@ -12,6 +12,9 @@ evals/runs/*
 !evals/runs/.gitkeep
 !evals/runs/milestone-*.json
 
+# local working state: the plan is scratch, not project history
+.claude/PLAN.md
+
 # python
 __pycache__/
 *.py[cod]

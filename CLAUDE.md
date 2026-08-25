@@ -18,6 +18,12 @@ Authoritative sources, in order:
 - `RESULTS.md` — numbers only, each bound to a corpus SHA, labels SHA, and
   embedding model revision.
 
+Working state lives in `.claude/PLAN.md` — gitignored, not project history.
+**Read it at the start of a session** to see what is next, and keep its
+checkboxes current as work completes. It holds only "what's next"; reasoning
+belongs in `docs/decisions.md` and numbers in `RESULTS.md`. If it disagrees with
+the repository, the repository is right — fix the plan.
+
 ### Milestones
 
 | M | Focus | Shippable artifact |
