@@ -2,6 +2,11 @@
 
 One entry per decision. Written when the decision is made, not retrospectively.
 
+Keep entries tight: each of **Chosen**, **Rejected**, and **What would change
+this** is 1–3 sentences. State the reason, not the argument for the reason.
+Measured numbers and section references earn their place; restatement and
+hedging do not.
+
 Template:
 
 ## <date> — <question>
@@ -333,6 +338,117 @@ the broader 79-document count needs reconciling against this measurement's
 
 ---
 
+## 2026-08-26 — Corpus scope: keep Assets-only, or expand to other AEM product areas?
+
+**Options considered**
+
+- A: Keep the pinned 276-document Assets corpus (`help/assets/**`, both repos).
+- B: Expand to Assets + Forms + Sites + Dynamic Media across both repos.
+
+**Chosen** A. The Assets corpus already carries every signal the access model
+needs: both the `entitlement` dimension (Assets base / Dynamic Media / Content
+Fragments) and the `tenant` partition (6.5 / Cloud Service) are derivable from
+it without adding a single document. It also splits evenly across the two
+tenants — 150 onprem / 126 saas — so neither version dominates the eval.
+Expanding buys no signal the three in-corpus entitlements don't already give.
+
+**Rejected** B. It adds volume without value. The measured expansion is 1,621
+documents against the current 276, and it is badly skewed - Forms alone is 725,
+of which 627 sit in 6.5, which would swamp every aggregate. It also fails to
+expand cleanly across tenants: Forms and Sites were restructured between 6.5
+and Cloud Service, so they share almost no exact paths and add little to the
+cross-tenant leak surface. And no new access signal comes with the extra
+pages — the same gates apply — so the cost is all volume, no eval value.
+
+**What would change this** An eval category or demo that genuinely needs more
+than one product license in play —- cross-product breadth the three Assets
+entitlements cannot supply. Absent that, the extra corpus is pure cost.
+
+---
+
+## 2026-08-26 — The access dimension: synthetic region, or in-corpus product entitlement?
+
+**Options considered**
+
+- A: `region` (`us` / `eu` / `global`), assigned synthetically by path prefix.
+- B: Three in-corpus entitlements — Assets (base), Dynamic Media (add-on
+  within Assets), Content Fragments (a Sites-license feature) — assigned by
+  path and corroborated by the `solution` frontmatter.
+
+**Chosen** B. Grounded: entitlement is a real access control, derived from path
++ `solution` with no invented assignment. And it yields a real cross-product
+leak — Content Fragments are a Sites license (not Assets), so an Assets-but-not-
+Sites principal must not retrieve them, tested inside an Assets corpus.
+
+**Rejected** A. `region` is synthetic — no corpus signal to anchor it, so the
+assignment rules have no honest basis. The privacy/GDPR anchor died on
+measurement: 1 privacy doc in scope, the other 192 outside `help/assets/`.
+Corpus expansion for licensing also rejected — see the corpus-scope entry.
+
+**What would change this** A real residency/sovereignty signal in the corpus, or
+no grounded alternative. Neither holds — entitlement does region's useful work.
+
+_Evidence:_ entitlement matrix over the 276 docs — Assets base 196 (71%),
+Dynamic Media 55 (20%, saas-only), Content Fragments 25 (9%). CF's 9% is the
+narrow selective predicate the filtered-ANN lesson (B2) needs. Region's jobs
+reassign cleanly: selectivity to entitlement, residency narrative dropped.
+
+---
+
+## 2026-08-26 — Tenant modelling: hard partition, or need-to-know via owner_group? (A1, B3, G2)
+
+**Options considered**
+
+- A: Hard partition — `tenant ∈ {onprem, saas}` from the source repo (6.5 =
+  onprem, Cloud Service = saas), enforced by its own PDP rule.
+- B: Model tenant through `owner_group` — cross-tenant leakage reduces to
+  need-to-know.
+- C: Partition only at the retrieval/index layer, not in the label at all.
+
+**Chosen** A. Grounded and real — tenant is the source repo, no judgment
+needed. It gets its own PDP rule, so a cross-tenant leak is named in the audit
+log. And the 35 overlapping documents are a natural leak surface.
+
+**Rejected** B: tenant would need a synthetic group with no obvious assignment
+rule, when the repo is a direct signal. C: the PDP could not name a tenant
+denial with a `rule_id` — guts the audit trail.
+
+**What would change this** The two doc sets stop being cleanly repo-separable,
+or a principal needs per-document rather than per-tenant scoping.
+
+_Evidence:_ 150 onprem / 126 saas; 35 documents share an exact path in both
+repos, none byte-identical (difflib 0.09–0.996) — the cross-tenant leak
+surface. Escape hatch lives on the principal (a set of tenants; global-admin
+holds both), since no document is shared across tenants.
+
+---
+
+## 2026-08-26 — Keep owner_group as a distinct need-to-know dimension, or drop it?
+
+**Options considered**
+
+- A: Keep `owner_group` (team-based need-to-know, e.g. platform-eng) alongside
+  `entitlement`.
+- B: Drop `owner_group`; `entitlement` carries need-to-know.
+
+**Chosen** B. `owner_group` has no corpus anchor — the same problem as region.
+`entitlement` is a grounded need-to-know axis that replaces it. Org-level team
+need-to-know is narrated as a production extension, not built.
+
+**Rejected** A. A second, synthetic need-to-know axis with nothing in a
+product-docs corpus to bite on — redundant with `entitlement`.
+
+**What would change this** The corpus gains team-internal content that is not
+product-differentiated; then commercial entitlement and organizational need-to-
+know become genuinely distinct axes.
+
+_Note:_ the `contractor` persona is unaffected — its "allowed, then denied by
+exception" lesson rides on `deny_groups`, not `owner_group`. Result: five gates
+(classification, entitlement, tenant, deny_groups, effective_date), two of them
+grounded (entitlement, tenant).
+
+---
+
 ## Open
 
 - Label granularity: document vs chunk (A4)
@@ -340,10 +456,12 @@ the broader 79-document count needs reconciling against this measurement's
     documents over 8,000). A single whole-document label is a far coarser claim
     on `video.md` at 12,915 words — 25 to 50 chunks — than on
     `dhtml-viewer-endoflifefaqs.md` at 28 words.
-- Tenant as hard partition vs need-to-know via owner_group (A1, B3, G2)
-  - Measured: 79 of 276 documents (29%) exist in both repositories with
-    divergent content. The cross-tenant surface is large enough to be
-    load-bearing rather than theoretical.
+- PDP precedence: where `tenant` and `entitlement` sit in the rule order
+  - The dimensions are decided (see the 2026-08-26 entries); their *position*
+    in the deny-first precedence chain is not. Determines, for a doc denied on
+    two axes at once, which `rule_id` the audit log reports. The truth-table
+    fixture where a saas principal hits an onprem Content-Fragments doc pins
+    this down — both tenant and entitlement would deny; precedence decides which.
 - Refusal policy: existence disclosure vs false denial (C1)
 - Filtering strategy under selective predicates (B1, B2)
 - Judge model and rubric, with calibration results (E2)

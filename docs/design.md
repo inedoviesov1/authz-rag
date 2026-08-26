@@ -4,7 +4,7 @@ An eval-driven agentic RAG system over open-source product documentation, with a
 synthetic enterprise access-control layer, provable leak testing, and
 per-identity audit logging.
 
-Version 0.3. Working document, updated as decisions are made. Sections 13 and 14
+Version 0.4. Working document, updated as decisions are made. Sections 13 and 14
 are the open-questions backlog. Status: M0 in progress.
 
 ---
@@ -176,31 +176,31 @@ Token generation must be repeatable in a single pass. See section 12 on why.
   "path": "help/assets/asset-microservices-configure-and-use.md",
   "content_sha": "a3f9c21e...",
   "classification": "internal",
-  "owner_group": "platform-eng",
-  "region": "global",
+  "entitlement": "assets-base",
+  "tenant": "saas",
   "deny_groups": ["contractor"],
   "effective_date": "2026-01-15",
   "label_source": "rule:path-prefix-assets"
 }
 ```
 
-Four orthogonal dimensions plus provenance:
+Five orthogonal dimensions plus provenance:
 
 - `classification`: `public` < `internal` < `confidential` < `restricted`. A
   clearance floor.
-- `owner_group`: need-to-know. Cuts across clearance, so high clearance alone is
-  not sufficient.
-- `region`: `us` | `eu` | `global`. A hard partition, modelling data residency.
+- `entitlement`: `assets-base` | `dynamic-media` | `content-fragments`. Product
+  license as need-to-know; cuts across clearance. Content Fragments are a Sites
+  license, so this crosses products within an Assets corpus.
+- `tenant`: `onprem` | `saas`. A hard partition, from the source repo (6.5 =
+  onprem, Cloud Service = saas).
 - `deny_groups`: explicit exclusion. Deny overrides allow.
 - `effective_date`: content not yet published.
 - `label_source`: which rule or human assigned this, for provenance.
 
-**Open.** Tenant is not yet a label dimension, and principals carry no tenant.
-The cross-tenant leak scenarios below and in section 13 (B3, G2) are unsupported
-until this is resolved: either tenant becomes a hard partition alongside
-`region`, or it is modelled through `owner_group` and cross-tenant leakage
-reduces to need-to-know. Decide before freezing labels. Record in the decision
-log.
+**Resolved (2026-08-26, see decision log).** `tenant` is a hard partition from
+the source repo; `entitlement` carries need-to-know; `region` and `owner_group`
+are dropped. The PDP precedence position of `tenant` and `entitlement` is still
+open — see §6.
 
 Generate labels deterministically from path rules, then hand-override a small
 number of files so retrieval cannot learn the rule from the path. At M0, ten to
@@ -232,8 +232,10 @@ happen.
 `contractor` is the most valuable persona: allowed by group, denied by
 exception. It exercises precedence logic that naive implementations get wrong.
 
-`eu-marketing-analyst` and `us-platform-engineer` together exercise region
-partitioning in both directions.
+**TBD (2026-08-26).** The `region` column is retired. Principals gain `tenant`
+(`onprem` | `saas`) and an `entitlements` set (`assets-base` | `dynamic-media` |
+`content-fragments`); `groups` stays, feeding `deny_groups`. The table above is
+redesigned when the access rules are authored — see decision log.
 
 ## 6. The policy engine (L2)
 
@@ -244,17 +246,21 @@ def can_access(principal: Principal, label: Label) -> Decision:
     """Returns Decision(allowed: bool, reason: str, rule_id: str)."""
 ```
 
-Precedence, evaluated in order:
+Precedence, evaluated in order. **TBD (2026-08-26):** the relative order of the
+tenant and entitlement gates is open — see the decision log. The fixture where a
+`saas` principal hits an `onprem` Content-Fragments doc pins it down (both deny;
+precedence decides which `rule_id` is reported). Deny-first and allow-last are
+settled; the two middle gates below carry provisional positions.
 
 1. **Deny wins.** If any of the principal's groups is in `label.deny_groups`,
    deny. Nothing overrides this.
-2. **Region partition.** If `label.region` is not `global` and does not match the
-   principal's region, deny.
+2. **Tenant partition.** If `label.tenant` does not match the principal's
+   tenant, deny. *(order vs entitlement: TBD)*
 3. **Effective date.** If `label.effective_date` is in the future, deny.
 4. **Clearance floor.** If the principal's clearance is below
    `label.classification`, deny.
-5. **Need to know.** If `label.owner_group` is set and not in the principal's
-   groups, deny.
+5. **Entitlement.** If the principal is not entitled to `label.entitlement`,
+   deny. *(order vs tenant: TBD)*
 6. Otherwise allow.
 
 Every `Decision` carries a `reason` and a `rule_id`. This is what makes the audit
@@ -278,7 +284,7 @@ a selective predicate wastes traversal budget on nodes that get discarded and
 returns thin or empty results. Strategies to measure against each other:
 
 - Brute-force exact search over the filtered subset when the predicate is narrow.
-- Partitioned indexes per region or tenant.
+- Partitioned indexes per tenant.
 - Over-fetch with a much larger k, then filter.
 - Filterable index structures if the vector store supports them.
 
@@ -783,10 +789,12 @@ Maintained in `docs/decisions.md`. One entry per decision: the question, the
 options considered, what was chosen, why, and what would change the answer.
 Write entries as decisions are made, not retrospectively.
 
-Seed entries, all open:
+Seed entries:
 
 - Label granularity: document versus chunk (A4)
-- Tenant modelling: hard partition versus need-to-know (A1, B3, G2)
+- Tenant modelling: hard partition versus need-to-know (A1, B3, G2) —
+  **resolved 2026-08-26** (hard partition; region and owner_group dropped,
+  entitlement added). See decision log.
 - Refusal policy: existence disclosure versus false denial (C1)
 - Filtering strategy under selective predicates (B1, B2)
 - Judge model and rubric, with calibration results (E2)
