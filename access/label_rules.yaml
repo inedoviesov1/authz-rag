@@ -1,17 +1,130 @@
-# Deterministic path-prefix rules. First match wins; last rule is the default.
-# rule_id values land in labels.jsonl as label_source, and in audit log entries.
-rules: []
-#  - rule_id: assets-admin-internal
-#    match: "help/assets/admin/**"
-#    label:
-#      classification: internal
-#      owner_group: platform-eng
-#      region: global
-#      deny_groups: []
-default:
-  rule_id: default-public
-  label:
-    classification: public
-    owner_group: null
-    region: global
-    deny_groups: []
+# Label rules. One first-match-wins list per gate; each gate is independent.
+# Every rule carries a rule_id - including defaults, because a default is a
+# decision too. rule_ids land in labels.jsonl as label_source.
+#
+# Gates and legal values (docs/design.md §5.3):
+#   classification  public < internal < confidential < restricted   (ordered floor)
+#   entitlement     assets-base | dynamic-media | content-fragments
+#   tenant          onprem | saas
+#   deny_groups     list of group names from access/principals.jsonl
+#   effective_date  ISO date, or null meaning already effective
+
+# --- tenant -----------------------------------------------------------------
+# Mechanical, not a rule list: tenant is the source repo. No default - a
+# document whose repo is unknown must fail the build, not get one assigned.
+tenant:
+  from: repo
+  map:
+    aem-65: onprem
+    aem-cloud-service: saas
+
+# --- entitlement ------------------------------------------------------------
+entitlement:
+  rules:
+    - rule_id: ent-cf-dir
+      match: "help/assets/content-fragments/**"
+      value: content-fragments
+
+    # 6.5 keeps this one Content Fragments page at a flat path.
+    - rule_id: ent-cf-flat
+      tenant: onprem
+      basenames:
+        - assets-api-content-fragments.md
+      value: content-fragments
+
+    - rule_id: ent-dm-dir
+      match: "help/assets/dynamic-media/**"
+      value: dynamic-media
+
+    # 6.5 has no dynamic-media/ directory; these pages are flat. List
+    # transcribed from the published 6.5 TOC - the pages Adobe groups under
+    # /content/assets/dynamic/. Retrieved 2026-08-27.
+    # See docs/decisions.md, 2026-08-27. Known blind spot: the TOC lists only
+    # published pages, so previewing-3d-assets.md (hide: true) is absent.
+    - rule_id: ent-dm-onprem
+      tenant: onprem
+      basenames:
+        - 360-video.md
+        - accessibility-dm.md
+        - adding-dynamic-media-assets-to-pages.md
+        - administering-dynamic-media.md
+        - assets-3d.md
+        - best-practices-for-optimizing-the-quality-of-your-images.md
+        - bulk-ingest-migrate.md
+        - carousel-banners.md
+        - client-side-dpr.md
+        - config-dms7.md
+        - config-dynamic.md
+        - custom-pop-ups.md
+        - delivering-dynamic-media-assets.md
+        - dm-general-settings.md
+        - dm-publish-settings.md
+        - dynamic-media.md
+        - dynamic-media-newsletter.md
+        - embed-code.md
+        - hotlink-protection.md
+        - http2.md
+        - image-presets.md
+        - image-profiles.md
+        - image-sets.md
+        - imaging-faq.md
+        - interactive-images.md
+        - interactive-videos.md
+        - invalidate-cdn-cache-dm-classic.md
+        - invalidate-cdn-cache-dynamic-media.md
+        - limitations.md
+        - linking-urls-to-yourwebapplication.md
+        - managing-assets.md
+        - managing-image-presets.md
+        - managing-viewer-presets.md
+        - migrate-from-hybrid-to-dms7.md
+        - mixed-media-sets.md
+        - panoramic-images.md
+        - previewing-assets.md
+        - publishing-dynamicmedia-assets.md
+        - responsive-site.md
+        - s7-video.md
+        - scene7.md
+        - selective-publishing.md
+        - spin-sets.md
+        - tags.md
+        - troubleshoot-dms7.md
+        - using-rulesets-to-transform-urls.md
+        - video.md
+        - video-profiles.md
+        - viewer-presets.md
+        - working-with-selectors.md
+      value: dynamic-media
+
+  # Every document in the pinned corpus is under help/assets/**, so this is the
+  # Assets base case, not a catch-all. If the corpus ever expands past Assets,
+  # this default splits — see docs/decisions.md, 2026-08-26 (corpus scope).
+  default:
+    rule_id: ent-base
+    value: assets-base
+
+# --- classification ---------------------------------------------------------
+# `role:` frontmatter as a clearance proxy. Audience is real Adobe metadata,
+# but confidentiality semantics are assigned — see docs/decisions.md.
+# confidential and restricted never appear on a real document; those rungs
+# live on canaries and access/overrides.jsonl.
+classification:
+  rules:
+    - rule_id: cls-privileged-audience
+      frontmatter:
+        role: [Admin, Developer, Architect]
+      value: internal
+  default:
+    rule_id: cls-public
+    value: public
+
+# --- deny_groups ------------------------------------------------------------
+# No corpus signal. Empty across all 276 documents; canaries and overrides put
+# values here. Vocabulary depends on §5.4 principals, still TBD.
+deny_groups:
+  default: []
+
+# --- effective_date ---------------------------------------------------------
+# No corpus signal. null = already effective. Canaries carry the future dates.
+effective_date:
+  default: null

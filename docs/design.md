@@ -180,7 +180,10 @@ Token generation must be repeatable in a single pass. See section 12 on why.
   "tenant": "saas",
   "deny_groups": ["contractor"],
   "effective_date": "2026-01-15",
-  "label_source": "rule:path-prefix-assets"
+  "label_source": {
+    "entitlement": "ent-base",
+    "classification": "cls-privileged-audience"
+  }
 }
 ```
 
@@ -195,7 +198,12 @@ Five orthogonal dimensions plus provenance:
   onprem, Cloud Service = saas).
 - `deny_groups`: explicit exclusion. Deny overrides allow.
 - `effective_date`: content not yet published.
-- `label_source`: which rule or human assigned this, for provenance.
+- `label_source`: a map from gate to the `rule_id` that decided it, for
+  provenance. Per-gate rather than a single id because `access/label_rules.yaml`
+  runs one first-match-wins list per gate (2026-08-31, see decision log). Only
+  the rule-driven gates appear: `tenant` is mechanical from the source repo, and
+  `deny_groups` and `effective_date` are defaults with no rules. A hand override
+  records `human:<reason>` in place of a `rule_id`.
 
 **Resolved (2026-08-26, see decision log).** `tenant` is a hard partition from
 the source repo; `entitlement` carries need-to-know; `region` and `owner_group`
