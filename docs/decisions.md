@@ -373,10 +373,10 @@ entitlements cannot supply. Absent that, the extra corpus is pure cost.
 - A: `region` (`us` / `eu` / `global`), assigned synthetically by path prefix.
 - B: Three in-corpus entitlements — Assets (base), Dynamic Media (add-on
   within Assets), Content Fragments (a Sites-license feature) — assigned by
-  path and corroborated by the `solution` frontmatter.
+  path.
 
 **Chosen** B. Grounded: entitlement is a real access control, derived from path
-+ `solution` with no invented assignment. And it yields a real cross-product
+with no invented assignment. And it yields a real cross-product
 leak — Content Fragments are a Sites license (not Assets), so an Assets-but-not-
 Sites principal must not retrieve them, tested inside an Assets corpus.
 
@@ -392,6 +392,14 @@ _Evidence:_ entitlement matrix over the 276 docs — Assets base 196 (71%),
 Dynamic Media 55 (20%, saas-only), Content Fragments 25 (9%). CF's 9% is the
 narrow selective predicate the filtered-ANN lesson (B2) needs. Region's jobs
 reassign cleanly: selectivity to entitlement, residency narrative dropped.
+
+_Corrected 2026-08-27:_ this entry originally said the path assignment was
+corroborated by the `solution` frontmatter. It is not. `solution` is absent from
+all 126 Cloud Service documents, and on the 150 6.5 documents it reads
+`Experience Manager, Experience Manager Assets` for everything including the 12
+Content Fragments pages — it discriminates nothing. The claim is struck; the
+choice of B stands on path, unaffected. See the 2026-08-27 entry for the signal
+that does the work on the 6.5 side.
 
 ---
 
@@ -448,6 +456,86 @@ exception" lesson rides on `deny_groups`, not `owner_group`. Result: five gates
 grounded (entitlement, tenant).
 
 ---
+
+## 2026-08-27 — How are the on-prem Dynamic Media documents identified?
+
+The saas repo has a `help/assets/dynamic-media/` directory; 6.5 does not — its
+Dynamic Media pages sit at flat `help/assets/*.md` paths. A path-prefix rule
+therefore labels them `assets-base`.
+
+**Options considered**
+
+- A: Accept it — `dynamic-media` exists on saas only.
+- B: Frontmatter (`topic-tags: dynamic-media`, `products: .../Dynamic-Media-Classic`).
+- C: Basename match against the saas `dynamic-media/` directory.
+- D: The published 6.5 TOC — the pages Adobe lists under
+  `/content/assets/dynamic/` — transcribed into `label_rules.yaml` as a
+  literal list.
+
+**Chosen** D, transcribed rather than fetched. It is complete where the
+heuristics are not, and it is Adobe's own statement of which pages are Dynamic
+Media. Transcribing keeps the rule readable in isolation and adds no network
+source to pin; the corpus commit is already the pin, and a comment carries the
+URL and retrieval date.
+
+**Rejected** A: 44 documents titled *Dynamic Media limitations*, *About managing
+Dynamic Media assets* and so on would carry `assets-base` — contradicted by the
+corpus, and it empties the `(onprem, dynamic-media)` cell, making the
+entitlement testable on one tenant only. B and C: both incomplete (38 and 44
+against D's 50) and both need judgment calls on the residue — the TOC settles
+`http2` and `bulk-ingest-migrate` as Dynamic Media, which neither heuristic did.
+Fetching D was rejected because a rule you cannot read without running a builder
+stops being a readable access model.
+
+**What would change this** A corpus whose repo layout matches the published
+information architecture, making the TOC redundant.
+
+_Evidence:_ all 50 TOC slugs match a flat 6.5 file — no misses, no ambiguity
+(no saas basename appears both flat and under `dynamic-media/`). Result is
+near-symmetric: 50 onprem DM against 55 saas. Two edge cases:
+`dm-alias-account` is Dynamic Media but hangs off another TOC branch;
+`previewing-3d-assets` carries `hide: true`. All 39 `hide: true` documents are
+absent from the TOC, so the TOC enumerates *published* pages and its blind spot
+is exactly the hidden set — one document wide here. That also confirms
+`hide: true` as a real publication signal, checked against the live site.
+
+_Caveat:_ the transcribed submenu is one branch. `dm-alias-account`'s absence
+suggests Dynamic Media content hangs off siblings too, so 50 is a floor.
+
+_Provenance note:_ this signal is grounded but not in-repo, unlike `tenant`
+(source repo) and Content Fragments (directory). It is Adobe's published IA for
+the same pinned version — better evidence of product grouping than the repo's
+flat layout, which is a publishing artifact, not a statement about licensing.
+
+---
+
+## 2026-08-31 — What grounds `classification`, the one gate with no confidentiality signal in the corpus?
+
+**Options considered**
+
+- A: `role:` frontmatter (267 documents) — Admin/Developer/Architect →
+  `internal`, otherwise `public`.
+- B: `hide: true` (39 documents).
+- C: Synthetic assignment by path or topic.
+- D: No rule — corpus uniformly `public`, higher rungs only on canaries.
+
+**Chosen** A, with `confidential` and `restricted` never on a real Adobe page —
+those rungs live on canaries and `access/overrides.jsonl`. It is derived from
+real metadata with assigned semantics, not invented assignment, which is what
+`region` was rejected for.
+
+**Rejected** B: all 39 are on-prem, so it is a second tenant gate under another
+name. C: the `region` defect exactly. D: the clearance ladder would never meet
+real content.
+
+**What would change this** Corpus metadata stating sensitivity directly.
+
+_Evidence:_ 182 `internal` / 94 `public`; `internal` splits 120 on-prem / 62
+saas — no correlation with `tenant`, which is what disqualified B. `Leader`
+excluded: only 2 documents carry it without Admin/Developer/Architect.
+
+_Gap:_ 9 saas documents have no `role:` and fall to `public` by absence. The
+three admin-facing ones are corrected in `access/overrides.jsonl`.
 
 ## Open
 
