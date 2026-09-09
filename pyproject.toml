@@ -3,7 +3,7 @@ name = "authz-rag"
 version = "0.1.0"
 description = "Identity-aware retrieval over versioned documentation, with provable non-leakage."
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["pyyaml>=6"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]

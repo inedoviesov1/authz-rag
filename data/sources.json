@@ -23,7 +23,7 @@
       "license_path": "licenses/experience-manager-65.en-LICENSE.md"
     }
   ],
-  "labels_sha": null,
+  "labels_sha": "778095137f02d316bd84e641d5512f541fe986602d77dff6b156058c4a8669d8",
   "embedding_model": {
     "id": "TODO",
     "revision": "TODO"
