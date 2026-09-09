@@ -2,7 +2,6 @@
   "corpus": [
     {
       "id": "aem-cloud-service",
-      "tenant": "TODO",
       "repo": "https://github.com/AdobeDocs/experience-manager-cloud-service.en",
       "commit_sha": "1cd7add7d03f5317fbca9351f66be11cad322ac6",
       "cloned_at": "2026-08-11T06:09:24+00:00",
@@ -13,7 +12,6 @@
     },
     {
       "id": "aem-65",
-      "tenant": "TODO",
       "repo": "https://github.com/AdobeDocs/experience-manager-65.en",
       "commit_sha": "5cde81fcbc80fb558298068076cf775f87553c28",
       "cloned_at": "2026-08-11T06:09:29+00:00",

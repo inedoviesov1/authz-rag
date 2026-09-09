@@ -36,7 +36,7 @@ import json
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -225,7 +225,7 @@ def copy_license(dest: Path, license_path: str, repo_url: str) -> None:
 
 def utc_now() -> str:
     """Current UTC time as an ISO 8601 string, seconds precision."""
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return datetime.now(UTC).replace(microsecond=0).isoformat()
 
 
 def fetch_entry(entry: dict[str, Any], *, repin: bool) -> bool:

@@ -26,9 +26,10 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from authz_rag.corpus.frontmatter import split_frontmatter
 
@@ -161,7 +162,9 @@ def report(entries: list[ManifestEntry], skipped: Counter[str]) -> None:
 
 def main() -> int:
     sources = load_sources()
-    unpinned = [s["id"] for s in sources["corpus"] if s.get("commit_sha") in (None, "", "TODO")]
+    unpinned = [
+        s["id"] for s in sources["corpus"] if s.get("commit_sha") in (None, "", "TODO")
+    ]
     if unpinned:
         raise SystemExit(
             f"unpinned corpus entries: {', '.join(unpinned)}. "
