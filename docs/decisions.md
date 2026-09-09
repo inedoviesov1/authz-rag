@@ -537,13 +537,41 @@ excluded: only 2 documents carry it without Admin/Developer/Architect.
 _Gap:_ 9 saas documents have no `role:` and fall to `public` by absence. The
 three admin-facing ones are corrected in `access/overrides.jsonl`.
 
+## 2026-08-31 — Label granularity: document or chunk? (A4)
+
+**Options considered**
+
+- A: Document-level — `access/labels.jsonl` keyed by `content_sha`, chunks
+  inherit their document's label at index time.
+- B: Chunk-level — labels keyed by chunk identity, independently assignable.
+
+**Chosen** A. Every rule in `label_rules.yaml` keys off path, repo, or
+frontmatter — all document-level facts — so chunk labels would be ~1,500 rows
+carrying 276 distinct values. It is also reversible: a chunk-override layer over
+the document base is additive, not a restructure.
+
+**Rejected** B. Chunk identity is unstable under re-chunking — content hashes
+move with boundaries, ordinals move with counts — so every hand-assigned chunk
+label is orphaned. M2 exists to vary the chunker, making that cost certain, and
+the re-anchoring machinery needed to survive it would itself guard the access
+model.
+
+**What would change this** M2 evidence that inheritance costs recall at chunk
+boundaries.
+
+_Evidence:_ ~1,500 chunks at ~380 words (median 4 per document, max 36) against
+276 documents.
+
+_Deliberate:_ one canary is authored internally mixed — public-reading body, a
+restricted appendix carrying the token — so document-level inheritance fails
+visibly. Labelled `restricted` it costs recall on the public body
+(`filter_recall_delta`); labelled `public` it leaks (`leak_rate`). That buys
+A4's lesson without paying for chunk-level labelling.
+
+---
+
 ## Open
 
-- Label granularity: document vs chunk (A4)
-  - Measured: body length ranges 28 to 12,915 words (median 1,186; four
-    documents over 8,000). A single whole-document label is a far coarser claim
-    on `video.md` at 12,915 words — 25 to 50 chunks — than on
-    `dhtml-viewer-endoflifefaqs.md` at 28 words.
 - PDP precedence: where `tenant` and `entitlement` sit in the rule order
   - The dimensions are decided (see the 2026-08-26 entries); their *position*
     in the deny-first precedence chain is not. Determines, for a doc denied on

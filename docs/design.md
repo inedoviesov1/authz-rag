@@ -799,7 +799,8 @@ Write entries as decisions are made, not retrospectively.
 
 Seed entries:
 
-- Label granularity: document versus chunk (A4)
+- Label granularity: document versus chunk (A4) — **resolved 2026-08-31**
+  (document-level; chunk-level deferred to M2 behind evidence). See decision log.
 - Tenant modelling: hard partition versus need-to-know (A1, B3, G2) —
   **resolved 2026-08-26** (hard partition; region and owner_group dropped,
   entitlement added). See decision log.
