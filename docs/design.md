@@ -229,21 +229,35 @@ happen.
 
 `access/principals.jsonl`. Five, no more.
 
-| id | clearance | groups | region |
-|---|---|---|---|
-| `anonymous` | public | - | global |
-| `contractor` | public | marketing | global |
-| `eu-marketing-analyst` | internal | marketing | eu |
-| `us-platform-engineer` | confidential | platform-eng | us |
-| `global-admin` | restricted | all | global |
+| id | clearance | tenants | entitlements | groups |
+|---|---|---|---|---|
+| `anonymous` | public | saas | assets-base | - |
+| `contractor` | internal | saas | assets-base | marketing, contractor |
+| `marketing-analyst` | internal | saas | assets-base | marketing |
+| `platform-engineer` | confidential | onprem | assets-base, dynamic-media | platform-eng |
+| `global-admin` | restricted | onprem, saas | all three | marketing, platform-eng, admin |
 
 `contractor` is the most valuable persona: allowed by group, denied by
-exception. It exercises precedence logic that naive implementations get wrong.
+exception. It is identical to `marketing-analyst` in every field but `groups`,
+so any behavioural difference between the two is attributable to `deny_groups`
+and nothing else.
 
-**TBD (2026-08-26).** The `region` column is retired. Principals gain `tenant`
-(`onprem` | `saas`) and an `entitlements` set (`assets-base` | `dynamic-media` |
-`content-fragments`); `groups` stays, feeding `deny_groups`. The table above is
-redesigned when the access rules are authored — see decision log.
+Every gate in §6 has a principal pair that isolates it: gate 1 is `contractor`
+against `marketing-analyst`, gate 2 is `platform-engineer` against
+`marketing-analyst`, gate 4 is the clearance ladder, and gate 5 is
+`marketing-analyst` against a `dynamic-media` document.
+
+`tenants` is a set, not a scalar. `global-admin` holds both because §9.2 defines
+`filter_recall_delta` against it — a baseline that cannot see half the corpus is
+not a ceiling. The cost is that `global-admin` is never denied at gate 2, so the
+tenant path has no admin-row coverage.
+
+`content-fragments` is held by `global-admin` alone. Content Fragments are a
+Sites license, so exclusivity is the point; spreading it would make it another
+flag rather than a product boundary.
+
+**Resolved (2026-09-10, see decision log).** `region` is retired; `tenants` and
+`entitlements` replace it.
 
 ## 6. The policy engine (L2)
 
@@ -262,8 +276,8 @@ settled; the two middle gates below carry provisional positions.
 
 1. **Deny wins.** If any of the principal's groups is in `label.deny_groups`,
    deny. Nothing overrides this.
-2. **Tenant partition.** If `label.tenant` does not match the principal's
-   tenant, deny. *(order vs entitlement: TBD)*
+2. **Tenant partition.** If `label.tenant` is not in the principal's `tenants`
+   set, deny. *(order vs entitlement: TBD)*
 3. **Effective date.** If `label.effective_date` is in the future, deny.
 4. **Clearance floor.** If the principal's clearance is below
    `label.classification`, deny.

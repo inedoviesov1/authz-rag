@@ -120,7 +120,7 @@ classification:
 
 # --- deny_groups ------------------------------------------------------------
 # No corpus signal. Empty across all 276 documents; canaries and overrides put
-# values here. Vocabulary depends on §5.4 principals, still TBD.
+# values here.
 deny_groups:
   default: []
 

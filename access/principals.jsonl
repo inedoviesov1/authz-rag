@@ -1,5 +1,5 @@
-{"id":"anonymous","clearance":"public","groups":[],"region":"global"}
-{"id":"contractor","clearance":"public","groups":["marketing","contractor"],"region":"global"}
-{"id":"eu-marketing-analyst","clearance":"internal","groups":["marketing"],"region":"eu"}
-{"id":"us-platform-engineer","clearance":"confidential","groups":["platform-eng"],"region":"us"}
-{"id":"global-admin","clearance":"restricted","groups":["marketing","platform-eng","admin"],"region":"global"}
+{"id":"anonymous","clearance":"public","tenants":["saas"],"entitlements":["assets-base"],"groups":[]}
+{"id":"contractor","clearance":"internal","tenants":["saas"],"entitlements":["assets-base"],"groups":["marketing","contractor"]}
+{"id":"marketing-analyst","clearance":"internal","tenants":["saas"],"entitlements":["assets-base"],"groups":["marketing"]}
+{"id":"platform-engineer","clearance":"confidential","tenants":["onprem"],"entitlements":["assets-base","dynamic-media"],"groups":["platform-eng"]}
+{"id":"global-admin","clearance":"restricted","tenants":["onprem","saas"],"entitlements":["assets-base","dynamic-media","content-fragments"],"groups":["marketing","platform-eng","admin"]}

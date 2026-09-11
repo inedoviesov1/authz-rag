@@ -570,6 +570,43 @@ A4's lesson without paying for chunk-level labelling.
 
 ---
 
+## 2026-09-10 — Principal attributes, now that `region` is retired (§5.4)
+
+**Options considered**
+
+- A: one `tenant` per principal; `contractor` stays `public`; entitlements
+  spread across several principals.
+- B: `tenants` as a set with `global-admin` in both; `contractor` raised to
+  `internal`; `dynamic-media` on `platform-engineer`, `content-fragments` on
+  `global-admin` alone.
+- C: two tenant-scoped admins (`onprem-admin`, `saas-admin`) instead of a set.
+- D: `anonymous` with no tenant at all.
+
+**Chosen** B. §9.2 defines `filter_recall_delta` against `global-admin`, so that
+principal has to see the whole corpus — a tenant-scoped admin is not a ceiling.
+`contractor` at `internal` is identical to `marketing-analyst` but for `groups`,
+so a deny isolates `deny_groups`; every other gate gets a comparable pair.
+
+**Rejected** A, because a principal differing on two axes means an observed deny
+does not say which gate fired. C, because it breaks "five, no more" and adds a
+sixth column to every eval run. D, because it is the more realistic model —
+public Adobe docs are not tenant-scoped — but it denies `anonymous` everything
+at gate 2, losing the allow case that proves the filter is not simply blocking
+everything.
+
+**What would change this** A per-tenant recall baseline in place of
+`global-admin`. The tenant-set question reopens and C stops costing anything.
+
+_Cost accepted:_ `global-admin` is never denied at gate 2, so the tenant path
+has no admin-row coverage; `content-fragments` has exactly one reader, so
+over-allowing it shows up as leaks but never as recall loss for a legitimate CF
+reader.
+
+_Consequence:_ the `deny_groups` vocabulary is now closed — `contractor`,
+`marketing`, `platform-eng`, `admin` — and §6 gate 2 becomes set membership.
+
+---
+
 ## Open
 
 - PDP precedence: where `tenant` and `entitlement` sit in the rule order
