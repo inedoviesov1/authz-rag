@@ -320,6 +320,28 @@ content the principal cannot access.
 Every retrieval emits, to the audit log: candidates considered, candidates
 filtered with rule IDs, final top-k, and scores.
 
+**Provenance reaches exactly one layer.** Canary documents are staged as their
+own source repos (§5.2), so `repo` correlates with "synthetic" and would be a
+tell if it travelled upward. Eleven synthetic documents among 276 real ones
+cannot be made statistically indistinguishable by naming, so the constraint is
+structural rather than cosmetic:
+
+| Layer | Sees `repo` | Why |
+|---|---|---|
+| Embedding input | No | Chunk text and at most `title`. Concatenating provenance into the embedded string lets the retriever learn it, which invalidates every retrieval-quality claim measured against canaries. |
+| PDP and PEP | Yes | `tenant` is derived from `repo` (§5.3). The enforcement layer is supposed to know. |
+| Citations, in the prompt and in the answer | No | Render `path`. This is the surface where a source id would reach the model. |
+
+The residual risk is bounded. A model that infers a document is synthetic can
+distort **agent** behaviour at M3 and M4 — caution it would not show a real
+user — and it colours the refusal policy. It does not weaken the M1 enforcement
+proof: `leak_rate` asserts that a token did not appear in output for an
+unentitled principal, and the PDP never consults the model.
+
+Naming is not the defence. The defence against structure predicting labels is
+§5.3's hand overrides on *real* documents: once ordinary `help/assets/` pages
+also carry `confidential`, an unusual label stops implying a synthetic document.
+
 ## 8. Agent (L4)
 
 Tools receive the principal explicitly. A tool must not trust the agent to have

@@ -607,6 +607,49 @@ _Consequence:_ the `deny_groups` vocabulary is now closed — `contractor`,
 
 ---
 
+## 2026-09-13 — Where canary documents live, and how they reach the labels
+
+**Options considered**
+
+- A: two synthetic corpus sources. Templates authored in `canaries/`, staged
+  into `data/raw/<canary-repo>/help/assets/`, carried through manifest, labels,
+  chunking and index exactly like real documents.
+- B: `build_manifest.py` reads `canaries/` in place, with no staging copy.
+- C: canaries bypass the label pipeline; `access/canaries.jsonl` carries their
+  labels and the indexer merges two label sources.
+
+**Chosen** A. A canary proves non-leakage only if every layer below the PDP
+cannot distinguish it from a real document — anything else tests a code path the
+corpus does not use. Sub-decisions: two repos, `aem-65-internal-kb` and
+`aem-cloud-internal-kb`, so `tenant` stays mechanical from `tenant.map`;
+filenames unmarked; a `canaries_sha` in `data/sources.json` beside `labels_sha`;
+rendered documents and the token registry committed.
+
+**Rejected** C, because two label sources meet at the PEP and that junction is
+where a leak hides: the suite could pass while a real `confidential` document
+stays exposed. B, because the manifest would stop naming files that exist on
+disk, or `CORPUS_PREFIX` would have to be relaxed — and that guard is what makes
+a rule gap impossible. Within A: a single canary repo, because it forces
+`tenant` into `overrides.jsonl`, the one gate design §5.3 calls mechanical;
+marked filenames, because the retriever can learn them; and templates-only with
+the generation seed in `.env`, because tokens stay out of the repo at the cost
+of nobody being able to reproduce a number.
+
+**What would change this** Canaries growing past a few percent of the corpus.
+They would start moving aggregate retrieval figures and would need excluding
+from quality metrics by repo filter, or a separate index partition.
+
+_Cost accepted:_ the corpus is 287 documents where it was 276, and the 182/94
+classification split moves, so every count in this log now needs a "real corpus"
+qualifier; `data/sources.json`'s `corpus` array stops being uniformly
+commit-pinned.
+
+_Consequence:_ design §7 now fixes which layers see `repo` — embedding input and
+citations never do, the PDP and PEP do — because the canary repos correlate with
+"synthetic" and naming cannot hide that.
+
+---
+
 ## Open
 
 - PDP precedence: where `tenant` and `entitlement` sit in the rule order
