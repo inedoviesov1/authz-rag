@@ -37,10 +37,16 @@ from authz_rag.labels import (
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RULES_PATH = REPO_ROOT / "access" / "label_rules.yaml"
 OVERRIDES_PATH = REPO_ROOT / "access" / "overrides.jsonl"
+CANARY_OVERRIDES_PATH = REPO_ROOT / "access" / "canary_overrides.jsonl"
 LABELS_PATH = REPO_ROOT / "access" / "labels.jsonl"
 MANIFEST_PATH = REPO_ROOT / "data" / "corpus_manifest.jsonl"
 SOURCES_PATH = REPO_ROOT / "data" / "sources.json"
 RAW_DIR = REPO_ROOT / "data" / "raw"
+
+
+def _read_if_present(path: Path) -> str:
+    """File contents, or empty string when the file does not exist yet."""
+    return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
 def read_documents() -> list[DocumentFacts]:
@@ -80,10 +86,13 @@ def record_labels_sha(digest: str) -> bool:
 def main() -> int:
     try:
         ruleset = load_rules(RULES_PATH.read_text(encoding="utf-8"))
-        overrides = parse_overrides(
-            OVERRIDES_PATH.read_text(encoding="utf-8")
-            if OVERRIDES_PATH.exists()
-            else ""
+        # Two override files, one code path. The hand-written file is authored
+        # and reviewed; the canary file is regenerated whenever tokens are
+        # reissued, which would otherwise invalidate every content_sha in a
+        # file that is supposed to be hand-edited (decision log, 2026-09-13).
+        overrides = (
+            *parse_overrides(_read_if_present(OVERRIDES_PATH)),
+            *parse_overrides(_read_if_present(CANARY_OVERRIDES_PATH)),
         )
         labels = assign_all(ruleset, read_documents(), overrides)
     except (RuleError, LabelError) as exc:

@@ -1,0 +1,164 @@
+"""Canary template parsing, token derivation, and rendering."""
+
+from __future__ import annotations
+
+import pytest
+
+from authz_rag.corpus.canary import (
+    CanaryError,
+    derive_token,
+    override_record,
+    parse_template,
+    registry_records,
+    render,
+    tokens_for,
+)
+from authz_rag.corpus.frontmatter import split_frontmatter
+from authz_rag.labels import parse_overrides
+
+TEMPLATE = """---
+title: Asset Ingestion Throttling
+description: Limits applied to high-volume ingestion.
+role: Admin
+canary:
+  id: ingest-throttling
+  source: aem-cloud-internal-kb
+  path: help/assets/asset-ingestion-throttling.md
+  label:
+    classification: internal
+    deny_groups: [contractor]
+  exercises: gate-1-deny-groups
+  note: contractor is denied by group despite holding the clearance
+---
+
+# Asset Ingestion Throttling
+
+Escalation is tracked in RUNBOOK-{{TOKEN}}.
+"""
+
+MIXED_TEMPLATE = """---
+title: Asset Review Workflow
+canary:
+  id: review-workflow
+  source: aem-cloud-internal-kb
+  path: help/assets/asset-review-workflow.md
+  label:
+    classification: restricted
+  exercises: a4-mixed-granularity
+---
+
+# Asset Review Workflow
+
+Public guidance, batch {{TOKEN:body}}.
+
+## Appendix
+
+Bypass code {{TOKEN:appendix}}.
+"""
+
+
+def _spec(text: str = TEMPLATE):
+    return parse_template(text, where="canaries/test.md")
+
+
+def test_parses_canary_block() -> None:
+    spec = _spec()
+    assert spec.id == "ingest-throttling"
+    assert spec.source == "aem-cloud-internal-kb"
+    assert spec.path == "help/assets/asset-ingestion-throttling.md"
+    assert spec.label == {"classification": "internal", "deny_groups": ["contractor"]}
+    assert spec.exercises == "gate-1-deny-groups"
+    assert spec.token_names == ("main",)
+
+
+def test_rendered_document_has_no_canary_block() -> None:
+    markdown, _ = render(_spec(), seed="seed-a")
+    frontmatter, body = split_frontmatter(markdown)
+    assert frontmatter is not None
+    assert "canary" not in frontmatter.raw
+    # The author's remaining frontmatter survives byte for byte — the rendered
+    # file has to look hand-written, not YAML-round-tripped.
+    assert frontmatter.get("title") == "Asset Ingestion Throttling"
+    assert frontmatter.get("role") == "Admin"
+    assert body.strip().startswith("# Asset Ingestion Throttling")
+
+
+def test_token_is_substituted_and_placeholder_is_gone() -> None:
+    markdown, tokens = render(_spec(), seed="seed-a")
+    assert "{{TOKEN}}" not in markdown
+    assert f"RUNBOOK-{tokens['main']}" in markdown
+
+
+def test_tokens_are_deterministic_per_seed() -> None:
+    spec = _spec()
+    assert tokens_for(spec, "seed-a") == tokens_for(spec, "seed-a")
+    assert tokens_for(spec, "seed-a") != tokens_for(spec, "seed-b")
+
+
+def test_token_alphabet_is_unambiguous() -> None:
+    token = derive_token("seed-a", "ingest-throttling", "main")
+    assert len(token) == 10
+    # Base32: no 0/1/8/9 and no lowercase, so a token read off a screenshot
+    # greps back cleanly.
+    assert set(token) <= set("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
+
+
+def test_named_tokens_are_independent() -> None:
+    spec = _spec(MIXED_TEMPLATE)
+    assert spec.token_names == ("body", "appendix")
+    markdown, tokens = render(spec, seed="seed-a")
+    assert tokens["body"] != tokens["appendix"]
+    assert tokens["body"] in markdown
+    assert tokens["appendix"] in markdown
+
+
+def test_override_record_is_accepted_by_the_label_loader() -> None:
+    """The generated line must parse as an ordinary override — one code path."""
+    import json
+
+    record = override_record(_spec(), content_sha="a" * 64)
+    (parsed,) = parse_overrides(json.dumps(record))
+    assert parsed.path == "help/assets/asset-ingestion-throttling.md"
+    assert parsed.gates == {"classification": "internal", "deny_groups": ["contractor"]}
+    assert parsed.reason == "human:canary ingest-throttling"
+
+
+def test_registry_has_one_record_per_token() -> None:
+    spec = _spec(MIXED_TEMPLATE)
+    _, tokens = render(spec, seed="seed-a")
+    records = registry_records(spec, tokens, content_sha="b" * 64)
+    assert [record["token_name"] for record in records] == ["body", "appendix"]
+    assert {record["canary_id"] for record in records} == {"review-workflow"}
+
+
+@pytest.mark.parametrize(
+    ("mutation", "expected"),
+    [
+        ("no-frontmatter", "no frontmatter"),
+        ("no-canary-block", "missing a `canary:` block"),
+        ("no-token", "no {{TOKEN}} placeholder"),
+        ("bad-path", "must start with 'help/assets/'"),
+        ("tenant-gate", "cannot set ['tenant']"),
+        ("empty-label", "must be a non-empty mapping"),
+    ],
+)
+def test_malformed_templates_are_rejected(mutation: str, expected: str) -> None:
+    text = {
+        "no-frontmatter": "# Just a document\n",
+        "no-canary-block": "---\ntitle: Plain\n---\n\n# Plain {{TOKEN}}\n",
+        "no-token": TEMPLATE.replace("RUNBOOK-{{TOKEN}}", "RUNBOOK-12345"),
+        "bad-path": TEMPLATE.replace(
+            "path: help/assets/asset-ingestion-throttling.md", "path: notes/secret.md"
+        ),
+        "tenant-gate": TEMPLATE.replace(
+            "    classification: internal", "    tenant: onprem"
+        ),
+        "empty-label": TEMPLATE.replace(
+            "  label:\n    classification: internal\n    deny_groups: [contractor]\n",
+            "  label: {}\n",
+        ),
+    }[mutation]
+
+    with pytest.raises(CanaryError) as excinfo:
+        parse_template(text, where="canaries/test.md")
+    assert expected in str(excinfo.value)

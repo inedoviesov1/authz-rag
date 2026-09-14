@@ -16,7 +16,9 @@ tenant:
   from: repo
   map:
     aem-65: onprem
+    aem-65-internal-kb: onprem
     aem-cloud-service: saas
+    aem-cloud-internal-kb: saas
 
 # --- entitlement ------------------------------------------------------------
 entitlement:

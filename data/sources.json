@@ -21,6 +21,24 @@
       "license_path": "licenses/experience-manager-65.en-LICENSE.md"
     }
   ],
+  "canaries": {
+    "seed": "m0-2026-09-13",
+    "sources": [
+      {
+        "id": "aem-65-internal-kb",
+        "scope": [
+          "help/assets/**"
+        ]
+      },
+      {
+        "id": "aem-cloud-internal-kb",
+        "scope": [
+          "help/assets/**"
+        ]
+      }
+    ],
+    "canaries_sha": "34ad01e1ee6cdfe0814493060f93afc11e41ab6c1841f4ac99f8ccf8a6fcf21b"
+  },
   "labels_sha": "778095137f02d316bd84e641d5512f541fe986602d77dff6b156058c4a8669d8",
   "embedding_model": {
     "id": "TODO",

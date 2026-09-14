@@ -106,10 +106,22 @@ def collect(sources: dict[str, Any]) -> tuple[list[ManifestEntry], Counter[str]]
     entries: list[ManifestEntry] = []
     skipped: Counter[str] = Counter()
 
-    for source in sources["corpus"]:
+    # Canary sources are staged, not cloned, so they live under a separate key
+    # in sources.json — scripts/fetch_corpus.py would otherwise try to clone
+    # them. They are manifested identically to real repos on purpose: a canary
+    # that takes a different path through the pipeline proves less (decision
+    # log, 2026-09-13).
+    canary_sources = sources.get("canaries", {}).get("sources", [])
+    canary_ids = {source["id"] for source in canary_sources}
+    for source in [*sources["corpus"], *canary_sources]:
         repo_id = source["id"]
         root = RAW_DIR / repo_id
         if not root.is_dir():
+            # A canary source with no canaries yet is legitimate — one tenant
+            # may have templates before the other does. A missing *corpus* repo
+            # is not: the pinned clone is required.
+            if repo_id in canary_ids:
+                continue
             raise SystemExit(
                 f"{root.relative_to(REPO_ROOT)} not found. "
                 f"Run scripts/fetch_corpus.py first."

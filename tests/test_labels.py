@@ -87,7 +87,15 @@ def test_glob_escapes_regex_metacharacters() -> None:
 
 def test_loads_the_real_rules_file() -> None:
     ruleset = load_rules(RULES_PATH.read_text(encoding="utf-8"))
-    assert ruleset.tenant_map == {"aem-65": "onprem", "aem-cloud-service": "saas"}
+    # Four sources, two tenants: each real repo and its canary source map to
+    # the same tenant, which is what keeps `tenant` mechanical for canaries
+    # rather than hand-assigned (decision log, 2026-09-13).
+    assert ruleset.tenant_map == {
+        "aem-65": "onprem",
+        "aem-65-internal-kb": "onprem",
+        "aem-cloud-service": "saas",
+        "aem-cloud-internal-kb": "saas",
+    }
     assert "ent-dm-onprem" in ruleset.rule_ids()
 
 
