@@ -169,6 +169,16 @@ inferable from public content produces false leak reports.
 
 Token generation must be repeatable in a single pass. See section 12 on why.
 
+**The chunker must split on headings.** The internally-mixed canary (A4,
+decision log 2026-08-31) carries a public-reading body and a restricted
+appendix, and the comparison it exists to make only holds if the two land in
+different chunks. Its body is shorter than the median chunk, so no token
+placement can guarantee that by distance alone — a heading boundary is what
+guarantees it. A heading-blind chunker produces a chunk spanning both halves,
+which under chunk-level labelling must be restricted, making the body
+unreachable and collapsing the measurement while still looking correct.
+Recheck when M2 varies the chunker.
+
 ### 5.3 Labels
 
 ```json

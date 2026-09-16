@@ -18,6 +18,7 @@ corpus cross-check live in scripts/build_canaries.py.
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import hashlib
 import hmac
 import re
@@ -169,6 +170,14 @@ def parse_template(text: str, *, where: str) -> CanarySpec:
             f"{where}: canary.label cannot set {sorted(unknown)} — "
             f"settable gates are {sorted(_LABEL_GATES)}"
         )
+
+    # PyYAML turns an unquoted 2027-03-01 into a datetime.date, which is not
+    # JSON-serialisable and would crash the registry writer with a message that
+    # points nowhere near the template. Normalise here instead.
+    label = {
+        gate: value.isoformat() if isinstance(value, dt.date) else value
+        for gate, value in label.items()
+    }
 
     document = f"{FENCE}\n{_strip_canary_block(frontmatter.raw)}\n{FENCE}\n{body}"
 

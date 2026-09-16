@@ -360,12 +360,20 @@ def test_serialized_records_match_the_design_shape() -> None:
 # --- the real corpus --------------------------------------------------------
 
 
-def _corpus_documents() -> list[DocumentFacts]:
+# The two cloned repos. The manifest also holds the staged canary sources
+# (decision log, 2026-09-13), which must not move the counts this file pins
+# against docs/decisions.md — those numbers describe the real corpus.
+REAL_REPOS = frozenset({"aem-65", "aem-cloud-service"})
+
+
+def _corpus_documents(repos: frozenset[str] | None = None) -> list[DocumentFacts]:
     documents: list[DocumentFacts] = []
     for line in MANIFEST_PATH.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         entry = json.loads(line)
+        if repos is not None and entry["repo"] not in repos:
+            continue
         source = RAW_DIR / entry["repo"] / entry["path"]
         frontmatter, _ = split_frontmatter(source.read_text(encoding="utf-8"))
         documents.append(
@@ -379,6 +387,11 @@ def _corpus_documents() -> list[DocumentFacts]:
     return documents
 
 
+def _overrides_text(name: str) -> str:
+    path = REPO_ROOT / "access" / name
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
 needs_corpus = pytest.mark.skipif(
     not RAW_DIR.exists() or not MANIFEST_PATH.exists(),
     reason="data/raw is gitignored; run scripts/fetch_corpus.py",
@@ -389,7 +402,8 @@ needs_corpus = pytest.mark.skipif(
 def test_real_rules_reproduce_the_counts_in_the_decision_log() -> None:
     """Guards the numbers in docs/decisions.md against a silent rules edit."""
     labels = assign_all(
-        load_rules(RULES_PATH.read_text(encoding="utf-8")), _corpus_documents()
+        load_rules(RULES_PATH.read_text(encoding="utf-8")),
+        _corpus_documents(REAL_REPOS),
     )
     assert len(labels) == 276
 
@@ -423,8 +437,14 @@ def test_frozen_file_on_disk_matches_a_fresh_build() -> None:
     frozen = REPO_ROOT / "access" / "labels.jsonl"
     if not frozen.exists():
         pytest.skip("run scripts/build_labels.py")
+    overrides = (
+        *parse_overrides(_overrides_text("overrides.jsonl")),
+        *parse_overrides(_overrides_text("canary_overrides.jsonl")),
+    )
     labels = assign_all(
-        load_rules(RULES_PATH.read_text(encoding="utf-8")), _corpus_documents()
+        load_rules(RULES_PATH.read_text(encoding="utf-8")),
+        _corpus_documents(),
+        overrides,
     )
     assert frozen.read_text(encoding="utf-8") == serialize(labels)
 

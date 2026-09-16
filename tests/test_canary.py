@@ -162,3 +162,14 @@ def test_malformed_templates_are_rejected(mutation: str, expected: str) -> None:
     with pytest.raises(CanaryError) as excinfo:
         parse_template(text, where="canaries/test.md")
     assert expected in str(excinfo.value)
+
+
+def test_unquoted_yaml_date_becomes_an_iso_string() -> None:
+    """PyYAML would hand back a datetime.date, which json.dumps cannot write."""
+    text = TEMPLATE.replace(
+        "    classification: internal",
+        "    classification: internal\n    effective_date: 2027-03-01",
+    )
+    spec = parse_template(text, where="canaries/test.md")
+    assert spec.label["effective_date"] == "2027-03-01"
+    assert isinstance(spec.label["effective_date"], str)
