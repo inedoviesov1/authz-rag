@@ -217,8 +217,8 @@ Five orthogonal dimensions plus provenance:
 
 **Resolved (2026-08-26, see decision log).** `tenant` is a hard partition from
 the source repo; `entitlement` carries need-to-know; `region` and `owner_group`
-are dropped. The PDP precedence position of `tenant` and `entitlement` is still
-open — see §6.
+are dropped. Their PDP precedence position is settled in §6 (2026-09-17):
+tenant, then entitlement.
 
 Generate labels deterministically from path rules, then hand-override a small
 number of files so retrieval cannot learn the rule from the path. At M0, ten to
@@ -278,22 +278,41 @@ def can_access(principal: Principal, label: Label) -> Decision:
     """Returns Decision(allowed: bool, reason: str, rule_id: str)."""
 ```
 
-Precedence, evaluated in order. **TBD (2026-08-26):** the relative order of the
-tenant and entitlement gates is open — see the decision log. The fixture where a
-`saas` principal hits an `onprem` Content-Fragments doc pins it down (both deny;
-precedence decides which `rule_id` is reported). Deny-first and allow-last are
-settled; the two middle gates below carry provisional positions.
+Precedence, evaluated in order. First gate to deny wins and short-circuits.
 
 1. **Deny wins.** If any of the principal's groups is in `label.deny_groups`,
    deny. Nothing overrides this.
 2. **Tenant partition.** If `label.tenant` is not in the principal's `tenants`
-   set, deny. *(order vs entitlement: TBD)*
-3. **Effective date.** If `label.effective_date` is in the future, deny.
+   set, deny.
+3. **Entitlement.** If the principal is not entitled to `label.entitlement`,
+   deny.
 4. **Clearance floor.** If the principal's clearance is below
    `label.classification`, deny.
-5. **Entitlement.** If the principal is not entitled to `label.entitlement`,
-   deny. *(order vs tenant: TBD)*
+5. **Effective date.** If `label.effective_date` is in the future, deny.
 6. Otherwise allow.
+
+**Resolved (2026-09-17, see decision log.)** The chain reads in three tiers:
+exclusion (1), then *scope* — which universe the document is in (2, 3) — then
+*releasability* — at what level, and when (4, 5). Three principles fix it, and
+which one applies where is the part worth being able to state:
+
+- Across tiers, scope before releasability. A document outside the caller's
+  universe is not a releasability question.
+- Within scope, **durability**. A tenant changes at most once in a deployment's
+  life; an entitlement changes with a licence. Reporting the more durable
+  attribute keeps an audit line true across a principal's entitlement changes —
+  under the reverse order, granting `marketing-analyst` `content-fragments`
+  silently reflags 65 denials as tenant with no policy change.
+- Within releasability, **disclosure**. "Not yet published" is the most
+  disclosing reason in the set — it reveals a roadmap, not just an existence —
+  so it is reported only when no other gate denies.
+
+Precedence changes no allow/deny bit: every order denies the same 820 of the
+1440 (principal, document) pairs. It decides only which reason is recorded, and
+that matters because 209 of those denials — 25% — deny on two axes at once. The
+fixture is `canaries/fragment-model-registry.md`, an on-prem Content Fragments
+document: `contractor` and `marketing-analyst` are denied by both gates, and
+`platform-engineer` by entitlement alone, which isolates gate 3.
 
 Every `Decision` carries a `reason` and a `rule_id`. This is what makes the audit
 log useful and what lets an eval failure tell you whether the policy or the
@@ -332,7 +351,7 @@ filtered with rule IDs, final top-k, and scores.
 
 **Provenance reaches exactly one layer.** Canary documents are staged as their
 own source repos (§5.2), so `repo` correlates with "synthetic" and would be a
-tell if it travelled upward. Eleven synthetic documents among 276 real ones
+tell if it travelled upward. Twelve synthetic documents among 276 real ones
 cannot be made statistically indistinguishable by naming, so the constraint is
 structural rather than cosmetic:
 

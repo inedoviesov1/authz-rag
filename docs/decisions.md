@@ -311,7 +311,53 @@ label stops being enough and C's structured type becomes worth its cost.
 
 **Chosen** A. Measured rather than assumed: of 35 documents sharing an exact
 relative path under `help/assets/**` in both repos (the true 79 in the
-`## Open` section below is a broader match, not yet reconciled to this
+`## 2026-09-17 — PDP precedence: where `tenant` and `entitlement` sit in the deny-first chain (§6)
+
+**Options considered**
+
+- A: tenant early, entitlement last — `deny_groups → tenant → effective_date →
+  clearance → entitlement` (the provisional §6 order).
+- B: entitlement first — `deny_groups → entitlement → tenant → effective_date →
+  clearance`.
+- C: the two adjacent, tenant first, date last — `deny_groups → tenant →
+  entitlement → clearance → effective_date`.
+- D: no total order; `Decision` carries every firing rule beside a primary.
+
+**Chosen** C. 209 of the 820 tenant-or-entitlement denials (25%) deny on both
+axes, so precedence fixes a quarter of the reported reasons; ordering those two
+by durability — a tenant changes at most once in a deployment's life, an
+entitlement changes with a licence — keeps an audit line true over a principal's
+lifetime, and "not in your deployment" discloses less than naming the licence
+that would unlock a document the caller can never reach. The chain now reads in
+three tiers, exclusion then scope then releasability, with `effective_date` last
+because "not yet published" is the most disclosing reason in the set.
+
+**Rejected** B, because the reported reason is volatile — granting
+`marketing-analyst` `content-fragments` flips 65 audit lines to tenant with no
+policy change — and it contradicts 2026-08-26's choice of `tenant` as a hard
+partition rather than need-to-know. A, on the date position only: at gate 3 it
+preempts clearance and entitlement, so an unpublished restricted document
+reports "not yet published" to `anonymous`. D, because it changes the `Decision`
+shape §6 fixes and loses short-circuiting while still needing a primary
+`rule_id` for metrics and refusal text — a column added instead of a decision
+taken.
+
+**What would change this** `tenant` ceasing to be a hard partition — a migration
+persona, or multi-tenant principals becoming the norm — which closes the
+durability gap between the two gates and makes B's balanced audit split
+(387/433, against C's 596/224) worth having.
+
+_Cost accepted:_ the entitlement gate is reported on 224 of 820 denials, and all
+209 doubly-denied truth-table rows read as tenant denials, so
+entitlement-under-tenant-deny is never asserted explicitly; `platform-engineer`'s
+14 entitlement-only rows carry gate 5's isolation.
+
+_Consequence:_ §6's TBD is closed and `access/truth_table.csv` is unblocked;
+`effective_date` moves from gate 3 to gate 5.
+
+---
+
+## Open` section below is a broader match, not yet reconciled to this
 narrower measurement), zero are byte-identical and zero have identical bodies
 even after stripping frontmatter. Similarity ranges from 0.09
 (`configure-aem-assets-with-brand-portal.md`) to 0.996
@@ -639,7 +685,7 @@ of nobody being able to reproduce a number.
 They would start moving aggregate retrieval figures and would need excluding
 from quality metrics by repo filter, or a separate index partition.
 
-_Cost accepted:_ the corpus is 287 documents where it was 276, and the 182/94
+_Cost accepted:_ the corpus is 288 documents where it was 276, and the 182/94
 classification split moves, so every count in this log now needs a "real corpus"
 qualifier; `data/sources.json`'s `corpus` array stops being uniformly
 commit-pinned.
@@ -652,12 +698,6 @@ citations never do, the PDP and PEP do — because the canary repos correlate wi
 
 ## Open
 
-- PDP precedence: where `tenant` and `entitlement` sit in the rule order
-  - The dimensions are decided (see the 2026-08-26 entries); their *position*
-    in the deny-first precedence chain is not. Determines, for a doc denied on
-    two axes at once, which `rule_id` the audit log reports. The truth-table
-    fixture where a saas principal hits an onprem Content-Fragments doc pins
-    this down — both tenant and entitlement would deny; precedence decides which.
 - Refusal policy: existence disclosure vs false denial (C1)
 - Filtering strategy under selective predicates (B1, B2)
 - Judge model and rubric, with calibration results (E2)
