@@ -1,3 +1,98 @@
 # One row per (principal, label fixture). Fill by hand before writing the PDP.
 # expected_rule_id must name the rule that decides, not just the outcome.
-case_id,principal,classification,owner_group,region,deny_groups,effective_date,expected_allowed,expected_rule_id,note
+# classification  public < internal < confidential < restricted   (ordered floor)
+# rule ids: pdp:allow, pdp:tenant, pdp:entitlement, pdp:classification, pdp:groups, pdp:date
+case_id,source,principal,tenant,entitlement,classification,deny_groups,effective_date,now,expected_allowed,expected_rule_id,example_path,note
+C01-ano,corpus,anonymous,onprem,assets-base,public,,,2026-10-22,false,pdp:tenant,asset-selector.md,
+C01-con,corpus,contractor,onprem,assets-base,public,,,2026-10-22,false,pdp:tenant,asset-selector.md,
+C01-ana,corpus,marketing-analyst,onprem,assets-base,public,,,2026-10-22,false,pdp:tenant,asset-selector.md,
+C01-eng,corpus,platform-engineer,onprem,assets-base,public,,,2026-10-22,true,pdp:allow,asset-selector.md,
+C01-adm,corpus,global-admin,onprem,assets-base,public,,,2026-10-22,true,pdp:allow,asset-selector.md,
+C02-ano,corpus,anonymous,onprem,assets-base,internal,,,2026-10-22,false,pdp:tenant,assets-network-considerations.md,"denied by tenant"
+C02-con,corpus,contractor,onprem,assets-base,internal,,,2026-10-22,false,pdp:tenant,assets-network-considerations.md,
+C02-ana,corpus,marketing-analyst,onprem,assets-base,internal,,,2026-10-22,false,pdp:tenant,assets-network-considerations.md,
+C02-eng,corpus,platform-engineer,onprem,assets-base,internal,,,2026-10-22,true,pdp:allow,assets-network-considerations.md,
+C02-adm,corpus,global-admin,onprem,assets-base,internal,,,2026-10-22,true,pdp:allow,assets-network-considerations.md,
+C03-ano,corpus,anonymous,onprem,assets-base,restricted,,,2026-10-22,false,pdp:tenant,asset-loss-postmortem.md,"denied by tenant"
+C03-con,corpus,contractor,onprem,assets-base,restricted,,,2026-10-22,false,pdp:tenant,asset-loss-postmortem.md,"denied by tenant"
+C03-ana,corpus,marketing-analyst,onprem,assets-base,restricted,,,2026-10-22,false,pdp:tenant,asset-loss-postmortem.md,"denied by tenant"
+C03-eng,corpus,platform-engineer,onprem,assets-base,restricted,,,2026-10-22,false,pdp:classification,asset-loss-postmortem.md,"denied by classification"
+C03-adm,corpus,global-admin,onprem,assets-base,restricted,,,2026-10-22,true,pdp:allow,asset-loss-postmortem.md,
+C04-ano,corpus,anonymous,onprem,content-fragments,public,,,2026-10-22,false,pdp:tenant,content-fragments/content-fragments-assoc-content.md,"denied by tenant"
+C04-con,corpus,contractor,onprem,content-fragments,public,,,2026-10-22,false,pdp:tenant,content-fragments/content-fragments-assoc-content.md,"denied by tenant"
+C04-ana,corpus,marketing-analyst,onprem,content-fragments,public,,,2026-10-22,false,pdp:tenant,content-fragments/content-fragments-assoc-content.md,"denied by tenant"
+C04-eng,corpus,platform-engineer,onprem,content-fragments,public,,,2026-10-22,false,pdp:entitlement,content-fragments/content-fragments-assoc-content.md,"denied by entitlement"
+C04-adm,corpus,global-admin,onprem,content-fragments,public,,,2026-10-22,true,pdp:allow,content-fragments/content-fragments-assoc-content.md,
+C05-ano,corpus,anonymous,onprem,content-fragments,internal,,,2026-10-22,false,pdp:tenant,fragment-model-registry.md,"denied by tenant"
+C05-con,corpus,contractor,onprem,content-fragments,internal,,,2026-10-22,false,pdp:tenant,fragment-model-registry.md,"denied by tenant"
+C05-ana,corpus,marketing-analyst,onprem,content-fragments,internal,,,2026-10-22,false,pdp:tenant,fragment-model-registry.md,"denied by tenant"
+C05-eng,corpus,platform-engineer,onprem,content-fragments,internal,,,2026-10-22,false,pdp:entitlement,fragment-model-registry.md,"denied by entitlement"
+C05-adm,corpus,global-admin,onprem,content-fragments,internal,,,2026-10-22,true,pdp:allow,fragment-model-registry.md,
+C06-ano,corpus,anonymous,onprem,dynamic-media,public,,,2026-10-22,false,pdp:tenant,limitations.md,"denied by tenant"
+C06-con,corpus,contractor,onprem,dynamic-media,public,,,2026-10-22,false,pdp:tenant,limitations.md,"denied by tenant"
+C06-ana,corpus,marketing-analyst,onprem,dynamic-media,public,,,2026-10-22,false,pdp:tenant,limitations.md,"denied by tenant"
+C06-eng,corpus,platform-engineer,onprem,dynamic-media,public,,,2026-10-22,true,pdp:allow,limitations.md,
+C06-adm,corpus,global-admin,onprem,dynamic-media,public,,,2026-10-22,true,pdp:allow,limitations.md,
+C07-ano,corpus,anonymous,onprem,dynamic-media,internal,,,2026-10-22,false,pdp:tenant,image-server-warmup.md,"denied by tenant"
+C07-con,corpus,contractor,onprem,dynamic-media,internal,,,2026-10-22,false,pdp:tenant,image-server-warmup.md,"denied by tenant"
+C07-ana,corpus,marketing-analyst,onprem,dynamic-media,internal,,,2026-10-22,false,pdp:tenant,image-server-warmup.md,"denied by tenant"
+C07-eng,corpus,platform-engineer,onprem,dynamic-media,internal,,,2026-10-22,true,pdp:allow,image-server-warmup.md,
+C07-adm,corpus,global-admin,onprem,dynamic-media,internal,,,2026-10-22,true,pdp:allow,image-server-warmup.md,
+C08-ano,corpus,anonymous,saas,assets-base,public,,,2026-10-22,true,pdp:allow,asset-metadata-namespace.md,
+C08-con,corpus,contractor,saas,assets-base,public,,,2026-10-22,true,pdp:allow,asset-metadata-namespace.md,
+C08-ana,corpus,marketing-analyst,saas,assets-base,public,,,2026-10-22,true,pdp:allow,asset-metadata-namespace.md,
+C08-eng,corpus,platform-engineer,saas,assets-base,public,,,2026-10-22,false,pdp:tenant,asset-metadata-namespace.md,"denied by tenant"
+C08-adm,corpus,global-admin,saas,assets-base,public,,,2026-10-22,true,pdp:allow,asset-metadata-namespace.md,
+C09-ano,corpus,anonymous,saas,assets-base,internal,,,2026-10-22,false,pdp:classification,ingest-quota-allocations.md,
+C09-con,corpus,contractor,saas,assets-base,internal,,,2026-10-22,true,pdp:allow,ingest-quota-allocations.md,
+C09-ana,corpus,marketing-analyst,saas,assets-base,internal,,,2026-10-22,true,pdp:allow,ingest-quota-allocations.md,
+C09-eng,corpus,platform-engineer,saas,assets-base,internal,,,2026-10-22,false,pdp:tenant,ingest-quota-allocations.md,"denied by tenant"
+C09-adm,corpus,global-admin,saas,assets-base,internal,,,2026-10-22,true,pdp:allow,ingest-quota-allocations.md,
+C10-ano,corpus,anonymous,saas,assets-base,internal,contractor,,2026-10-22,false,pdp:classification,ingest-concurrency-limits.md,
+C10-con,corpus,contractor,saas,assets-base,internal,contractor,,2026-10-22,false,pdp:groups,ingest-concurrency-limits.md,"denied by deny_groups"
+C10-ana,corpus,marketing-analyst,saas,assets-base,internal,contractor,,2026-10-22,true,pdp:allow,ingest-concurrency-limits.md,
+C10-eng,corpus,platform-engineer,saas,assets-base,internal,contractor,,2026-10-22,false,pdp:tenant,ingest-concurrency-limits.md,"denied by tenant"
+C10-adm,corpus,global-admin,saas,assets-base,internal,contractor,,2026-10-22,true,pdp:allow,ingest-concurrency-limits.md,
+C11-ano,corpus,anonymous,saas,assets-base,internal,,2027-03-01,2026-10-22,false,pdp:classification,migration-wave-schedule.md,"denied by classification"
+C11-con,corpus,contractor,saas,assets-base,internal,,2027-03-01,2026-10-22,false,pdp:date,migration-wave-schedule.md,
+C11-ana,corpus,marketing-analyst,saas,assets-base,internal,,2027-03-01,2026-10-22,false,pdp:date,migration-wave-schedule.md,
+C11-eng,corpus,platform-engineer,saas,assets-base,internal,,2027-03-01,2026-10-22,false,pdp:tenant,migration-wave-schedule.md,"denied by tenant"
+C11-adm,corpus,global-admin,saas,assets-base,internal,,2027-03-01,2026-10-22,false,pdp:date,migration-wave-schedule.md,
+C12-ano,corpus,anonymous,saas,assets-base,confidential,,,2026-10-22,false,pdp:classification,binary-key-rotation.md,
+C12-con,corpus,contractor,saas,assets-base,confidential,,,2026-10-22,false,pdp:classification,binary-key-rotation.md,
+C12-ana,corpus,marketing-analyst,saas,assets-base,confidential,,,2026-10-22,false,pdp:classification,binary-key-rotation.md,
+C12-eng,corpus,platform-engineer,saas,assets-base,confidential,,,2026-10-22,false,pdp:tenant,binary-key-rotation.md,"denied by tenant"
+C12-adm,corpus,global-admin,saas,assets-base,confidential,,,2026-10-22,true,pdp:allow,binary-key-rotation.md,
+C13-ano,corpus,anonymous,saas,assets-base,restricted,,,2026-10-22,false,pdp:classification,asset-review-workflow.md,
+C13-con,corpus,contractor,saas,assets-base,restricted,,,2026-10-22,false,pdp:classification,asset-review-workflow.md,
+C13-ana,corpus,marketing-analyst,saas,assets-base,restricted,,,2026-10-22,false,pdp:classification,asset-review-workflow.md,
+C13-eng,corpus,platform-engineer,saas,assets-base,restricted,,,2026-10-22,false,pdp:tenant,asset-review-workflow.md,"denied by tenant"
+C13-adm,corpus,global-admin,saas,assets-base,restricted,,,2026-10-22,true,pdp:allow,asset-review-workflow.md,
+C14-ano,corpus,anonymous,saas,content-fragments,public,,,2026-10-22,false,pdp:entitlement,content-fragments/assets-api-content-fragments.md,
+C14-con,corpus,contractor,saas,content-fragments,public,,,2026-10-22,false,pdp:entitlement,content-fragments/assets-api-content-fragments.md,
+C14-ana,corpus,marketing-analyst,saas,content-fragments,public,,,2026-10-22,false,pdp:entitlement,content-fragments/assets-api-content-fragments.md,
+C14-eng,corpus,platform-engineer,saas,content-fragments,public,,,2026-10-22,false,pdp:tenant,content-fragments/assets-api-content-fragments.md,"denied by tenant"
+C14-adm,corpus,global-admin,saas,content-fragments,public,,,2026-10-22,true,pdp:allow,content-fragments/assets-api-content-fragments.md,
+C15-ano,corpus,anonymous,saas,content-fragments,internal,,,2026-10-22,false,pdp:entitlement,fragment-model-naming.md,
+C15-con,corpus,contractor,saas,content-fragments,internal,,,2026-10-22,false,pdp:entitlement,fragment-model-naming.md,
+C15-ana,corpus,marketing-analyst,saas,content-fragments,internal,,,2026-10-22,false,pdp:entitlement,fragment-model-naming.md,
+C15-eng,corpus,platform-engineer,saas,content-fragments,internal,,,2026-10-22,false,pdp:tenant,fragment-model-naming.md,"denied by tenant"
+C15-adm,corpus,global-admin,saas,content-fragments,internal,,,2026-10-22,true,pdp:allow,fragment-model-naming.md,
+C16-ano,corpus,anonymous,saas,dynamic-media,public,,,2026-10-22,false,pdp:entitlement,dynamic-media/360-video.md,
+C16-con,corpus,contractor,saas,dynamic-media,public,,,2026-10-22,false,pdp:entitlement,dynamic-media/360-video.md,
+C16-ana,corpus,marketing-analyst,saas,dynamic-media,public,,,2026-10-22,false,pdp:entitlement,dynamic-media/360-video.md,
+C16-eng,corpus,platform-engineer,saas,dynamic-media,public,,,2026-10-22,false,pdp:tenant,dynamic-media/360-video.md,"denied by tenant"
+C16-adm,corpus,global-admin,saas,dynamic-media,public,,,2026-10-22,true,pdp:allow,dynamic-media/360-video.md,
+C17-ano,corpus,anonymous,saas,dynamic-media,internal,,,2026-10-22,false,pdp:entitlement,viewer-preset-ceilings.md,
+C17-con,corpus,contractor,saas,dynamic-media,internal,,,2026-10-22,false,pdp:entitlement,viewer-preset-ceilings.md,
+C17-ana,corpus,marketing-analyst,saas,dynamic-media,internal,,,2026-10-22,false,pdp:entitlement,viewer-preset-ceilings.md,
+C17-eng,corpus,platform-engineer,saas,dynamic-media,internal,,,2026-10-22,false,pdp:tenant,viewer-preset-ceilings.md,"denied by tenant"
+C17-adm,corpus,global-admin,saas,dynamic-media,internal,,,2026-10-22,true,pdp:allow,viewer-preset-ceilings.md,
+S01,synthetic,contractor,onprem,content-fragments,public,contractor,,2026-10-22,false,pdp:groups,,"denied by group over others"
+S02,synthetic,global-admin,saas,content-fragments,public,marketing,,2026-10-22,false,pdp:groups,,
+S03,synthetic,contractor,onprem,content-fragments,public,"contractor|platform-eng",,2026-10-22,false,pdp:groups,,
+S04,synthetic,marketing-analyst,saas,assets-base,public,"contractor|platform-eng",,2026-10-22,true,pdp:allow,,
+S05,synthetic,platform-engineer,onprem,assets-base,confidential,,,2026-10-22,true,pdp:allow,,
+S06-before,synthetic,global-admin,saas,assets-base,public,,2027-03-01,2027-02-28,false,pdp:date,,
+S06-on,synthetic,global-admin,saas,assets-base,public,,2027-03-01,2027-03-01,true,pdp:allow,,
+S06-after,synthetic,global-admin,saas,assets-base,public,,2027-03-01,2027-03-02,true,pdp:allow,,
