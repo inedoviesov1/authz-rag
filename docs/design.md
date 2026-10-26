@@ -254,8 +254,10 @@ and nothing else.
 
 Every gate in §6 has a principal pair that isolates it: gate 1 is `contractor`
 against `marketing-analyst`, gate 2 is `platform-engineer` against
-`marketing-analyst`, gate 4 is the clearance ladder, and gate 5 is
-`marketing-analyst` against a `dynamic-media` document.
+`marketing-analyst`, gate 3 is `marketing-analyst` against a `dynamic-media`
+document, gate 4 is the clearance ladder, and gate 5 is `marketing-analyst`
+against `migration-wave-schedule.md`, the one future-dated document, which it
+clears at every earlier gate.
 
 `tenants` is a set, not a scalar. `global-admin` holds both because §9.2 defines
 `filter_recall_delta` against it — a baseline that cannot see half the corpus is
@@ -274,7 +276,7 @@ flag rather than a product boundary.
 A pure function in its own module. No retrieval, no embeddings, no model.
 
 ```python
-def can_access(principal: Principal, label: Label) -> Decision:
+def can_access(principal: Principal, label: Label, now: date) -> Decision:
     """Returns Decision(allowed: bool, reason: str, rule_id: str)."""
 ```
 
@@ -288,7 +290,8 @@ Precedence, evaluated in order. First gate to deny wins and short-circuits.
    deny.
 4. **Clearance floor.** If the principal's clearance is below
    `label.classification`, deny.
-5. **Effective date.** If `label.effective_date` is in the future, deny.
+5. **Effective date.** If `label.effective_date` is after `now`, deny. `now`
+   is a parameter, never the clock, so the function stays pure (2026-10-18).
 6. Otherwise allow.
 
 **Resolved (2026-09-17, see decision log.)** The chain reads in three tiers:

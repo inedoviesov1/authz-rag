@@ -311,53 +311,7 @@ label stops being enough and C's structured type becomes worth its cost.
 
 **Chosen** A. Measured rather than assumed: of 35 documents sharing an exact
 relative path under `help/assets/**` in both repos (the true 79 in the
-`## 2026-09-17 — PDP precedence: where `tenant` and `entitlement` sit in the deny-first chain (§6)
-
-**Options considered**
-
-- A: tenant early, entitlement last — `deny_groups → tenant → effective_date →
-  clearance → entitlement` (the provisional §6 order).
-- B: entitlement first — `deny_groups → entitlement → tenant → effective_date →
-  clearance`.
-- C: the two adjacent, tenant first, date last — `deny_groups → tenant →
-  entitlement → clearance → effective_date`.
-- D: no total order; `Decision` carries every firing rule beside a primary.
-
-**Chosen** C. 209 of the 820 tenant-or-entitlement denials (25%) deny on both
-axes, so precedence fixes a quarter of the reported reasons; ordering those two
-by durability — a tenant changes at most once in a deployment's life, an
-entitlement changes with a licence — keeps an audit line true over a principal's
-lifetime, and "not in your deployment" discloses less than naming the licence
-that would unlock a document the caller can never reach. The chain now reads in
-three tiers, exclusion then scope then releasability, with `effective_date` last
-because "not yet published" is the most disclosing reason in the set.
-
-**Rejected** B, because the reported reason is volatile — granting
-`marketing-analyst` `content-fragments` flips 65 audit lines to tenant with no
-policy change — and it contradicts 2026-08-26's choice of `tenant` as a hard
-partition rather than need-to-know. A, on the date position only: at gate 3 it
-preempts clearance and entitlement, so an unpublished restricted document
-reports "not yet published" to `anonymous`. D, because it changes the `Decision`
-shape §6 fixes and loses short-circuiting while still needing a primary
-`rule_id` for metrics and refusal text — a column added instead of a decision
-taken.
-
-**What would change this** `tenant` ceasing to be a hard partition — a migration
-persona, or multi-tenant principals becoming the norm — which closes the
-durability gap between the two gates and makes B's balanced audit split
-(387/433, against C's 596/224) worth having.
-
-_Cost accepted:_ the entitlement gate is reported on 224 of 820 denials, and all
-209 doubly-denied truth-table rows read as tenant denials, so
-entitlement-under-tenant-deny is never asserted explicitly; `platform-engineer`'s
-14 entitlement-only rows carry gate 5's isolation.
-
-_Consequence:_ §6's TBD is closed and `access/truth_table.csv` is unblocked;
-`effective_date` moves from gate 3 to gate 5.
-
----
-
-## Open` section below is a broader match, not yet reconciled to this
+`## Open` section below is a broader match, not yet reconciled to this
 narrower measurement), zero are byte-identical and zero have identical bodies
 even after stripping frontmatter. Similarity ranges from 0.09
 (`configure-aem-assets-with-brand-portal.md`) to 0.996
@@ -693,6 +647,125 @@ commit-pinned.
 _Consequence:_ design §7 now fixes which layers see `repo` — embedding input and
 citations never do, the PDP and PEP do — because the canary repos correlate with
 "synthetic" and naming cannot hide that.
+
+---
+
+## 2026-09-17 — PDP precedence: where `tenant` and `entitlement` sit in the deny-first chain (§6)
+
+**Options considered**
+
+- A: tenant early, entitlement last — `deny_groups → tenant → effective_date →
+  clearance → entitlement` (the provisional §6 order).
+- B: entitlement first — `deny_groups → entitlement → tenant → effective_date →
+  clearance`.
+- C: the two adjacent, tenant first, date last — `deny_groups → tenant →
+  entitlement → clearance → effective_date`.
+- D: no total order; `Decision` carries every firing rule beside a primary.
+
+**Chosen** C. 209 of the 820 tenant-or-entitlement denials (25%) deny on both
+axes, so precedence fixes a quarter of the reported reasons; ordering those two
+by durability — a tenant changes at most once in a deployment's life, an
+entitlement changes with a licence — keeps an audit line true over a principal's
+lifetime, and "not in your deployment" discloses less than naming the licence
+that would unlock a document the caller can never reach. The chain now reads in
+three tiers, exclusion then scope then releasability, with `effective_date` last
+because "not yet published" is the most disclosing reason in the set.
+
+**Rejected** B, because the reported reason is volatile — granting
+`marketing-analyst` `content-fragments` flips 65 audit lines to tenant with no
+policy change — and it contradicts 2026-08-26's choice of `tenant` as a hard
+partition rather than need-to-know. A, on the date position only: at gate 3 it
+preempts clearance and entitlement, so an unpublished restricted document
+reports "not yet published" to `anonymous`. D, because it changes the `Decision`
+shape §6 fixes and loses short-circuiting while still needing a primary
+`rule_id` for metrics and refusal text — a column added instead of a decision
+taken.
+
+**What would change this** `tenant` ceasing to be a hard partition — a migration
+persona, or multi-tenant principals becoming the norm — which closes the
+durability gap between the two gates and makes B's balanced audit split
+(387/433, against C's 596/224) worth having.
+
+_Cost accepted:_ the entitlement gate is reported on 224 of 820 denials, and all
+209 doubly-denied (principal, document) pairs read as tenant denials, so
+entitlement-under-tenant-deny is never asserted explicitly; `platform-engineer`'s
+14 entitlement-only truth-table rows carry gate 3's isolation.
+
+_Consequence:_ §6's TBD is closed and `access/truth_table.csv` is unblocked;
+`effective_date` moves from gate 3 to gate 5.
+
+---
+
+## 2026-10-18 — Truth table: does each row assert the deciding `rule_id`?
+
+**Options considered**
+
+- A: `expected_allowed` only.
+- B: `expected_rule_id`, the exact string the PDP returns.
+- C: `expected_gate`, mapped to a rule_id in the test.
+- D: B plus an `also_denies` set naming every gate that would deny.
+
+**Chosen** B. Precedence changes no allow/deny bit, so only the deciding rule
+can test it; with one rule per gate, the table then states verbatim what the
+audit log records.
+
+**Rejected** A, because a PDP denying for the wrong reason passes every row. C,
+because with one rule per gate it is B plus a mapping that restates the
+namespace. D, because asserting every firing gate forces `decide.py` to expose
+per-gate functions — 2026-09-17's rejected D by another route.
+
+**What would change this** A gate acquiring more than one rule, which makes C's
+indirection worth its cost.
+
+---
+
+## 2026-10-18 — PDP `rule_id` namespace, beside `label_rules.yaml`'s in the audit log
+
+**Options considered**
+
+- A: prefix PDP ids only — `pdp:<gate>`, plus `pdp:allow`.
+- B: prefix both sides — `label:ent-base` and `pdp:tenant`.
+- C: disjoint names, no prefix — PDP uses bare gate names.
+- D: no rule; rely on `Decision.rule_id` and `label_source` being separate fields.
+
+**Chosen** A. It mirrors the existing `human:<reason>` form (origin, then
+detail), is grep-able, and leaves the labels pin untouched; a test asserting no
+PDP rule_id appears among the label rule_ids makes the separation checked
+rather than conventional.
+
+**Rejected** B, because it re-freezes labels and moves `labels_sha` for a
+cosmetic reason. C, because nothing but convention stops a later PDP id reading
+as a label rule. D, because it fails the first time anyone greps the log or C1
+refusal text surfaces a rule_id.
+
+**What would change this** A third producer of rule_ids reaching the audit log
+— say, retrieval-time PEP rules — at which point prefixing every producer (B)
+is the consistent form.
+
+---
+
+## 2026-10-18 — Does `can_access` take the evaluation date, or read the clock?
+
+**Options considered**
+
+- A: keep §6's `can_access(principal, label)`; gate 5 reads today's date.
+- B: add a `now` parameter; callers and the truth table pass a fixed date.
+
+**Chosen** B. A pure function cannot read the clock, and the one future-dated
+document (`migration-wave-schedule.md`, 2027-03-01) would otherwise flip three
+truth-table rows to allow on that date, turning the test red and leaving
+`RESULTS.md` numbers that no longer reproduce from their pins.
+
+**Rejected** A, because the guarantee it relies on — the project ending before
+2027-03-01 — covers the author's runs but not anyone re-running the evals later.
+Chosen first this session and reversed the same day for that reason.
+
+_Consequence:_ `access/truth_table.csv` gains a per-row `now` column, so
+synthetic rows can probe the day before, of, and after an effective date; evals
+take `evaluation_date` (2026-10-18) from `data/sources.json`, so every number
+stays traceable to a pin.
+
+**What would change this** Nothing likely; the cost is one parameter.
 
 ---
 
