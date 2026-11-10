@@ -769,6 +769,137 @@ stays traceable to a pin.
 
 ---
 
+## 2026-11-09 — What does `embedding_model.revision` in `data/sources.json` hold?
+
+**Options considered**
+
+- A: the Hugging Face model repo's commit SHA.
+- B: a tag or branch (`main`, `v1.5`).
+- C: the commit SHA plus the sha256 of each downloaded file.
+
+**Chosen** A. Hub model repos are git repos, so the commit SHA fixes every file
+— weights, tokenizer, pooling and normalize configs — in the same form as the
+corpus `commit_sha` pins.
+
+**Rejected** B, because a branch is mutable and every download path defaults to
+`main`: the silent model update §11.1 exists to prevent. C, because the gap it
+closes over A is a damaged local copy, which an idempotent fetch into a
+SHA-named directory makes unlikely and a re-fetch repairs; the Hub already
+publishes per-file LFS sha256s if verification is ever wanted.
+
+_Consequence:_ the SHA pins the model, not the embedding function — library
+versions, device and in-code settings still move vectors (next sub-question).
+The §11.3 stage-1 cache key must include `revision`, not only the model id.
+
+**What would change this** Model bytes reaching the project from anywhere other
+than the Hub (a mirror, a shared cache, a vendored copy), or a
+`trust_remote_code` model, whose code lives in a second repo and needs its own
+`code_revision` pin.
+
+---
+
+## 2026-11-09 — Where does the embedding model get downloaded, and how does library code reach it?
+
+**Options considered**
+
+- A: a `scripts/` fetch to `data/models/<id>@<sha>/`; library loads from that path.
+- B: library calls the Hub directly with `revision=<sha>`.
+- C: A, plus an `Embedder` Protocol — library takes an embedder as an argument,
+  `scripts/` constructs the real one.
+
+**Chosen** C. Same constructor injection as the eval harness's model client:
+`src/` never sees the network or the model files, and tests pass a fake
+embedder that needs neither.
+
+**Rejected** B, because it breaks the no-network rule for `src/` and relies on
+every call site remembering `revision=`. A, because library code would still
+construct the model itself, so no test can run without the weights on disk.
+
+**What would change this** Nothing likely; the Protocol is one interface.
+
+---
+
+## 2026-11-09 — Which embedding model?
+
+**Options considered**
+
+- A: `all-MiniLM-L6-v2` — 256 tokens, 384d, 22M.
+- B: `BAAI/bge-small-en-v1.5` — 512 tokens, 384d, 33M.
+- C: `bge-base-en-v1.5` / `e5-base-v2` — 512 tokens, 768d, ~110M.
+- D: `nomic-embed-text-v1.5` — 8192 tokens, 768d, 137M, `trust_remote_code`.
+
+Evidence: 2,593 heading-split sections; estimated (words × 1.35) median 183
+tokens, p90 567; 35.6% exceed 256, 12.2% exceed 512.
+
+**Chosen** B: a 512 ceiling that fits most sections whole, plain
+sentence-transformers loading, about a minute to embed the corpus on CPU.
+
+**Rejected** A, because a third of sections would need a second split, letting
+the model dictate the chunker. C, because it costs 3–4× the compute for a ~1.5
+point MTEB retrieval gain that ~27 golden questions cannot resolve; e5 also
+mandates prefixes. D, because remote code needs a second pin, and one vector
+per long section blurs the single fact a lookup question asks for.
+
+**What would change this** M2 showing missing evidence that bge-base recovers,
+or procedure answers that need sections intact beyond 512 tokens. Either is a
+pin change plus a re-embed.
+
+---
+
+## 2026-11-09 — Beyond the model SHA, what else is pinned because it moves vectors?
+
+**Options considered**
+
+- Code-side settings (query prefix, normalize): in `sources.json` beside the
+  pin, or as Python constants.
+- Library versions: `uv.lock`, exact `==` pins in `pyproject.toml`, or recorded
+  per run only.
+- Device: CPU float32, or Apple MPS allowed.
+- Embedded text: sha256 of each chunk's final string in the cache key, or not.
+
+**Chosen** Settings in `sources.json`; `uv.lock`; CPU float32 for anything
+feeding `RESULTS.md`; per-chunk text sha256. Together with the SHA these make
+the embedding *function* reproducible, not only the weights.
+
+**Rejected** Constants, because they reach the §11.3 cache key only if someone
+remembers to add them. `==` pins, because transitive packages (`tokenizers`,
+`safetensors`) still drift. Per-run version records, because they trace a number
+without reproducing it. MPS, because its float differences can flip tied
+rankings between runs.
+
+**What would change this** A corpus large enough that CPU embedding is slow
+enough to matter; then MPS for development runs, CPU for reported ones.
+
+---
+
+## 2026-11-09 — The dev machine is an Intel Mac, which current PyTorch does not support. Where do embeddings run?
+
+Evidence: PyTorch's last macOS x86_64 wheel is 2.2.2; current transformers
+(5.22) fails to import against it (`NameError: nn`), so `uv sync` cannot
+produce a working sentence-transformers stack on the host.
+
+**Options considered**
+
+- A: freeze a 2024 stack (torch 2.2.2, transformers 4.4x, numpy < 2) everywhere.
+- B: ONNX Runtime + `tokenizers` on the repo's `onnx/model.onnx`, no torch.
+- C: run embedding in a Linux x86_64 Docker container.
+- D: embed on another machine.
+
+**Chosen** C: the current stack works unchanged in Linux, the container is
+itself a pin (image + `uv.lock`), and the embedding service runs with
+`network_mode: none`, so "offline" is enforced rather than promised.
+
+**Rejected** A, because it means trial-and-error to find a working
+combination, and every later upgrade hits the same wall. B, because we would
+reimplement CLS pooling and normalization, and a bug there yields
+plausible-looking wrong vectors that only a parity check would catch. D,
+because it breaks §11.1's "runs entirely locally."
+
+**What would change this** Moving to Apple Silicon or Linux, where the host
+runs the same lockfile and the container becomes optional.
+
+---
+
 ## Open
 
 - Refusal policy: existence disclosure vs false denial (C1)

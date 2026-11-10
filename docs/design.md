@@ -502,7 +502,7 @@ a directory of files.
 | Component | Choice | Note |
 |---|---|---|
 | Corpus | `git clone`, pinned SHAs | Recorded in `data/sources.json` |
-| Embeddings | Local sentence-transformers model | Pin the model version alongside the corpus SHAs |
+| Embeddings | Local sentence-transformers model, CPU, in a Linux container | Model id, revision and encode settings pinned in `data/sources.json`; libraries in `uv.lock` |
 | Vector store | LanceDB or Chroma, file-based | pgvector via Docker Compose only when B3 partitioning experiments need it |
 | Policy engine | Pure Python | No dependencies worth naming |
 | Harness | Python script | Writes JSON to `evals/runs/` |
@@ -549,7 +549,7 @@ The pipeline has three cacheable stages, each depending on the one before:
 
 | Stage | Cache key inputs |
 |---|---|
-| 1. Retrieval | `corpus_sha`, `labels_sha`, chunking config, embedding model id, retrieval config, principal, query |
+| 1. Retrieval | `corpus_sha`, `labels_sha`, chunking config, embedding model id and revision, retrieval config, principal, query |
 | 2. Generation | stage 1 result, generation prompt hash, model id |
 | 3. Judgment | stage 2 result, reference answer, rubric hash, judge model id |
 
