@@ -762,7 +762,7 @@ Chosen first this session and reversed the same day for that reason.
 
 _Consequence:_ `access/truth_table.csv` gains a per-row `now` column, so
 synthetic rows can probe the day before, of, and after an effective date; evals
-take `evaluation_date` (2026-10-18) from `data/sources.json`, so every number
+take `evaluation_date` (2026-10-22) from `data/sources.json`, so every number
 stays traceable to a pin.
 
 **What would change this** Nothing likely; the cost is one parameter.
