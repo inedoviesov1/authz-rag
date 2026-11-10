@@ -1,0 +1,32 @@
+# Two services over one image. They differ only in network access:
+#
+#   fetch  — has network; runs scripts/fetch_embedding_model.py, nothing else.
+#   embed  — network_mode: none. Anything that loads the model or produces
+#            vectors runs here, so "offline" is enforced by the kernel, not
+#            promised by a flag.
+#
+#   docker compose run --rm fetch
+#   docker compose run --rm embed pytest tests/test_embedding.py
+
+x-common: &common
+  build: .
+  image: authz-rag-embed
+  volumes:
+    - .:/app
+  working_dir: /app
+
+services:
+  fetch:
+    <<: *common
+    command: python scripts/fetch_embedding_model.py
+
+  embed:
+    <<: *common
+    network_mode: none
+    environment:
+      # Belt and braces: with no network the Hub client would fail anyway, but
+      # offline mode makes it fail at the call with a clear message instead of
+      # after a connection timeout.
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    command: ["python", "-c", "print('usage: docker compose run --rm embed <command>')"]

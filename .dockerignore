@@ -1,0 +1,6 @@
+# The build context needs only pyproject.toml and uv.lock; the repo arrives by
+# bind mount at run time. Excluding data/ keeps hundreds of MB of corpus and
+# model weights out of every build.
+*
+!pyproject.toml
+!uv.lock
