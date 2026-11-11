@@ -3,6 +3,7 @@ data/raw/*
 data/normalized/*
 data/index/*
 data/models/*
+data/chunks/*
 !**/.gitkeep
 
 # eval cache is never shared

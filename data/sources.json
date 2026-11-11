@@ -50,5 +50,8 @@
     "max_seq_length": 512,
     "device": "cpu",
     "dtype": "float32"
+  },
+  "chunking": {
+    "max_tokens": 512
   }
 }
