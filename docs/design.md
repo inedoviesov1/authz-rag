@@ -360,7 +360,7 @@ structural rather than cosmetic:
 
 | Layer | Sees `repo` | Why |
 |---|---|---|
-| Embedding input | No | Chunk text and at most `title`. Concatenating provenance into the embedded string lets the retriever learn it, which invalidates every retrieval-quality claim measured against canaries. |
+| Embedding input | No | Chunk text, `title`, and the chunk's heading path — all in-document text. Concatenating provenance into the embedded string lets the retriever learn it, which invalidates every retrieval-quality claim measured against canaries. |
 | PDP and PEP | Yes | `tenant` is derived from `repo` (§5.3). The enforcement layer is supposed to know. |
 | Citations, in the prompt and in the answer | No | Render `path`. This is the surface where a source id would reach the model. |
 

@@ -900,6 +900,39 @@ runs the same lockfile and the container becomes optional.
 
 ---
 
+## 2026-11-11 — Baseline chunker: where to cut, and what gets embedded
+
+Evidence, bge tokenizer over 288 normalized docs split on every heading: 2,484
+sections, median 223 tokens, p90 702; 17.1% exceed 512, 9.1% are under 64. Of
+the oversized, 77 contain a table, 44 a code block.
+
+**Options considered**
+
+- Split on every heading, or on H2 only.
+- Merge small adjacent sections, or keep them.
+- Oversized sections: pack whole paragraphs (tables split between rows with
+  the header repeated, code split between lines), fixed token windows, or
+  model truncation.
+- Overlap between sub-split pieces: none or ~50 tokens.
+- Embedded string: chunk text alone, or `title > heading path` plus chunk text,
+  with links reduced to their anchor text and `{#anchor}` ids dropped.
+
+**Chosen** Every heading; no merging; paragraph packing; no overlap;
+title + heading path, links as anchor text. The simplest cut that keeps §5.2
+safe and gives short sections enough context to be found.
+
+**Rejected** H2-only, because it raises the oversized share, so more sections
+get sub-split. Merging, because the mixed canary's body and appendix are H2
+siblings and would share a chunk again. Fixed windows, because they cut
+mid-sentence and leave table rows without their header. Truncation, because
+it silently drops the tails of 17% of sections. Bare chunk text, because a
+"Prerequisites" section would embed as generic prerequisites.
+
+**What would change this** M2 before/after numbers on merging, overlap, and
+H2-only splitting; all three are config-level changes to this chunker.
+
+---
+
 ## Open
 
 - Refusal policy: existence disclosure vs false denial (C1)
