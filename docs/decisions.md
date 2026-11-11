@@ -832,7 +832,7 @@ Evidence: 2,593 heading-split sections; estimated (words × 1.35) median 183
 tokens, p90 567; 35.6% exceed 256, 12.2% exceed 512.
 
 **Chosen** B: a 512 ceiling that fits most sections whole, plain
-sentence-transformers loading, about a minute to embed the corpus on CPU.
+sentence-transformers loading, about 7 minutes to embed the corpus on CPU in the container (measured 2026-11-11; estimated "a minute" when chosen).
 
 **Rejected** A, because a third of sections would need a second split, letting
 the model dictate the chunker. C, because it costs 3–4× the compute for a ~1.5
@@ -930,6 +930,34 @@ it silently drops the tails of 17% of sections. Bare chunk text, because a
 
 **What would change this** M2 before/after numbers on merging, overlap, and
 H2-only splitting; all three are config-level changes to this chunker.
+
+---
+
+## 2026-11-11 — Vector store for M0
+
+Scale: 3,089 chunks × 384 float32 ≈ 4.7 MB; exact search is one matrix product.
+
+**Options considered**
+
+- A: numpy — a `.npy` matrix plus chunk metadata as one immutable snapshot;
+  exact dot-product search with ties broken by `chunk_id`.
+- B: LanceDB — embedded columnar store; exact search until indexed, optional
+  ANN and full-text search, SQL-like `where` prefilter.
+- C: Chroma — embedded SQLite + HNSW; metadata `where` filters.
+
+**Chosen** A. The baseline is the exact oracle M2 measures ANN loss against,
+and enforcement becomes a boolean mask built from `can_access` results, so the
+policy is never re-expressed in a store's query language.
+
+**Rejected** B, chosen first and reversed the same day: its benefit
+(ANN and full-text search on one table) arrives only at M2, and an oracle that
+shares the code path under test is not independent. C, because every search
+is HNSW, so baseline numbers would carry ANN error from day one; it also needs
+telemetry checked and has no local BM25.
+
+**What would change this** M2 adapters (hnswlib/faiss, rank-bm25) costing more
+to maintain than an integrated store, or a corpus that grows past
+brute-force latency. LanceDB is the first challenger.
 
 ---
 

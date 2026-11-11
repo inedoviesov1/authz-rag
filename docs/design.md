@@ -503,7 +503,7 @@ a directory of files.
 |---|---|---|
 | Corpus | `git clone`, pinned SHAs | Recorded in `data/sources.json` |
 | Embeddings | Local sentence-transformers model, CPU, in a Linux container | Model id, revision and encode settings pinned in `data/sources.json`; libraries in `uv.lock` |
-| Vector store | LanceDB or Chroma, file-based | pgvector via Docker Compose only when B3 partitioning experiments need it |
+| Vector store | numpy matrix + chunk metadata, immutable snapshot, exact search | The exact oracle for M2; ANN backends (hnswlib/faiss) and pgvector added as adapters only when B1/B3 experiments need them |
 | Policy engine | Pure Python | No dependencies worth naming |
 | Harness | Python script | Writes JSON to `evals/runs/` |
 | Model calls | API | The only line item that costs money |
