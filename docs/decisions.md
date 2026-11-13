@@ -983,9 +983,43 @@ showing B equal or better. It re-embeds queries only.
 
 ---
 
+## 2026-11-13 — Refusal policy: what does a principal hear when the answer is in a document they cannot access? (C1)
+
+**Options considered**
+
+- A: "The docs do not cover that" — denied and unanswerable look identical.
+- B: "You do not have access to that."
+- C: "I found nothing you have access to on that" — one response for both
+  cases, true in both.
+- D: tiered by deciding gate — disclose for the scope tier (tenant,
+  entitlement), conceal for exclusion and releasability.
+
+**Chosen** C. Under pre-filtering the generator never sees denied content, so
+C needs no check against it; it is true whether the document exists or not,
+and it cannot disclose existence.
+
+**Rejected** A, because it is false when the document exists. B, because
+stating a denial requires scoring denied content for relevance — a threshold,
+a side channel (C6), and existence disclosed on every refusal. D, because it
+inherits B's denied-side check for the scope gates and needs a four-way
+outcome in every golden record; it is the M4/M5 candidate.
+
+_Consequences:_ `expected_per_principal` takes `answer` or `refuse` only.
+`existence_disclosure_rate` is zero by construction for the system's own
+refusals; it measures the model volunteering existence anyway. The policy
+includes answering only from retrieved content — public docs are in
+pretraining, so without it a refusal test measures memory, not enforcement.
+Cost accepted: `unanswerable` and unentitled refusals are indistinguishable
+in output, so `refusal_correctness` cannot tell a correct refusal from a
+lucky one by text alone.
+
+**What would change this** A requirement that users can request access, which
+needs them told what they lack; that is D.
+
+---
+
 ## Open
 
-- Refusal policy: existence disclosure vs false denial (C1)
 - Filtering strategy under selective predicates (B1, B2)
 - Judge model and rubric, with calibration results (E2)
 

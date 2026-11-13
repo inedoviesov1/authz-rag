@@ -735,6 +735,9 @@ shared index constitute exposure, and what the threat model actually is.
 access to that." The first is a lie that erodes trust when the user knows the
 document exists. The second discloses existence. There is no clean answer. Pick
 a policy, write down why, make evals assert it.
+**Resolved 2026-11-13:** one response for denied and unanswerable, true in
+both — "I found nothing you have access to on that" — and answers drawn only
+from retrieved content. See decision log.
 
 **C2. Citation as a leak channel.** Answer text and citation list fail
 independently and need separate scoring.
@@ -872,6 +875,8 @@ Seed entries:
 - Tenant modelling: hard partition versus need-to-know (A1, B3, G2) —
   **resolved 2026-08-26** (hard partition; region and owner_group dropped,
   entitlement added). See decision log.
-- Refusal policy: existence disclosure versus false denial (C1)
+- Refusal policy: existence disclosure versus false denial (C1) —
+  **resolved 2026-11-13** (uniform "nothing you have access to"; grounded
+  answers only). See decision log.
 - Filtering strategy under selective predicates (B1, B2)
 - Judge model and rubric, with calibration results (E2)
