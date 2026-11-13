@@ -21,7 +21,7 @@ reads model files from a local directory and refuses to fall back to the Hub.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, Protocol
 
@@ -119,6 +119,18 @@ def parse_embedding_config(raw: Mapping[str, Any]) -> EmbeddingConfig:
         device=str(raw["device"]),
         dtype=str(raw["dtype"]),
     )
+
+
+def document_vector_key(config: EmbeddingConfig) -> dict[str, Any]:
+    """The config fields that determine *document* vectors.
+
+    Everything except `query_prefix`, which only moves query vectors. The index
+    snapshot id hashes this, so changing the query prefix reuses the document
+    index; `query_prefix` belongs in the stage-1 retrieval cache key instead.
+    """
+    key = asdict(config)
+    del key["query_prefix"]
+    return key
 
 
 def model_dir(models_root: Path, config: EmbeddingConfig) -> Path:

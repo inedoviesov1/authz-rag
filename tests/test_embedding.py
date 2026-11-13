@@ -22,6 +22,7 @@ from authz_rag.retrieval.embedding import (
     EmbeddingConfigError,
     SentenceTransformerEmbedder,
     Vectors,
+    document_vector_key,
     model_dir,
     parse_embedding_config,
 )
@@ -159,3 +160,16 @@ def test_retrieval_sanity(real_embedder: SentenceTransformerEmbedder) -> None:
     )
     scores = docs @ query[0]
     assert scores[0] > scores[1]
+
+
+def test_query_prefix_does_not_key_document_vectors() -> None:
+    """Changing the query prefix must reuse the document index, not rebuild it."""
+    base = document_vector_key(parse_embedding_config(_raw()))
+    assert (
+        document_vector_key(parse_embedding_config(_raw(query_prefix="other: ")))
+        == base
+    )
+    assert (
+        document_vector_key(parse_embedding_config(_raw(document_prefix="d: "))) != base
+    )
+    assert "query_prefix" not in base

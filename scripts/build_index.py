@@ -6,8 +6,9 @@
 Runs in the container's `embed` service (no network): it needs torch. Run
 `scripts/build_chunks.py` on the host first.
 
-The snapshot id is a hash of everything that determines the vectors — the
-chunks file, the embedding pin, the batch size — so the same inputs always land
+The snapshot id is a hash of everything that determines the document vectors —
+the chunks file, the embedding pin minus `query_prefix` (it moves only query
+vectors), the batch size — so the same inputs always land
 in the same directory. If that directory exists, nothing is embedded and only
 `data/index/CURRENT` is pointed at it. That is the idempotency rule, and it is
 what makes the id usable in the stage-1 cache key (design §11.3).
@@ -30,6 +31,7 @@ import numpy as np
 
 from authz_rag.retrieval.embedding import (
     SentenceTransformerEmbedder,
+    document_vector_key,
     model_dir,
     parse_embedding_config,
 )
@@ -71,15 +73,15 @@ def point_current_at(sid: str) -> None:
 
 def main() -> int:
     sources = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
-    raw_embedding = sources["embedding_model"]
-    config = parse_embedding_config(raw_embedding)
+    config = parse_embedding_config(sources["embedding_model"])
+    embedding_key = document_vector_key(config)
     if not CHUNKS_PATH.is_file():
         raise SystemExit(
             f"{CHUNKS_PATH} not found. Run scripts/build_chunks.py on the host."
         )
 
     chunks_sha = sha256_file(CHUNKS_PATH)
-    sid = snapshot_id(chunks_sha, raw_embedding)
+    sid = snapshot_id(chunks_sha, embedding_key)
     target = INDEX_ROOT / sid
     INDEX_ROOT.mkdir(parents=True, exist_ok=True)
 
@@ -133,7 +135,7 @@ def main() -> int:
         "vectors_sha256": sha256_file(partial / VECTORS_FILE),
         "chunks_sha256": chunks_sha,
         "batch_size": BATCH_SIZE,
-        "embedding": raw_embedding,
+        "embedding": embedding_key,
         "corpus": {e["id"]: e["commit_sha"] for e in sources["corpus"]},
     }
     (partial / MANIFEST_FILE).write_text(

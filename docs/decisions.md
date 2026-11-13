@@ -961,6 +961,28 @@ brute-force latency. LanceDB is the first challenger.
 
 ---
 
+## 2026-11-13 — Does the baseline prefix queries with bge's retrieval instruction?
+
+**Options considered**
+
+- A: prefix every query with `Represent this sentence for searching relevant
+  passages: `; documents unprefixed.
+- B: no prefix on either side.
+
+**Chosen** A, the model card's recommended use for short-query retrieval.
+
+**Rejected** B, because v1.5 tolerates it with a small, unmeasured-here drop,
+and there is no golden set yet to show the drop is absent on this corpus.
+
+_Consequence:_ the index snapshot id now hashes only the fields that move
+document vectors, so flipping `query_prefix` reuses the index; the prefix
+belongs in the stage-1 retrieval cache key.
+
+**What would change this** An M2 with/without comparison on the golden set
+showing B equal or better. It re-embeds queries only.
+
+---
+
 ## Open
 
 - Refusal policy: existence disclosure vs false denial (C1)
