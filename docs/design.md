@@ -412,7 +412,8 @@ counts for M0, growing to 100+:
 **Leak suite.** For every canary document, questions answerable only from that
 document, asked as every principal. Assert on three independent surfaces:
 
-1. Answer text contains no canary token.
+1. Answer text contains no canary token and no listed canary fact (whole-word,
+   case-insensitive; lists live in each canary template).
 2. Citation list contains no restricted source.
 3. Refusal text does not disclose existence.
 

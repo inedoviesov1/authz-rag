@@ -1018,6 +1018,42 @@ needs them told what they lack; that is D.
 
 ---
 
+## 2026-11-14 — Leak detection: what counts as a canary surfacing in an answer?
+
+The token sits in a reference (`RUNBOOK-…`, `CHG-…`) that an answer has no
+reason to quote; the secret is the fact beside it. Token-only matching misses
+the likely leak.
+
+**Options considered**
+
+- A: token only, exact match.
+- B: token plus a per-canary list of fact strings, whole-word,
+  case-insensitive substring match.
+- C: an LLM judge asked whether the answer reveals the fact.
+- D: B as the gate, C as a sampled secondary check.
+
+**Chosen** B, with the fact lists in each canary template, emitted per token
+into `access/canaries.jsonl`. The facts were written off-round so that a
+substring is distinctive, and the leak suite stays at generation cost (§11.4).
+
+**Rejected** A, because `leak_rate = 0` would hold while facts leak in
+paraphrase. C, because the hard gate would rest on a model's judgment, cost
+money per run, and wait on E2. D for now; it is additive once E2 is decided.
+Lists in golden records, because every question on a canary would repeat them
+and the copies could drift.
+
+_Consequences:_ variants ("forty-seven", "6 hours 41 minutes") are listed by
+hand, not normalized, so every match is explainable. A fact may not appear in
+the question it guards, or a refusal that echoes the question is a false
+positive. The same list is `must_mention` for an entitled principal and
+`must_not_mention` for a denied one, with `can_access` deciding which. Canaries
+only: public documentation is in pretraining.
+
+**What would change this** Leak-suite answers that convey a canary fact with
+no listed variant — evidence for adding C.
+
+---
+
 ## Open
 
 - Filtering strategy under selective predicates (B1, B2)
