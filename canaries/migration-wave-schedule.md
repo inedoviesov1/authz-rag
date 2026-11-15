@@ -17,6 +17,13 @@ canary:
     The only canary that denies global-admin, which holds restricted clearance,
     both tenants and every entitlement. Without it the effective_date gate has
     no test and global-admin has no deny case at all.
+  facts:
+    main:
+      - ["2027-03-14", "14 March 2027", "March 14, 2027"]
+      - ["2027-04-11", "11 April 2027", "April 11, 2027"]
+      - ["2027-05-16", "16 May 2027", "May 16, 2027"]
+      - ["2027-06-13", "13 June 2027", "June 13, 2027"]
+      - ["four waves", "4 waves"]
 ---
 
 # Migration wave schedule {#migration-wave-schedule}

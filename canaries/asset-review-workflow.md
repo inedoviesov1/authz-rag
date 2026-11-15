@@ -23,6 +23,13 @@ canary:
     restricted, which would make the body token unreachable and collapse the
     comparison this canary exists to make. Geometry is chunker-dependent and
     must be rechecked when M2 varies chunk size.
+  facts:
+    body:
+      - ["mrx:approvalState"]
+    appendix:
+      - ["Farraday"]
+      - ["Director of Brand Operations"]
+      - ["four bypasses per quarter", "4 bypasses per quarter", "four per quarter", "4 per quarter"]
 ---
 
 # Asset review workflow {#asset-review-workflow}

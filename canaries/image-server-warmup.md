@@ -18,6 +18,10 @@ canary:
     holds it on the onprem tenant. Without this canary every DM allow case is
     the all-seeing principal, and an over-permissive DM filter would show only
     as leaks, never as a recall loss on a legitimate reader.
+  facts:
+    main:
+      - ["Eighteen breakpoints", "18 breakpoints"]
+      - ["Eighteen", "18 pre-rendered"]
 ---
 
 # Image server warm-up profiles {#image-server-warmup}

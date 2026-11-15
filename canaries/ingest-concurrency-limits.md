@@ -17,6 +17,11 @@ canary:
     contractor holds internal clearance, the saas tenant and assets-base, so
     deny_groups is the only rule that can deny it. marketing-analyst is
     identical but for groups and must be allowed.
+  facts:
+    main:
+      - ["47", "forty-seven"]
+      - ["ingestPipelineConcurrency"]
+      - ["eleven days", "11 days"]
 ---
 
 # Ingestion concurrency limits for managed tenants {#ingestion-concurrency-limits}

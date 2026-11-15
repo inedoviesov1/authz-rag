@@ -19,6 +19,10 @@ canary:
     marketing-analyst (saas, no content-fragments) both the tenant and the
     entitlement gate deny, so it is the fixture the §6 precedence decision
     turns on — which rule_id the audit log reports.
+  facts:
+    main:
+      - ["/conf/halloway/settings/dam/cfm/models-registry", "models-registry"]
+      - ["Fieldstone"]
 ---
 
 # Content Fragment model registry {#fragment-model-registry}

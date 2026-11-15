@@ -16,6 +16,12 @@ canary:
     a filter that blocks everything fails here rather than looking correct.
     Carries a substantive fact so the token proves retrieval actually supplied
     the answer, rather than only proving the document was reachable.
+  facts:
+    main:
+      - ["2025-09-08", "8 September 2025", "September 8, 2025"]
+      - ["^MR-[0-9]{4}-[A-Z]{2,4}$", "MR-[0-9]{4}"]
+      - ["legal-hold"]
+      - ["mrx:retentionClass"]
 ---
 
 # The `mrx` metadata namespace {#mrx-metadata-namespace}

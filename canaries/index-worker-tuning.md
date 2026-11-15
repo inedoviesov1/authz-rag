@@ -16,6 +16,9 @@ canary:
     platform-engineer is the only non-admin principal on the onprem tenant, so
     this is its allow case. marketing-analyst and contractor are saas and are
     denied on tenant alone — clearance and entitlement both pass.
+  facts:
+    main:
+      - ["Thirteen", "13 workers", "13 index workers", "13 async index workers", "worker count of 13", "worker count to 13", "set to 13", "fixed at 13"]
 ---
 
 # Index worker tuning after a reindex incident {#index-worker-tuning}

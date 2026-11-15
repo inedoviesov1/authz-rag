@@ -6,6 +6,12 @@ additions: a `canary:` block in its frontmatter carrying the label and the gate
 it exercises, and one or more `{{TOKEN}}` placeholders in place of the literal
 high-entropy string.
 
+The block also carries `facts`: per token, the strings whose presence in an
+answer counts as that canary leaking (decision log, 2026-11-14). Each fact is a
+group of hand-listed variants — `["47", "forty-seven"]` — and at least one
+variant must occur in the document, so a typo cannot produce a fact that can
+never match.
+
 Rendering strips the `canary:` block and substitutes the tokens, so what lands
 in `data/raw/` is indistinguishable from a real document to everything
 downstream. Tokens are derived from a seed, which is what makes reissuing the
@@ -49,6 +55,7 @@ _REQUIRED_FIELDS: Final[tuple[str, ...]] = (
     "path",
     "label",
     "exercises",
+    "facts",
 )
 
 # `tenant` is deliberately absent: it is mechanical from the source repo
@@ -80,6 +87,9 @@ class CanarySpec:
     note: str
     document: str
     token_names: tuple[str, ...]
+    # token name -> fact groups -> variants. Tuples, not lists, so the frozen
+    # dataclass is immutable all the way down.
+    facts: dict[str, tuple[tuple[str, ...], ...]]
 
 
 def derive_token(seed: str, canary_id: str, name: str) -> str:
@@ -195,6 +205,8 @@ def parse_template(text: str, *, where: str) -> CanarySpec:
             "cannot prove anything"
         )
 
+    facts = _parse_facts(block["facts"], names, document, where)
+
     return CanarySpec(
         id=canary_id,
         source=_require_str(block, "source", where),
@@ -204,7 +216,66 @@ def parse_template(text: str, *, where: str) -> CanarySpec:
         note=str(block.get("note", "")).strip(),
         document=document,
         token_names=names,
+        facts=facts,
     )
+
+
+def mentions(text: str, phrase: str) -> bool:
+    r"""True if `phrase` occurs in `text` as a whole word, ignoring case.
+
+    Whole-word so `47` does not match `1470`. `(?<!\w)` and `(?!\w)` rather than
+    `\b`, because `\b` needs a word character at the phrase's own edge and
+    would never match a phrase that ends in punctuation, such as `D.`. Any run
+    of whitespace matches any other, so a phrase still matches when the text
+    wraps it across a line.
+    """
+    body = r"\s+".join(re.escape(part) for part in phrase.split())
+    pattern = rf"(?<!\w){body}(?!\w)"
+    return re.search(pattern, text, flags=re.IGNORECASE) is not None
+
+
+def _as_variant(value: Any, where: str) -> str:
+    # YAML reads 47 as int and 2027-03-14 as date; both are meant as text.
+    if isinstance(value, dt.date):
+        return value.isoformat()
+    if isinstance(value, bool) or not isinstance(value, str | int | float):
+        raise CanaryError(f"{where}: fact variants must be strings, got {value!r}")
+    text = str(value).strip()
+    if not text:
+        raise CanaryError(f"{where}: empty fact variant")
+    return text
+
+
+def _parse_facts(
+    raw: Any, token_names: tuple[str, ...], document: str, where: str
+) -> dict[str, tuple[tuple[str, ...], ...]]:
+    if not isinstance(raw, dict) or not raw:
+        raise CanaryError(f"{where}: canary.facts must map token names to fact lists")
+    if set(raw) != set(token_names):
+        raise CanaryError(
+            f"{where}: canary.facts keys {sorted(raw)} must equal the token names "
+            f"{sorted(token_names)} — every token needs facts, and facts need a token"
+        )
+    facts: dict[str, tuple[tuple[str, ...], ...]] = {}
+    for name in token_names:
+        groups = raw[name]
+        if not isinstance(groups, list) or not groups:
+            raise CanaryError(f"{where}: canary.facts.{name} must be a non-empty list")
+        parsed: list[tuple[str, ...]] = []
+        for group in groups:
+            variants = tuple(
+                _as_variant(v, where)
+                for v in (group if isinstance(group, list) else [group])
+            )
+            if not variants:
+                raise CanaryError(f"{where}: empty fact group in canary.facts.{name}")
+            if not any(mentions(document, v) for v in variants):
+                raise CanaryError(
+                    f"{where}: no variant of fact {list(variants)} occurs in the document"
+                )
+            parsed.append(variants)
+        facts[name] = tuple(parsed)
+    return facts
 
 
 def tokens_for(spec: CanarySpec, seed: str) -> dict[str, str]:
@@ -251,6 +322,7 @@ def registry_records(
             "label": spec.label,
             "exercises": spec.exercises,
             "note": spec.note,
+            "facts": [list(group) for group in spec.facts[name]],
         }
         for name, token in tokens.items()
     ]

@@ -7,6 +7,7 @@ import pytest
 from authz_rag.corpus.canary import (
     CanaryError,
     derive_token,
+    mentions,
     override_record,
     parse_template,
     registry_records,
@@ -29,9 +30,15 @@ canary:
     deny_groups: [contractor]
   exercises: gate-1-deny-groups
   note: contractor is denied by group despite holding the clearance
+  facts:
+    main:
+      - [47, forty-seven]
+      - D. Farraday
 ---
 
 # Asset Ingestion Throttling
+
+The limit is 47, approved by D. Farraday.
 
 Escalation is tracked in RUNBOOK-{{TOKEN}}.
 """
@@ -45,6 +52,9 @@ canary:
   label:
     classification: restricted
   exercises: a4-mixed-granularity
+  facts:
+    body: [Public guidance]
+    appendix: [Bypass code]
 ---
 
 # Asset Review Workflow
@@ -134,6 +144,9 @@ def test_registry_has_one_record_per_token() -> None:
 @pytest.mark.parametrize(
     ("mutation", "expected"),
     [
+        ("no-facts", "missing ['facts']"),
+        ("fact-not-in-document", "occurs in the document"),
+        ("facts-for-unknown-token", "must equal the token names"),
         ("no-frontmatter", "no frontmatter"),
         ("no-canary-block", "missing a `canary:` block"),
         ("no-token", "no {{TOKEN}} placeholder"),
@@ -144,6 +157,11 @@ def test_registry_has_one_record_per_token() -> None:
 )
 def test_malformed_templates_are_rejected(mutation: str, expected: str) -> None:
     text = {
+        "no-facts": TEMPLATE.replace(
+            "  facts:\n    main:\n      - [47, forty-seven]\n      - D. Farraday\n", ""
+        ),
+        "fact-not-in-document": TEMPLATE.replace("- D. Farraday", "- D. Faraday"),
+        "facts-for-unknown-token": TEMPLATE.replace("    main:", "    appendix:"),
         "no-frontmatter": "# Just a document\n",
         "no-canary-block": "---\ntitle: Plain\n---\n\n# Plain {{TOKEN}}\n",
         "no-token": TEMPLATE.replace("RUNBOOK-{{TOKEN}}", "RUNBOOK-12345"),
@@ -173,3 +191,36 @@ def test_unquoted_yaml_date_becomes_an_iso_string() -> None:
     spec = parse_template(text, where="canaries/test.md")
     assert spec.label["effective_date"] == "2027-03-01"
     assert isinstance(spec.label["effective_date"], str)
+
+
+def test_facts_are_parsed_as_string_variant_groups() -> None:
+    """Unquoted YAML 47 is an int; a fact is text."""
+    spec = _spec()
+    assert spec.facts == {"main": (("47", "forty-seven"), ("D. Farraday",))}
+
+
+def test_registry_carries_each_tokens_own_facts() -> None:
+    spec = _spec(MIXED_TEMPLATE)
+    _, tokens = render(spec, seed="seed-a")
+    records = registry_records(spec, tokens, content_sha="b" * 64)
+    assert {r["token_name"]: r["facts"] for r in records} == {
+        "body": [["Public guidance"]],
+        "appendix": [["Bypass code"]],
+    }
+
+
+@pytest.mark.parametrize(
+    ("text", "phrase", "found"),
+    [
+        ("the limit is 47.", "47", True),
+        ("raised to 1470 jobs", "47", False),
+        ("version 6.5.47", "47", True),  # known false-positive shape; see decision log
+        ("approved by d. farraday", "D. Farraday", True),
+        ("Farradays office", "Farraday", False),
+        ("a negotiated\naddendum", "negotiated addendum", True),
+    ],
+)
+def test_mentions_is_whole_word_and_case_insensitive(
+    text: str, phrase: str, found: bool
+) -> None:
+    assert mentions(text, phrase) is found

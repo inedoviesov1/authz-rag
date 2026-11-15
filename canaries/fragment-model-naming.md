@@ -18,6 +18,9 @@ canary:
     Assets corpus. Only global-admin holds the entitlement. Filed at a flat
     path rather than under content-fragments/, so the path rule says
     assets-base and the override contradicts it.
+  facts:
+    main:
+      - ["mr-<domain>-<entity>-v<major>"]
 ---
 
 # Content Fragment model naming standard {#fragment-model-naming}

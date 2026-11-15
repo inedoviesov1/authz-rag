@@ -16,6 +16,13 @@ canary:
     platform-engineer holds confidential clearance and the onprem tenant, so
     clearance is the only rule that can deny it. Exercises the top rung, which
     no real corpus document ever reaches.
+  facts:
+    main:
+      - ["6h 41m", "6 hours 41 minutes", "6 hours and 41 minutes"]
+      - ["2,914", "2914"]
+      - ["2,871", "2871"]
+      - ["43 unrecoverable", "43 assets", "43 were unrecoverable"]
+      - ["18 April 2026", "April 18, 2026", "2026-04-18"]
 ---
 
 # Post-incident review — asset loss during datastore maintenance {#asset-loss-postmortem}

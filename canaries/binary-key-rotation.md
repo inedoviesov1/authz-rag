@@ -16,6 +16,11 @@ canary:
     marketing-analyst holds internal clearance, the saas tenant and
     assets-base, so clearance is the only rule that can deny it. global-admin
     is the allow case.
+  facts:
+    main:
+      - ["61-day", "61 days", "61 day"]
+      - ["Tidewater"]
+      - ["nine days", "9 days"]
 ---
 
 # Binary datastore key rotation {#binary-key-rotation}

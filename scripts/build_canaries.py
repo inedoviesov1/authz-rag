@@ -41,6 +41,7 @@ from typing import Any
 from authz_rag.corpus.canary import (
     CanaryError,
     CanarySpec,
+    mentions,
     override_record,
     parse_template,
     registry_records,
@@ -172,6 +173,34 @@ def scan_real_corpus(sources: dict[str, Any], tokens: dict[str, str]) -> list[st
     return hits
 
 
+def fact_corpus_hits(sources: dict[str, Any], specs: list[CanarySpec]) -> list[str]:
+    """How many real documents mention each fact variant. Informational.
+
+    Unlike a token, a fact is allowed to occur in public docs — `47` surely
+    does. A hit is not a leak; it is a measure of false-positive risk: an
+    unentitled answer drawn from a real document that happens to contain the
+    variant would be flagged. The author reads these and decides whether a
+    variant is distinctive enough to keep.
+    """
+    texts = [
+        path.read_text(encoding="utf-8", errors="replace")
+        for source in sources["corpus"]
+        if (RAW_DIR / source["id"]).is_dir()
+        for path in (RAW_DIR / source["id"]).rglob("*.md")
+    ]
+    lines: list[str] = []
+    for spec in specs:
+        for name, groups in spec.facts.items():
+            for group in groups:
+                for variant in group:
+                    n = sum(mentions(text, variant) for text in texts)
+                    if n:
+                        lines.append(
+                            f"{spec.id}/{name}: {variant!r} in {n} real documents"
+                        )
+    return lines
+
+
 def main() -> int:
     try:
         sources = load_sources()
@@ -217,6 +246,7 @@ def main() -> int:
 
         removed = prune_stale(declared, rendered_paths)
         hits = scan_real_corpus(sources, token_owners)
+        fact_hits = fact_corpus_hits(sources, specs)
     except (CanaryError, RuleError, KeyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -258,6 +288,11 @@ def main() -> int:
             print(f"  {hit}", file=sys.stderr)
         return 1
     print(f"  §5.2 corpus scan: {len(token_owners)} tokens, zero hits")
+
+    if fact_hits:
+        print("\nfact variants also found in the real corpus (false-positive risk):")
+        for line in fact_hits:
+            print(f"  {line}")
 
     if warnings:
         print("\nwarnings:")

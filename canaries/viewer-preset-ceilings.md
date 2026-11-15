@@ -17,6 +17,10 @@ canary:
     marketing-analyst passes tenant and clearance but holds assets-base only,
     so entitlement is the only rule that can deny it. Filed at a flat path so
     the path rule says assets-base and the override disagrees.
+  facts:
+    main:
+      - ["340"]
+      - ["negotiated addendum"]
 ---
 
 # Viewer preset ceilings for managed tenants {#viewer-preset-ceilings}
