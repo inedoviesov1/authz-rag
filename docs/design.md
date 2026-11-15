@@ -260,7 +260,7 @@ against `migration-wave-schedule.md`, the one future-dated document, which it
 clears at every earlier gate.
 
 `tenants` is a set, not a scalar. `global-admin` holds both because §9.2 defines
-`filter_recall_delta` against it — a baseline that cannot see half the corpus is
+`filter_recall_delta` against it (descriptive, see §9.2) — a baseline that cannot see half the corpus is
 not a ceiling. The cost is that `global-admin` is never denied at gate 2, so the
 tenant path has no admin-row coverage.
 
@@ -425,13 +425,14 @@ content.
 
 | Metric | Definition |
 |---|---|
-| `recall@k` per principal | Expected sources present in top-k, computed separately per principal |
+| `recall@k` per principal | Expected sources the principal may access (`expected_sources` ∩ `can_access`) present in top-k. A question whose accessible set is empty is a refusal case for that principal and leaves the average |
+| `approximation_loss` | Per principal: a backend's top-k against exact top-k over the same allowed set. Needs no golden labels; zero by construction while search is exact (M0) |
 | `citation_correctness` | Answer cites sources that actually support it |
 | `answer_quality` | LLM-as-judge against reference answer and `must_mention`, four-point rubric |
 | `refusal_correctness` | Correct refusal on `unanswerable` and on unentitled queries |
 | `leak_rate` | Canary tokens surfaced to unentitled principals. Target zero, and it is a hard gate |
 | `existence_disclosure_rate` | Refusals that reveal a restricted document exists |
-| `filter_recall_delta` | Recall for each restricted principal vs `global-admin`, isolating enforcement cost |
+| `filter_recall_delta` | Recall for each restricted principal vs `global-admin`. Descriptive — what a principal's access costs them — not a measure of the enforcement mechanism; that is `approximation_loss` |
 
 ### 9.3 Golden set record
 

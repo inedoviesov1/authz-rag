@@ -1054,6 +1054,38 @@ no listed variant — evidence for adding C.
 
 ---
 
+## 2026-11-14 — What does `filter_recall_delta` measure, and what replaces it as the enforcement-cost metric?
+
+Restricted-vs-admin recall mixes three causes: correct denials (already scored
+by `refusal_correctness`), allowed results lost by the filtering mechanism
+(the B1/B2 question), and recall *gained* when filtering removes competitors —
+111 chunk pairs are identical across 6.5 and Cloud Service.
+
+**Options considered**
+
+- A: keep it, relabelled descriptive.
+- B: replace it with recall@k against accessible evidence
+  (`expected_sources` ∩ `can_access`) plus `approximation_loss` (backend vs
+  exact top-k over the same allowed set).
+- C: B, plus keep the admin delta, labelled descriptive.
+
+**Chosen** C. Accessible-evidence recall is the honest per-principal quality
+number; `approximation_loss` isolates mechanism loss, needs no golden labels,
+and is what B1/B2 will be decided on. The delta stays as the user-facing
+"what entitlements cost" figure.
+
+**Rejected** A, because M2 would have no measure of the filtering mechanism.
+B, only because the descriptive delta is free and serves the demo.
+
+_Consequence:_ the harness asserts, for every answerable golden record, that
+`expected_per_principal[p] == "answer"` exactly when `p` can access at least
+one expected source — hand-written expectations checked against the PDP.
+
+**What would change this** Nothing likely; it is a metric definition, and the
+three numbers are independent.
+
+---
+
 ## Open
 
 - Filtering strategy under selective predicates (B1, B2)
