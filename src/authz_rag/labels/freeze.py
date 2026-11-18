@@ -14,8 +14,9 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Iterable
+from datetime import date
 
-from authz_rag.labels.model import Label
+from authz_rag.labels.model import Label, LabelSource
 
 
 def serialize(labels: Iterable[Label]) -> str:
@@ -30,6 +31,34 @@ def serialize(labels: Iterable[Label]) -> str:
         for label in labels
     ]
     return "".join(f"{line}\n" for line in lines)
+
+
+def parse_labels(text: str) -> tuple[Label, ...]:
+    """The inverse of `serialize`: access/labels.jsonl text back into labels."""
+    labels: list[Label] = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        labels.append(
+            Label(
+                path=r["path"],
+                content_sha=r["content_sha"],
+                classification=r["classification"],
+                entitlement=r["entitlement"],
+                tenant=r["tenant"],
+                deny_groups=tuple(r["deny_groups"]),
+                effective_date=(
+                    date.fromisoformat(r["effective_date"])
+                    if r["effective_date"]
+                    else None
+                ),
+                # `**` unpacks a dict into keyword arguments:
+                # LabelSource(entitlement=..., classification=..., ...).
+                label_source=LabelSource(**r["label_source"]),
+            )
+        )
+    return tuple(labels)
 
 
 def labels_sha(text: str) -> str:
