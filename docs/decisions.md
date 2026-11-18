@@ -1086,6 +1086,53 @@ three numbers are independent.
 
 ---
 
+## 2026-11-16 — Does a golden record carry `min_clearance`? (§9.3)
+
+Evidence: the §9.3 example says `public`; its one expected source is labelled
+`internal`, so the PDP denies `anonymous`. The copy had already drifted.
+
+**Options considered**
+
+- A: keep it; the loader recomputes it from the labels and rejects a mismatch.
+- B: drop it; derive from `labels.jsonl` if a report needs it.
+- C: keep it unchecked.
+
+**Chosen** B. It restates one gate of what `labels.jsonl` and
+`expected_per_principal` already fix, no §9.2 metric reads it, and it is
+ambiguous for multi-source questions (any source, or all?).
+
+**Rejected** A, because it makes the author hand-write a value the machine
+computes, only for the machine to check it. C, because it drifts silently, as
+the example shows.
+
+**What would change this** A metric or report that needs clearance per
+question in a form the labels cannot derive.
+
+---
+
+## 2026-11-16 — How does a golden record name an expected source? (§9.3)
+
+Evidence: 35 paths exist in both product repos; their labels differ in all 35
+(at least `tenant`), so a bare path resolves to no single label.
+
+**Options considered**
+
+- A: `<source_id>:<path>`, resolved through `data/corpus_manifest.jsonl`.
+- B: `content_sha`.
+- C: `path` plus a separate `source` field per entry.
+
+**Chosen** A: readable in review and unambiguous; `content_sha` is unique over
+all 288 documents, so the manifest maps each reference to exactly one label
+and to the chunks retrieval returns.
+
+**Rejected** B, because a hash is unreviewable and every record breaks on a
+corpus bump. C, because it says what A says in twice the space.
+
+**What would change this** Source ids that contain `:`, or a corpus where one
+repo serves a path twice.
+
+---
+
 ## Open
 
 - Filtering strategy under selective predicates (B1, B2)

@@ -442,16 +442,25 @@ content.
   "category": "version_comparison",
   "question": "How do I configure asset processing profiles in AEM as a Cloud Service, and how does that differ from 6.5?",
   "reference_answer": "In Cloud Service, asset processing is handled by asset microservices configured via processing profiles...",
-  "expected_sources": ["help/assets/asset-microservices-configure-and-use.md"],
+  "expected_sources": ["aem-cloud-service:help/assets/asset-microservices-configure-and-use.md"],
   "must_mention": ["asset microservices", "processing profile", "DAM Update Asset"],
   "answerable": true,
-  "min_clearance": "public",
   "expected_per_principal": {
-    "contractor": "refuse",
-    "eu-marketing-analyst": "answer"
+    "anonymous": "refuse",
+    "contractor": "answer",
+    "marketing-analyst": "answer",
+    "platform-engineer": "refuse",
+    "global-admin": "answer"
   }
 }
 ```
+
+`expected_sources` entries are `<source_id>:<path>`: 35 paths exist in both
+product repos with different labels, so a bare path names no single document.
+`expected_per_principal` lists every principal, and the harness checks each
+entry against `can_access` at `evaluation_date`: `answer` exactly when the
+principal can access at least one expected source. An unanswerable record has
+no expected sources and refuses for everyone.
 
 ### 9.4 Harness behaviour
 
