@@ -1,0 +1,3653 @@
+{
+ "stage": 1,
+ "pins": {
+  "corpus": {
+   "aem-cloud-service": "1cd7add7d03f5317fbca9351f66be11cad322ac6",
+   "aem-65": "5cde81fcbc80fb558298068076cf775f87553c28",
+   "canaries": "b280fa74ae687cb4950c06f81c5fd806ce17c511448a6199f9c9ae5b08095e17"
+  },
+  "labels_sha": "3a1f26d3ee85c16f6106fc1ade95fa3dc8fd79e7b1301cdb1b7de349adf620cc",
+  "evaluation_date": "2026-10-22",
+  "index_snapshot_id": "763e7f92720577ec",
+  "query_prefix": "Represent this sentence for searching relevant passages: "
+ },
+ "golden_files": [
+  "m0.jsonl"
+ ],
+ "results": [
+  {
+   "question_id": "fl-upload-restrictions-cs",
+   "category": "factual_lookup",
+   "principal": "anonymous",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#10",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#17",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "f5eed0aea4a543746d5d7d80bb72a1c0838d7dd496197f22722ef1037cccb4a4",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-upload-restrictions-cs",
+   "category": "factual_lookup",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#10",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#17",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "cbbbd8d626ffa49de32bbbcbad82d240129bcae115c5479a622d1e43b9b7e1cd",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-upload-restrictions-cs",
+   "category": "factual_lookup",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#10",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#17",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "eed8f56596e82ba3b9d40f0e78a5410150b26d888aa000b0bb0789c0e87e1211",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-upload-restrictions-cs",
+   "category": "factual_lookup",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#10",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#17",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#1"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "d61a9e7f3ba9db17bc5b4b02195fc44d8c43165a0ca39a8f2e7736eb9b73f759",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-upload-restrictions-cs",
+   "category": "factual_lookup",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#10",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#17",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "1e7f6a69acf40893c22c58473ec834437cea771cc2588a088adb6db8a12a75f9",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-private-folder-roles",
+   "category": "factual_lookup",
+   "principal": "anonymous",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#1",
+    "aem-65:help/assets/private-folder.md#1",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-cloud-service:help/assets/share-assets.md#8",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-cloud-service:help/assets/share-assets.md#0",
+    "aem-65:help/assets/manage-assets.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "72bfe9a23fac7d1285d63b4a874d9ca524e11caa546b4f9795382f5f1a277139",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-private-folder-roles",
+   "category": "factual_lookup",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#1",
+    "aem-65:help/assets/private-folder.md#1",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-cloud-service:help/assets/share-assets.md#8",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-cloud-service:help/assets/share-assets.md#0",
+    "aem-65:help/assets/manage-assets.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "4b18f01650a769dac418aa177cbf33a37f24cc570c86f8e9d99f274db06cf82b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-private-folder-roles",
+   "category": "factual_lookup",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#1",
+    "aem-65:help/assets/private-folder.md#1",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-cloud-service:help/assets/share-assets.md#8",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-cloud-service:help/assets/share-assets.md#0",
+    "aem-65:help/assets/manage-assets.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "16c40737218213d153b660a1b5b75f4d49a58df94d3c757f23f78a9291bec64e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-private-folder-roles",
+   "category": "factual_lookup",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#1",
+    "aem-65:help/assets/private-folder.md#1",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-cloud-service:help/assets/share-assets.md#8",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-cloud-service:help/assets/share-assets.md#0",
+    "aem-65:help/assets/manage-assets.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "97464d92414a6f74ac17a222fe2ce1d027ca04ce420d816b8ddca0b42506a2d7",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-private-folder-roles",
+   "category": "factual_lookup",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/private-folder.md",
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#1",
+    "aem-65:help/assets/private-folder.md#1",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-cloud-service:help/assets/share-assets.md#8",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#11",
+    "aem-cloud-service:help/assets/share-assets.md#0",
+    "aem-65:help/assets/manage-assets.md#1"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "53724ad3d46d325087e9a31ba72f561a034cdd2600e0159c87cbb8e9905d1dbf",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-duplicate-detection-65",
+   "category": "factual_lookup",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-65:help/assets/manage-assets.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#3",
+    "aem-65:help/assets/asset-selector.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#21",
+    "aem-65:help/assets/search-assets.md#22"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "ee2530cb40a40e9436b7353b647f2ba4828fef2252e1b987a9447bacb2ec0422",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-duplicate-detection-65",
+   "category": "factual_lookup",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-65:help/assets/manage-assets.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#3",
+    "aem-65:help/assets/asset-selector.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#21",
+    "aem-65:help/assets/search-assets.md#22"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "6ba7058b5287598e70a2f86659d512445fc1c4e30ad71bf35f774cdd916c4823",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-duplicate-detection-65",
+   "category": "factual_lookup",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-65:help/assets/manage-assets.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#3",
+    "aem-65:help/assets/asset-selector.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#21",
+    "aem-65:help/assets/search-assets.md#22"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "65304bcd2e527ce753cb800b54abd34702f063c1d96e678a3a9cedb1e7042f61",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-duplicate-detection-65",
+   "category": "factual_lookup",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/duplicate-detection.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-65:help/assets/manage-assets.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#3",
+    "aem-65:help/assets/asset-selector.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#21",
+    "aem-65:help/assets/search-assets.md#22"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "d4a86e04278658d95c554df435e81aefa7dc46843bd5ce284bd2caa77ff81580",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-duplicate-detection-65",
+   "category": "factual_lookup",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/duplicate-detection.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-65:help/assets/manage-assets.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#3",
+    "aem-65:help/assets/asset-selector.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/search-assets.md#21",
+    "aem-65:help/assets/search-assets.md#22"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "88ccb4ea9afcff09b180c02e6102debea2a6cc7ea2640282608c46c6537ed4b8",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-hotlink-protection-dm",
+   "category": "factual_lookup",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/working-with-selectors.md#2",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/delivering-dynamic-media-assets.md#0",
+    "aem-65:help/assets/config-dynamic.md#9",
+    "aem-cloud-service:help/assets/dynamic-media/delivering-dynamic-media-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#66",
+    "aem-65:help/assets/administering-dynamic-media.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "096fbe4d56dffcc14094c895a8d5c529a76f248d07aed1f87ee17cac651e4bdc",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-hotlink-protection-dm",
+   "category": "factual_lookup",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/working-with-selectors.md#2",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/delivering-dynamic-media-assets.md#0",
+    "aem-65:help/assets/config-dynamic.md#9",
+    "aem-cloud-service:help/assets/dynamic-media/delivering-dynamic-media-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#66",
+    "aem-65:help/assets/administering-dynamic-media.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "b38b5318609f827f704c8c8e740919c577a6cc09c3a0492df33d4b6c0eab8ced",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-hotlink-protection-dm",
+   "category": "factual_lookup",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/working-with-selectors.md#2",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/delivering-dynamic-media-assets.md#0",
+    "aem-65:help/assets/config-dynamic.md#9",
+    "aem-cloud-service:help/assets/dynamic-media/delivering-dynamic-media-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#66",
+    "aem-65:help/assets/administering-dynamic-media.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "2457e48264a368da15e5a83e1946eed2e1ea002f7607cfb4215258d6be0086d3",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-hotlink-protection-dm",
+   "category": "factual_lookup",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/hotlink-protection.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/working-with-selectors.md#2",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/delivering-dynamic-media-assets.md#0",
+    "aem-65:help/assets/config-dynamic.md#9",
+    "aem-cloud-service:help/assets/dynamic-media/delivering-dynamic-media-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#66",
+    "aem-65:help/assets/administering-dynamic-media.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "4cd2ab66bdd3562cfb349d97745eca98d2a476a5af620f3e5937259d7f6c67ea",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-hotlink-protection-dm",
+   "category": "factual_lookup",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/hotlink-protection.md",
+    "aem-cloud-service:help/assets/dynamic-media/hotlink-protection.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/hotlink-protection.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/working-with-selectors.md#2",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/delivering-dynamic-media-assets.md#0",
+    "aem-65:help/assets/config-dynamic.md#9",
+    "aem-cloud-service:help/assets/dynamic-media/delivering-dynamic-media-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#66",
+    "aem-65:help/assets/administering-dynamic-media.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "3932a972c8c7cc9b969aa9d6ca30877d140bdf758e2569ef8ce2868b3d6c8ca3",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-cf-model-prerequisites",
+   "category": "factual_lookup",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments.md#8",
+    "aem-65:help/assets/content-fragments/content-fragments.md#8",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#0",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "0f459a2cbb050e4264e3495b8e1fbedf15dc394f5cdec5d73b716a822909ccc0",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-cf-model-prerequisites",
+   "category": "factual_lookup",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments.md#8",
+    "aem-65:help/assets/content-fragments/content-fragments.md#8",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#0",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "849f2e65ff894dc997995595407182029746098e8d4dd10bf2dfe4f1029949fc",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-cf-model-prerequisites",
+   "category": "factual_lookup",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments.md#8",
+    "aem-65:help/assets/content-fragments/content-fragments.md#8",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#0",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "d3cf124e5b47d341c3ffe65a7a92e9472ecdfd3bb49c3d7dbd3f1c0404b96510",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-cf-model-prerequisites",
+   "category": "factual_lookup",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments.md#8",
+    "aem-65:help/assets/content-fragments/content-fragments.md#8",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#0",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "314a9d122422c79e0af2b1632376b2d60296c91085630717cebd050c6dc0944f",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-cf-model-prerequisites",
+   "category": "factual_lookup",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/content-fragments/content-fragments-configuration-browser.md",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-configuration-browser.md",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#1",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#1",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments.md#8",
+    "aem-65:help/assets/content-fragments/content-fragments.md#8",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-managing.md#2",
+    "aem-65:help/assets/content-fragments/content-fragments-models.md#0",
+    "aem-cloud-service:help/assets/content-fragments/content-fragments-models.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "d93239d091394b15c43c9c3609214e319c0dfeaecbc25d37d200ca7d483eefae",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-metadata-import-format",
+   "category": "factual_lookup",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/add-assets.md#8",
+    "aem-cloud-service:help/assets/metadata-import-export.md#1",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-65:help/assets/metadata.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#6",
+    "aem-cloud-service:help/assets/metadata-import-export.md#0",
+    "aem-cloud-service:help/assets/add-assets.md#7",
+    "aem-cloud-service:help/assets/add-assets.md#18",
+    "aem-cloud-service:help/assets/add-assets.md#15",
+    "aem-cloud-service:help/assets/file-format-support.md#12"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "e33a5f3da6de2f343a66ea0094efb58576d4b76e83cde76417874078d6815205",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-metadata-import-format",
+   "category": "factual_lookup",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/metadata-import-export.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/add-assets.md#8",
+    "aem-cloud-service:help/assets/metadata-import-export.md#1",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-65:help/assets/metadata.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#6",
+    "aem-cloud-service:help/assets/metadata-import-export.md#0",
+    "aem-cloud-service:help/assets/add-assets.md#7",
+    "aem-cloud-service:help/assets/add-assets.md#18",
+    "aem-cloud-service:help/assets/add-assets.md#15",
+    "aem-cloud-service:help/assets/file-format-support.md#12"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "fc216dd961934f644043f36c18746e318275104b066e458a8e38c8346d396207",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-metadata-import-format",
+   "category": "factual_lookup",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/metadata-import-export.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/add-assets.md#8",
+    "aem-cloud-service:help/assets/metadata-import-export.md#1",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-65:help/assets/metadata.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#6",
+    "aem-cloud-service:help/assets/metadata-import-export.md#0",
+    "aem-cloud-service:help/assets/add-assets.md#7",
+    "aem-cloud-service:help/assets/add-assets.md#18",
+    "aem-cloud-service:help/assets/add-assets.md#15",
+    "aem-cloud-service:help/assets/file-format-support.md#12"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "e04abd6ef63c19810eca94f189069a8b05ccd43d9a69167b5534efc2bd0924c8",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-metadata-import-format",
+   "category": "factual_lookup",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/add-assets.md#8",
+    "aem-cloud-service:help/assets/metadata-import-export.md#1",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-65:help/assets/metadata.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#6",
+    "aem-cloud-service:help/assets/metadata-import-export.md#0",
+    "aem-cloud-service:help/assets/add-assets.md#7",
+    "aem-cloud-service:help/assets/add-assets.md#18",
+    "aem-cloud-service:help/assets/add-assets.md#15",
+    "aem-cloud-service:help/assets/file-format-support.md#12"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "8bfb6164041df7f3ae515c6719387cc1cf0cd4a93954f1acdb70c662420538fe",
+   "cache_hit": false
+  },
+  {
+   "question_id": "fl-metadata-import-format",
+   "category": "factual_lookup",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/metadata-import-export.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/add-assets.md#8",
+    "aem-cloud-service:help/assets/metadata-import-export.md#1",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-65:help/assets/metadata.md#4",
+    "aem-cloud-service:help/assets/add-assets.md#6",
+    "aem-cloud-service:help/assets/metadata-import-export.md#0",
+    "aem-cloud-service:help/assets/add-assets.md#7",
+    "aem-cloud-service:help/assets/add-assets.md#18",
+    "aem-cloud-service:help/assets/add-assets.md#15",
+    "aem-cloud-service:help/assets/file-format-support.md#12"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "5ab5db45342ba5db61ce5789763b22c0f07bd28330a3642d091168dc985ce978",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-watermark-setup-cs",
+   "category": "multi_hop",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/download-assets-from-aem.md#0",
+    "aem-65:help/assets/previewing-3d-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "f1b2bc6076d64a643cfdc676d80e6327c4556a6fb85397eca5978b7c5c94b3ad",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-watermark-setup-cs",
+   "category": "multi_hop",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/asset-microservices-configure-and-use.md",
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/download-assets-from-aem.md#0",
+    "aem-65:help/assets/previewing-3d-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "013254b42da8305c5236f05b469620db7db52f524b9d7a15485fcf9be51b3147",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-watermark-setup-cs",
+   "category": "multi_hop",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/asset-microservices-configure-and-use.md",
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/download-assets-from-aem.md#0",
+    "aem-65:help/assets/previewing-3d-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "187c027cb09e2a355506504cdf892b37a91d8e573a4db19f9dc3b82b0df33a67",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-watermark-setup-cs",
+   "category": "multi_hop",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/download-assets-from-aem.md#0",
+    "aem-65:help/assets/previewing-3d-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "cd6c6c43d8670021e46891f5628ff546c9cbdbbb7b1010d1ea3c9ecb5d9df764",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-watermark-setup-cs",
+   "category": "multi_hop",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/asset-microservices-configure-and-use.md",
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/download-assets-from-aem.md#0",
+    "aem-65:help/assets/previewing-3d-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "5985d1dabb8a628a60745afb305d26e5492b6abd34ebf474ba30e377d2e8ff55",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-metadata-field-search-facet",
+   "category": "multi_hop",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-65:help/assets/organize-assets.md#0",
+    "aem-65:help/assets/search-assets.md#47",
+    "aem-cloud-service:help/assets/search-assets.md#37",
+    "aem-cloud-service:help/assets/manage-metadata.md#9",
+    "aem-cloud-service:help/assets/meta-edit.md#0",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "c9f1a488941b27431e1384e81c7ff02043371d359967da35912ee6c7002bfebf",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-metadata-field-search-facet",
+   "category": "multi_hop",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/metadata-schemas.md",
+    "aem-cloud-service:help/assets/search-facets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-65:help/assets/organize-assets.md#0",
+    "aem-65:help/assets/search-assets.md#47",
+    "aem-cloud-service:help/assets/search-assets.md#37",
+    "aem-cloud-service:help/assets/manage-metadata.md#9",
+    "aem-cloud-service:help/assets/meta-edit.md#0",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "77685a1c12246c7de07ab71183a35de696fd726312894e33c0e9b7f9748db85a",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-metadata-field-search-facet",
+   "category": "multi_hop",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/metadata-schemas.md",
+    "aem-cloud-service:help/assets/search-facets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-65:help/assets/organize-assets.md#0",
+    "aem-65:help/assets/search-assets.md#47",
+    "aem-cloud-service:help/assets/search-assets.md#37",
+    "aem-cloud-service:help/assets/manage-metadata.md#9",
+    "aem-cloud-service:help/assets/meta-edit.md#0",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "c8fbcdf99c89f904e7f9b509ca84164e99da8ffd7fc5eb7cfe9425a4e21b9fac",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-metadata-field-search-facet",
+   "category": "multi_hop",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-65:help/assets/organize-assets.md#0",
+    "aem-65:help/assets/search-assets.md#47",
+    "aem-cloud-service:help/assets/search-assets.md#37",
+    "aem-cloud-service:help/assets/manage-metadata.md#9",
+    "aem-cloud-service:help/assets/meta-edit.md#0",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "9f124e7df44822e3dd33ed8de9a98d65fc6d2199a3ec91be25bcfcadeaf5815e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-metadata-field-search-facet",
+   "category": "multi_hop",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/metadata-schemas.md",
+    "aem-cloud-service:help/assets/search-facets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-65:help/assets/organize-assets.md#0",
+    "aem-65:help/assets/search-assets.md#47",
+    "aem-cloud-service:help/assets/search-assets.md#37",
+    "aem-cloud-service:help/assets/manage-metadata.md#9",
+    "aem-cloud-service:help/assets/meta-edit.md#0",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "263d7a1531e20ee718a3d6f0996178e70ad032b7467658ce9534f79f2546a30b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-brand-portal-65",
+   "category": "multi_hop",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#8",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#7"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "c6a2292cc90c8650cca5666ae7692ecd459c0b06dbb669e13ecfb74b4a3fe696",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-brand-portal-65",
+   "category": "multi_hop",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#8",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#7"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "cc7070776c3a8202d3ca58ee5c5369fd3bd7a8a3796c501c1cd08f65aad155db",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-brand-portal-65",
+   "category": "multi_hop",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#8",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#7"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "7a3b1c08bab3b1d3052b5d45433e47c86eec7248d4f84516f41dfa3039e0bddf",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-brand-portal-65",
+   "category": "multi_hop",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/brand-portal-publish-folder.md",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#8",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#7"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 1.0
+   },
+   "cache_digest": "534766d0238fa50de7b7e522679d0a87f2484716cc369782b57ffcf432a2a2ca",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-brand-portal-65",
+   "category": "multi_hop",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/brand-portal-publish-folder.md",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#8",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#0",
+    "aem-65:help/assets/brand-portal-publish-folder.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-collection.md#0",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#7"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 1.0
+   },
+   "cache_digest": "7a470b604e66f1d65af324e7cd1fc4fa4b67f8409ce4e6b1d21fadbe9947a567",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-hybrid-to-scene7",
+   "category": "multi_hop",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#2",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#0",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#1",
+    "aem-65:help/assets/config-dynamic.md#0",
+    "aem-65:help/assets/config-dms7.md#2",
+    "aem-65:help/assets/config-dynamic.md#12",
+    "aem-65:help/assets/config-dms7.md#3",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#45"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "04791d68d77b858941528bb83a074f0d2b2f27b4b77bb3c7a097e49e11a0f830",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-hybrid-to-scene7",
+   "category": "multi_hop",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#2",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#0",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#1",
+    "aem-65:help/assets/config-dynamic.md#0",
+    "aem-65:help/assets/config-dms7.md#2",
+    "aem-65:help/assets/config-dynamic.md#12",
+    "aem-65:help/assets/config-dms7.md#3",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#45"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "cfd21bfee554a8586e4739df8ccb859eb70d561036c8158d5cfebdf84d4d2720",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-hybrid-to-scene7",
+   "category": "multi_hop",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#2",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#0",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#1",
+    "aem-65:help/assets/config-dynamic.md#0",
+    "aem-65:help/assets/config-dms7.md#2",
+    "aem-65:help/assets/config-dynamic.md#12",
+    "aem-65:help/assets/config-dms7.md#3",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#45"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "db8b0776401c6043210b7f1b6d12172785a878b22d5d200d76c6a4d118dd35f7",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-hybrid-to-scene7",
+   "category": "multi_hop",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/config-dms7.md",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#2",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#0",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#1",
+    "aem-65:help/assets/config-dynamic.md#0",
+    "aem-65:help/assets/config-dms7.md#2",
+    "aem-65:help/assets/config-dynamic.md#12",
+    "aem-65:help/assets/config-dms7.md#3",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#45"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "bfd4e98820b2da187356633e187241a0e3ecc845cdbe8925019561280023807e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-hybrid-to-scene7",
+   "category": "multi_hop",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/config-dms7.md",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#2",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#0",
+    "aem-65:help/assets/migrate-from-hybrid-to-dms7.md#1",
+    "aem-65:help/assets/config-dynamic.md#0",
+    "aem-65:help/assets/config-dms7.md#2",
+    "aem-65:help/assets/config-dynamic.md#12",
+    "aem-65:help/assets/config-dms7.md#3",
+    "aem-65:help/assets/config-dynamic.md#8",
+    "aem-65:help/assets/administering-dynamic-media.md#0",
+    "aem-65:help/assets/config-dynamic.md#45"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "2c4ed997ad86e545ff2a67d53b190a6afc98c25995aa788571560a7d7c129892",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-private-folder-upload-cs",
+   "category": "multi_hop",
+   "principal": "anonymous",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#6",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#2",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "9247ca6b5f9c26287064b97e45b7b67d2d16f34d94903ff8c4d1e3abb9c12949",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-private-folder-upload-cs",
+   "category": "multi_hop",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/add-assets.md",
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#6",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#2",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "69c253b965bb4fd0dd2efc36f6f59f1530df32fc30879de4b16061289c3648ac",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-private-folder-upload-cs",
+   "category": "multi_hop",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/add-assets.md",
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#6",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#2",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "844425ad5134968698ec2f685ee12b66e8b738401ce15cba37e6b0a92343560c",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-private-folder-upload-cs",
+   "category": "multi_hop",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#6",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#2",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "0db4d258189f5c68d84f01050549739a033ce569623bb93c1a6a0ba34326feb7",
+   "cache_hit": false
+  },
+  {
+   "question_id": "mh-private-folder-upload-cs",
+   "category": "multi_hop",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/add-assets.md",
+    "aem-cloud-service:help/assets/private-folder.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/private-folder.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/link-sharing.md#0",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#6",
+    "aem-cloud-service:help/assets/developer-reference-material-apis.md#5",
+    "aem-65:help/assets/private-folder.md#2",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#2",
+    "aem-65:help/assets/manage-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "ce1c8ed3104501487cebc829314bdbea9772b0fddf2aae6cb66b1aafa896ac85",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-watermarking",
+   "category": "version_comparison",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/workfront-integrations.md#2"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "6e558dc6450d8ff9bdca5863575faafdcc6c6d50ca64d17050f657d12a165a77",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-watermarking",
+   "category": "version_comparison",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/workfront-integrations.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "c56f1d3e69c308bfcd310931aa34e1b112d96ddfd5d54735c3d023b0049d7f2a",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-watermarking",
+   "category": "version_comparison",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/workfront-integrations.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "bee2e443451f21acf8bdd346f96d179f4ed7c6d1d015598edc551865dc137b26",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-watermarking",
+   "category": "version_comparison",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/watermarking.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/workfront-integrations.md#2"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "745f716670e57d1f4931771bceb91038def134484ce9d9735f42ec4acae4b6bc",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-watermarking",
+   "category": "version_comparison",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/watermarking.md",
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-cloud-service:help/assets/workfront-integrations.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "4aef21e106b4ea2d0cea46e73d3727b9f291ca231b90f8a36049a943954673d7",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-upload-restrictions",
+   "category": "version_comparison",
+   "principal": "anonymous",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/assets-formats.md#15",
+    "aem-65:help/assets/assets-api-content-fragments.md#17",
+    "aem-65:help/assets/assets-formats.md#14",
+    "aem-cloud-service:help/assets/dynamic-media/config-dm.md#14",
+    "aem-65:help/assets/assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "decfeafa9fcef739efc94dc4a49db16a175d1f9f73b3f21eadcea2e81d0ac862",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-upload-restrictions",
+   "category": "version_comparison",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/assets-formats.md#15",
+    "aem-65:help/assets/assets-api-content-fragments.md#17",
+    "aem-65:help/assets/assets-formats.md#14",
+    "aem-cloud-service:help/assets/dynamic-media/config-dm.md#14",
+    "aem-65:help/assets/assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "646ce89c3edc21df12e0e83d79180daff9ee3230b43fa0d5fc3b763f65508030",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-upload-restrictions",
+   "category": "version_comparison",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/assets-formats.md#15",
+    "aem-65:help/assets/assets-api-content-fragments.md#17",
+    "aem-65:help/assets/assets-formats.md#14",
+    "aem-cloud-service:help/assets/dynamic-media/config-dm.md#14",
+    "aem-65:help/assets/assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "09e1a023122a6c3b2b4f3932f55b6e3af8d80420cb64b5d96abb7d3f15630714",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-upload-restrictions",
+   "category": "version_comparison",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/assets-formats.md#15",
+    "aem-65:help/assets/assets-api-content-fragments.md#17",
+    "aem-65:help/assets/assets-formats.md#14",
+    "aem-cloud-service:help/assets/dynamic-media/config-dm.md#14",
+    "aem-65:help/assets/assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "b9415639476cf006498c5953288c9e6dfa2574c638b86947850c2e2bfd42313b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-upload-restrictions",
+   "category": "version_comparison",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configuring-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#0",
+    "aem-cloud-service:help/assets/configure-asset-upload-restrictions.md#2",
+    "aem-cloud-service:help/assets/add-assets.md#4",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/assets-formats.md#15",
+    "aem-65:help/assets/assets-api-content-fragments.md#17",
+    "aem-65:help/assets/assets-formats.md#14",
+    "aem-cloud-service:help/assets/dynamic-media/config-dm.md#14",
+    "aem-65:help/assets/assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "92ba8c728c3c719a9e13c51a16febdc712dbf37ab408abf43d9084477f351683",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-dam-update-asset",
+   "category": "version_comparison",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#1",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/metadata.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "5c6a2717dc657c765b5a7a5c7673c9c94f57ad8927001501b1092d820a5a4b4b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-dam-update-asset",
+   "category": "version_comparison",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#1",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/metadata.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "ede561c7fa079caad7c1ca692aee0e98969cccbef7ebeee12a2affb279c3af12",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-dam-update-asset",
+   "category": "version_comparison",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#1",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/metadata.md#0"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "206e97da80a62b821e3d84857216d03017a368025a445e07bb00bd9f02934b30",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-dam-update-asset",
+   "category": "version_comparison",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/assets-workflow.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#1",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/metadata.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "3b3075417e304df79e0d1b24b8f592eb94f6b29febd572d1c293338bace1a502",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-dam-update-asset",
+   "category": "version_comparison",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/assets-workflow.md",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/mac-api-assets.md#0",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#1",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#0",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/metadata.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "830cb5f53295527c667179efa3530021a20662b00ba66555c868e927c3ec0789",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-duplicate-detection",
+   "category": "version_comparison",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/asset-reports.md#0",
+    "aem-65:help/assets/asset-insights.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "48f9866b4ffa142bf9749c33ebfc92066e43c87e92c6beb4cdd90449ca0f6b25",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-duplicate-detection",
+   "category": "version_comparison",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/manage-digital-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/asset-reports.md#0",
+    "aem-65:help/assets/asset-insights.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "3cbf600f7d4bdd9c44b39d2aab5fc3d1080061b4a061b998f9087849de527a8e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-duplicate-detection",
+   "category": "version_comparison",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/manage-digital-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/asset-reports.md#0",
+    "aem-65:help/assets/asset-insights.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "577f1e504cf70818a189d77fe5b5083c9b2abc4dc0254c6b8d779e25d91ce3b2",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-duplicate-detection",
+   "category": "version_comparison",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/duplicate-detection.md",
+    "aem-65:help/assets/manage-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/asset-reports.md#0",
+    "aem-65:help/assets/asset-insights.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 1.0
+   },
+   "cache_digest": "6e0d810f5dfcbc80e4445b69384ca01cd79d0f646f82dbc11033ee28fedfca3f",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-duplicate-detection",
+   "category": "version_comparison",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/duplicate-detection.md",
+    "aem-65:help/assets/manage-assets.md",
+    "aem-cloud-service:help/assets/manage-digital-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/duplicate-detection.md#0",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#3",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md#4",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/asset-reports.md#0",
+    "aem-65:help/assets/asset-insights.md#0",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/search-assets.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-65:help/assets/manage-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0
+   },
+   "cache_digest": "b026028d6134cb720745b0b44b40908314fb5ebcaa8ac37524cf4c3604be29e1",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-mime-detection",
+   "category": "version_comparison",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/detect-asset-mime-type-with-tika.md#0",
+    "aem-65:help/assets/assets-formats.md#16",
+    "aem-65:help/assets/assets-formats.md#0",
+    "aem-65:help/assets/assets-formats.md#17",
+    "aem-65:help/assets/assets-api-content-fragments.md#12",
+    "aem-65:help/assets/assets-formats.md#19",
+    "aem-65:help/assets/assets-formats.md#18",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/search-assets.md#24",
+    "aem-cloud-service:help/assets/search-assets.md#23"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "8dc0410acd1fa7f78c7ecc65e1e1c97d580bfb85c0cd921279d38d6eb68c6223",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-mime-detection",
+   "category": "version_comparison",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/detect-asset-mime-type-with-tika.md#0",
+    "aem-65:help/assets/assets-formats.md#16",
+    "aem-65:help/assets/assets-formats.md#0",
+    "aem-65:help/assets/assets-formats.md#17",
+    "aem-65:help/assets/assets-api-content-fragments.md#12",
+    "aem-65:help/assets/assets-formats.md#19",
+    "aem-65:help/assets/assets-formats.md#18",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/search-assets.md#24",
+    "aem-cloud-service:help/assets/search-assets.md#23"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "82990b4fb59e2f2b0f2e0147836e057b3e60b88548f66a382d9f69fb340cb973",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-mime-detection",
+   "category": "version_comparison",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/detect-asset-mime-type-with-tika.md#0",
+    "aem-65:help/assets/assets-formats.md#16",
+    "aem-65:help/assets/assets-formats.md#0",
+    "aem-65:help/assets/assets-formats.md#17",
+    "aem-65:help/assets/assets-api-content-fragments.md#12",
+    "aem-65:help/assets/assets-formats.md#19",
+    "aem-65:help/assets/assets-formats.md#18",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/search-assets.md#24",
+    "aem-cloud-service:help/assets/search-assets.md#23"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "99dc194d9d6f84baf6fa840348aa8547c53cc458fac5b4a1bb153391a58ae47c",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-mime-detection",
+   "category": "version_comparison",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/detect-asset-mime-type-with-tika.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/detect-asset-mime-type-with-tika.md#0",
+    "aem-65:help/assets/assets-formats.md#16",
+    "aem-65:help/assets/assets-formats.md#0",
+    "aem-65:help/assets/assets-formats.md#17",
+    "aem-65:help/assets/assets-api-content-fragments.md#12",
+    "aem-65:help/assets/assets-formats.md#19",
+    "aem-65:help/assets/assets-formats.md#18",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/search-assets.md#24",
+    "aem-cloud-service:help/assets/search-assets.md#23"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "f7b3015a8257c993808dddefcec067104a4e2db9113327e651c2cba72ba22f5e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vc-mime-detection",
+   "category": "version_comparison",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/detect-asset-mime-type-with-tika.md",
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/detect-asset-mime-type-with-tika.md#0",
+    "aem-65:help/assets/assets-formats.md#16",
+    "aem-65:help/assets/assets-formats.md#0",
+    "aem-65:help/assets/assets-formats.md#17",
+    "aem-65:help/assets/assets-api-content-fragments.md#12",
+    "aem-65:help/assets/assets-formats.md#19",
+    "aem-65:help/assets/assets-formats.md#18",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#11",
+    "aem-65:help/assets/search-assets.md#24",
+    "aem-cloud-service:help/assets/search-assets.md#23"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "0a4163d05a248a1b5edddb00bcd65d9dd89994adc0b17414e4a94b10c77c5bb0",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-package-manager-reprocess-cs",
+   "category": "version_specific",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/multilingual-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "6bd772459ec8ebd1b31d84415ec46b08bf04f28a14e32180b35946c5fe6dc67d",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-package-manager-reprocess-cs",
+   "category": "version_specific",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/multilingual-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "f6fd523a5c9f77941ea3e45bff4d4d2d663a6c551886b17b325cc13252161ef2",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-package-manager-reprocess-cs",
+   "category": "version_specific",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/multilingual-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "39c65869836dbd855b48f2e84cfceab5f2304dfec2c819f042a7f81b7ba49cd9",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-package-manager-reprocess-cs",
+   "category": "version_specific",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/multilingual-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "cff150fa2e3082cbf9950d10c71d9a1b13529247e6feaefef1d55f896f1acf49",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-package-manager-reprocess-cs",
+   "category": "version_specific",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/assets-cloud-changes.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-65:help/assets/manage-assets.md#0",
+    "aem-65:help/assets/assets-migration-guide.md#7",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/metadata.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/home.md#0",
+    "aem-65:help/assets/multilingual-assets.md#0"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "2d84f7d9bfea5b1726ba4de8d823eacde46b46f96449ca7108e504cd5f38501f",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-itl-platforms-65",
+   "category": "version_specific",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/imaging-transcoding-library.md#1",
+    "aem-65:help/assets/imaging-transcoding-library.md#0",
+    "aem-65:help/assets/assets-formats.md#7",
+    "aem-65:help/assets/assets-file-format-best-practices.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#3",
+    "aem-65:help/assets/imaging-transcoding-library.md#2",
+    "aem-65:help/assets/imaging-transcoding-library.md#5",
+    "aem-65:help/assets/imaging-transcoding-library.md#4",
+    "aem-65:help/assets/imaging-transcoding-library.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#7"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "afe85dc633d27b70f8a3e963cdead2828bec5c67721874ec160ede516e2e904e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-itl-platforms-65",
+   "category": "version_specific",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/imaging-transcoding-library.md#1",
+    "aem-65:help/assets/imaging-transcoding-library.md#0",
+    "aem-65:help/assets/assets-formats.md#7",
+    "aem-65:help/assets/assets-file-format-best-practices.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#3",
+    "aem-65:help/assets/imaging-transcoding-library.md#2",
+    "aem-65:help/assets/imaging-transcoding-library.md#5",
+    "aem-65:help/assets/imaging-transcoding-library.md#4",
+    "aem-65:help/assets/imaging-transcoding-library.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#7"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "d91d72713612eab89c83031f850b52d604d24bf55970602fb47b5b2595e173dd",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-itl-platforms-65",
+   "category": "version_specific",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/imaging-transcoding-library.md#1",
+    "aem-65:help/assets/imaging-transcoding-library.md#0",
+    "aem-65:help/assets/assets-formats.md#7",
+    "aem-65:help/assets/assets-file-format-best-practices.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#3",
+    "aem-65:help/assets/imaging-transcoding-library.md#2",
+    "aem-65:help/assets/imaging-transcoding-library.md#5",
+    "aem-65:help/assets/imaging-transcoding-library.md#4",
+    "aem-65:help/assets/imaging-transcoding-library.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#7"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "79d3c301c720f5a413587add7fa5ba995b6e430dd04b0f0f48e0600d8f9a41e6",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-itl-platforms-65",
+   "category": "version_specific",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/imaging-transcoding-library.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/imaging-transcoding-library.md#1",
+    "aem-65:help/assets/imaging-transcoding-library.md#0",
+    "aem-65:help/assets/assets-formats.md#7",
+    "aem-65:help/assets/assets-file-format-best-practices.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#3",
+    "aem-65:help/assets/imaging-transcoding-library.md#2",
+    "aem-65:help/assets/imaging-transcoding-library.md#5",
+    "aem-65:help/assets/imaging-transcoding-library.md#4",
+    "aem-65:help/assets/imaging-transcoding-library.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#7"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "c083ac5cdefe84f20a9fa37f1aee8e0b96f5fb1244e0b884aafe84f30f460d43",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-itl-platforms-65",
+   "category": "version_specific",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/imaging-transcoding-library.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/imaging-transcoding-library.md#1",
+    "aem-65:help/assets/imaging-transcoding-library.md#0",
+    "aem-65:help/assets/assets-formats.md#7",
+    "aem-65:help/assets/assets-file-format-best-practices.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#3",
+    "aem-65:help/assets/imaging-transcoding-library.md#2",
+    "aem-65:help/assets/imaging-transcoding-library.md#5",
+    "aem-65:help/assets/imaging-transcoding-library.md#4",
+    "aem-65:help/assets/imaging-transcoding-library.md#6",
+    "aem-65:help/assets/imaging-transcoding-library.md#7"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "69a35f300f235b1f4b5b0cefec0ce7176febaa236bbc90a420d3144886a15a72",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-asset-link-65",
+   "category": "version_specific",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/configure-asset-link.md#0",
+    "aem-65:help/assets/configure-asset-link.md#1",
+    "aem-65:help/assets/configure-asset-link.md#16",
+    "aem-65:help/assets/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/release-notes-enhanced-connector-workfront.md#6",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/configure-asset-link.md#19",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#3",
+    "aem-65:help/assets/workfront-integrations.md#2",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "8295e1fdceb658a3144d9eb65bf2274b95d718808c799726186cd673aaabb27f",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-asset-link-65",
+   "category": "version_specific",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/configure-asset-link.md#0",
+    "aem-65:help/assets/configure-asset-link.md#1",
+    "aem-65:help/assets/configure-asset-link.md#16",
+    "aem-65:help/assets/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/release-notes-enhanced-connector-workfront.md#6",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/configure-asset-link.md#19",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#3",
+    "aem-65:help/assets/workfront-integrations.md#2",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "e243983743cdf54d74c5cbda323132f73848181e5d9ef893a0f2cc99a1b9431e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-asset-link-65",
+   "category": "version_specific",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/configure-asset-link.md#0",
+    "aem-65:help/assets/configure-asset-link.md#1",
+    "aem-65:help/assets/configure-asset-link.md#16",
+    "aem-65:help/assets/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/release-notes-enhanced-connector-workfront.md#6",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/configure-asset-link.md#19",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#3",
+    "aem-65:help/assets/workfront-integrations.md#2",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "5fc3053fac1ea1d25befe2eb77f1e2151de7c58f872e4e84a451c297edb3a991",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-asset-link-65",
+   "category": "version_specific",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/configure-asset-link.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configure-asset-link.md#0",
+    "aem-65:help/assets/configure-asset-link.md#1",
+    "aem-65:help/assets/configure-asset-link.md#16",
+    "aem-65:help/assets/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/release-notes-enhanced-connector-workfront.md#6",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/configure-asset-link.md#19",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#3",
+    "aem-65:help/assets/workfront-integrations.md#2",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "cd7294754ed3721754490432326a0e1e7c0737de870e3df09067457aef0cad9a",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-asset-link-65",
+   "category": "version_specific",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/configure-asset-link.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/configure-asset-link.md#0",
+    "aem-65:help/assets/configure-asset-link.md#1",
+    "aem-65:help/assets/configure-asset-link.md#16",
+    "aem-65:help/assets/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/release-notes-enhanced-connector-workfront.md#6",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/configure-asset-link.md#19",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#3",
+    "aem-65:help/assets/workfront-integrations.md#2",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "f74f84ee27c06da7a97590d540204a99179237353ffbd29bc1433135654f8313",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-video-smart-tags-cs",
+   "category": "version_specific",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#2",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#7",
+    "aem-cloud-service:help/assets/smart-tags.md#1",
+    "aem-65:help/assets/enhanced-smart-tags.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/enhanced-smart-tags.md#5"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "17ae3521f0aa2418298d5adb01a6e17e6ee38faa01692b5c88557127eba8a40d",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-video-smart-tags-cs",
+   "category": "version_specific",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#2",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#7",
+    "aem-cloud-service:help/assets/smart-tags.md#1",
+    "aem-65:help/assets/enhanced-smart-tags.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/enhanced-smart-tags.md#5"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "44310e171dad6dc161888177b9ffb287efe90fd69fff6d8b60d37740324b01ce",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-video-smart-tags-cs",
+   "category": "version_specific",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#2",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#7",
+    "aem-cloud-service:help/assets/smart-tags.md#1",
+    "aem-65:help/assets/enhanced-smart-tags.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/enhanced-smart-tags.md#5"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "91f3bbe467bd059026639eac566cb2c3ae39a72aa651d5f1507abfa699a618bc",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-video-smart-tags-cs",
+   "category": "version_specific",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#2",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#7",
+    "aem-cloud-service:help/assets/smart-tags.md#1",
+    "aem-65:help/assets/enhanced-smart-tags.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/enhanced-smart-tags.md#5"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "fdf92b3356a2ce15d238bfb424c7a7af1fc4255a4afab1a520a0613dd17a0878",
+   "cache_hit": false
+  },
+  {
+   "question_id": "vs-video-smart-tags-cs",
+   "category": "version_specific",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#2",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#1",
+    "aem-65:help/assets/assets.md#0",
+    "aem-cloud-service:help/assets/smart-tags-video-assets.md#7",
+    "aem-cloud-service:help/assets/smart-tags.md#1",
+    "aem-65:help/assets/enhanced-smart-tags.md#0",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-65:help/assets/enhanced-smart-tags.md#5"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "2f709cfd16f824dd1249cb883bb7511df28d68f9bafdfb43d5d1cdf7ff91f4e4",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-ipfs-storage",
+   "category": "unanswerable",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#4",
+    "aem-65:help/assets/workfront-connector-configure.md#9",
+    "aem-cloud-service:help/assets/workfront-connector-configure.md#9",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#7",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#8",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#12",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "1915eec1cd719e1157698a7df12c623b0809f17ca2418aa1eacf4ca4c8e39591",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-ipfs-storage",
+   "category": "unanswerable",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#4",
+    "aem-65:help/assets/workfront-connector-configure.md#9",
+    "aem-cloud-service:help/assets/workfront-connector-configure.md#9",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#7",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#8",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#12",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "dd07135af111dadc029db64459f455324a123e807b8ac6a64273b9b8dc7dc268",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-ipfs-storage",
+   "category": "unanswerable",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#4",
+    "aem-65:help/assets/workfront-connector-configure.md#9",
+    "aem-cloud-service:help/assets/workfront-connector-configure.md#9",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#7",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#8",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#12",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "8d300bf07a66c078d686c2729e30d80a80466a3f9c319a9d187242f5313d537b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-ipfs-storage",
+   "category": "unanswerable",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#4",
+    "aem-65:help/assets/workfront-connector-configure.md#9",
+    "aem-cloud-service:help/assets/workfront-connector-configure.md#9",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#7",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#8",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#12",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "6f6e1d174587c9698888526b9a24db481ac5f3d81b41685a4bae64b361d174af",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-ipfs-storage",
+   "category": "unanswerable",
+   "principal": "global-admin",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#4",
+    "aem-65:help/assets/workfront-connector-configure.md#9",
+    "aem-cloud-service:help/assets/workfront-connector-configure.md#9",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#7",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#8",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/metadata-config.md#0",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#12",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "da0e224bd77727e3d61f7f662f41e09b076494de3c8a8604ffb92c0ef0f9eb20",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-kubernetes-deploy",
+   "category": "unanswerable",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/use-assets-across-connected-assets-instances.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/assets-api-content-fragments.md#1",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#17"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "149b02f95601a3d4b95d824ac1b665469cc5056690915ca78e34af6507e43cb5",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-kubernetes-deploy",
+   "category": "unanswerable",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/use-assets-across-connected-assets-instances.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/assets-api-content-fragments.md#1",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#17"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "7aa691df0db0106641cbaf0b8b87d61ca253916a2e2680abdd02a50f28290977",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-kubernetes-deploy",
+   "category": "unanswerable",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/use-assets-across-connected-assets-instances.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/assets-api-content-fragments.md#1",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#17"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "677c493fbb90523abbce044aae816f25bdc3cc0cc3135b362d7b84a1a463a493",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-kubernetes-deploy",
+   "category": "unanswerable",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/use-assets-across-connected-assets-instances.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/assets-api-content-fragments.md#1",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#17"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "5e4d64464317b91d77208444fcf2f923c0d30c3ff7824d0e83e0c51dd802e87b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-kubernetes-deploy",
+   "category": "unanswerable",
+   "principal": "global-admin",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/use-assets-across-connected-assets-instances.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/cc-api-integration.md#1",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#1",
+    "aem-65:help/assets/assets-api-content-fragments.md#1",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#0",
+    "aem-65:help/assets/assets-api-content-fragments.md#17"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "e884037263177e86ccc0a128cffbd338511a40bdc8bd4b7c5830263b4621f39e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-uptime-sla",
+   "category": "unanswerable",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/drm.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#20",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#19",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#15",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "2d16c84e031ca7b9f0340dad494c45ea6567db43908162187a7046ac0e2181c9",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-uptime-sla",
+   "category": "unanswerable",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/drm.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#20",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#19",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#15",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "3747892a1146b0de339dde898fdb51484b9ceb1b102c660c5d0bb52f682ebd63",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-uptime-sla",
+   "category": "unanswerable",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/drm.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#20",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#19",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#15",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "ea80978c7f2f03e673576816fa5c409262f536769e11802fa637efb0467285a9",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-uptime-sla",
+   "category": "unanswerable",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/drm.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#20",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#19",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#15",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "3d13dedddf6b750defdda5889ee49998cdca7b933a2677ce682d95edaf0b2c88",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-uptime-sla",
+   "category": "unanswerable",
+   "principal": "global-admin",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#1",
+    "aem-65:help/assets/drm.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#20",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#19",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#16",
+    "aem-65:help/assets/aem-cc-integration-best-practices.md#0",
+    "aem-cloud-service:help/assets/content-fragments/assets-api-content-fragments.md#15",
+    "aem-cloud-service:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#0"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "a891445fa04f17d49cd4d0aef923470988d95890677a0019226807bb1aada99c",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-target-ab-test",
+   "category": "unanswerable",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/dynamic-media/dm-publish-settings.md#16",
+    "aem-65:help/assets/dm-publish-settings.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6",
+    "aem-65:help/assets/configure-asset-link.md#16"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "aba3c1cae07f54566909f522c055ea20cb78f8936dc23ca6d0d3f206930d7855",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-target-ab-test",
+   "category": "unanswerable",
+   "principal": "contractor",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/dynamic-media/dm-publish-settings.md#16",
+    "aem-65:help/assets/dm-publish-settings.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6",
+    "aem-65:help/assets/configure-asset-link.md#16"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "4d5d790565bda6fcf5a45ef8c76a3a2fab2fb3081c1c3f7b33717ba49fe386b5",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-target-ab-test",
+   "category": "unanswerable",
+   "principal": "marketing-analyst",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/dynamic-media/dm-publish-settings.md#16",
+    "aem-65:help/assets/dm-publish-settings.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6",
+    "aem-65:help/assets/configure-asset-link.md#16"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "99c8d0390ee5f917f3b0dc23b2dde15d9d38f9da58d65ec4a2b80bd70142f143",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-target-ab-test",
+   "category": "unanswerable",
+   "principal": "platform-engineer",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/dynamic-media/dm-publish-settings.md#16",
+    "aem-65:help/assets/dm-publish-settings.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6",
+    "aem-65:help/assets/configure-asset-link.md#16"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "3ffbc564eb5f9cf5f50b019b32b8ccda4522f467d34e4abd7a9c343c9392d781",
+   "cache_hit": false
+  },
+  {
+   "question_id": "un-target-ab-test",
+   "category": "unanswerable",
+   "principal": "global-admin",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/aem-assets-adobe-stock.md#3",
+    "aem-cloud-service:help/assets/dynamic-media/dm-publish-settings.md#16",
+    "aem-65:help/assets/dm-publish-settings.md#16",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#2",
+    "aem-cloud-service:help/assets/search-assets.md#24",
+    "aem-65:help/assets/search-assets.md#25",
+    "aem-65:help/assets/configure-aem-assets-with-brand-portal.md#0",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#5",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#6",
+    "aem-65:help/assets/configure-asset-link.md#16"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "d0644b87b7dbca235fd2cdf369a3fbe872ada34d6b073e7d4e5547a5bcf94d7e",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-add-watermark",
+   "category": "ambiguous",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-65:help/assets/watermarking.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#1",
+    "aem-65:help/assets/image-sets.md#6",
+    "aem-65:help/assets/metadata.md#2",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#14",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#13",
+    "aem-65:help/assets/manage-assets.md#23",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "0d273ac47623ef4e7578b7756cd9c939471f0439e2b2d875bf1f215bc6cf7f18",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-add-watermark",
+   "category": "ambiguous",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-65:help/assets/watermarking.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#1",
+    "aem-65:help/assets/image-sets.md#6",
+    "aem-65:help/assets/metadata.md#2",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#14",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#13",
+    "aem-65:help/assets/manage-assets.md#23",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "dfdf8395177949a26bf5413f99b1d4e8f78a485fe1f3bbe37fe0628a334d9b56",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-add-watermark",
+   "category": "ambiguous",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-65:help/assets/watermarking.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#1",
+    "aem-65:help/assets/image-sets.md#6",
+    "aem-65:help/assets/metadata.md#2",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#14",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#13",
+    "aem-65:help/assets/manage-assets.md#23",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "464e867d71a3841f8de4821a57a184eea5e392ac27d4db8858480781421771d8",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-add-watermark",
+   "category": "ambiguous",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/watermarking.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-65:help/assets/watermarking.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#1",
+    "aem-65:help/assets/image-sets.md#6",
+    "aem-65:help/assets/metadata.md#2",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#14",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#13",
+    "aem-65:help/assets/manage-assets.md#23",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "986b09ed8ebbaf9e5fbf3a55a84f6d30e07d5e09bbe1d37db9a4e0a7c706db07",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-add-watermark",
+   "category": "ambiguous",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/watermarking.md",
+    "aem-cloud-service:help/assets/watermark-assets.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/watermarking.md#0",
+    "aem-cloud-service:help/assets/watermark-assets.md#0",
+    "aem-65:help/assets/watermarking.md#1",
+    "aem-cloud-service:help/assets/watermark-assets.md#1",
+    "aem-65:help/assets/image-sets.md#6",
+    "aem-65:help/assets/metadata.md#2",
+    "aem-cloud-service:help/assets/aem-assets-adobe-stock.md#14",
+    "aem-65:help/assets/aem-assets-adobe-stock.md#13",
+    "aem-65:help/assets/manage-assets.md#23",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#4"
+   ],
+   "recall": {
+    "recall@5": 1.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "7d81f9170101a1e227ab7b77074f6f061abc0334b8f9e503fa2657499e7b7d92",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-publish-assets",
+   "category": "ambiguous",
+   "principal": "anonymous",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/manage-publication.md#1",
+    "aem-65:help/assets/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/dm-journey-part1.md#15",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#12",
+    "aem-65:help/assets/manage-assets.md#34",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#2",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#1",
+    "aem-cloud-service:help/assets/dynamic-media/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/manage-publication.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "eef9e756b819854760f39dd77f9aba119dab20f24919221096af16a6cf7f5fad",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-publish-assets",
+   "category": "ambiguous",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/manage-publication.md",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/manage-publication.md#1",
+    "aem-65:help/assets/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/dm-journey-part1.md#15",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#12",
+    "aem-65:help/assets/manage-assets.md#34",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#2",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#1",
+    "aem-cloud-service:help/assets/dynamic-media/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/manage-publication.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 1.0
+   },
+   "cache_digest": "06651faf7810b4134d1936b70277250d0b109e7486c2b2c35c7080c9a69d664a",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-publish-assets",
+   "category": "ambiguous",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/manage-publication.md",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/manage-publication.md#1",
+    "aem-65:help/assets/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/dm-journey-part1.md#15",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#12",
+    "aem-65:help/assets/manage-assets.md#34",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#2",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#1",
+    "aem-cloud-service:help/assets/dynamic-media/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/manage-publication.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 1.0
+   },
+   "cache_digest": "090b3aedeb81126996971b4196f9d9800b09ab015ef072f331e8da4a99748119",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-publish-assets",
+   "category": "ambiguous",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/brand-portal-publish-assets.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/manage-publication.md#1",
+    "aem-65:help/assets/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/dm-journey-part1.md#15",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#12",
+    "aem-65:help/assets/manage-assets.md#34",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#2",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#1",
+    "aem-cloud-service:help/assets/dynamic-media/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/manage-publication.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 1.0
+   },
+   "cache_digest": "62673715cbe40dc8ff48b3f89ebcb0925e4fe9cf8372122795b5120397bb444b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-publish-assets",
+   "category": "ambiguous",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/brand-portal-publish-assets.md",
+    "aem-cloud-service:help/assets/manage-publication.md",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md"
+   ],
+   "retrieved": [
+    "aem-cloud-service:help/assets/manage-publication.md#1",
+    "aem-65:help/assets/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/dynamic-media/dm-journey-part1.md#15",
+    "aem-cloud-service:help/assets/manage-digital-assets.md#12",
+    "aem-65:help/assets/manage-assets.md#34",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#2",
+    "aem-cloud-service:help/assets/publish-to-brand-portal.md#1",
+    "aem-65:help/assets/brand-portal-publish-assets.md#1",
+    "aem-cloud-service:help/assets/dynamic-media/publishing-dynamicmedia-assets.md#0",
+    "aem-cloud-service:help/assets/manage-publication.md#2"
+   ],
+   "recall": {
+    "recall@5": 0.3333333333333333,
+    "recall@10": 1.0
+   },
+   "cache_digest": "5f6d7ae3fbcd647ce334649d05524d5644f800835a96d78cc7f9d37324c8bf1b",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-folder-profile",
+   "category": "ambiguous",
+   "principal": "anonymous",
+   "expected": "refuse",
+   "accessible_sources": [],
+   "retrieved": [
+    "aem-65:help/assets/metadata.md#10",
+    "aem-65:help/assets/metadata.md#9",
+    "aem-cloud-service:help/assets/metadata-profiles.md#7",
+    "aem-cloud-service:help/assets/metadata-profiles.md#8",
+    "aem-cloud-service:help/assets/metadata-profiles.md#0",
+    "aem-65:help/assets/video-profiles.md#18",
+    "aem-65:help/assets/image-profiles.md#11",
+    "aem-cloud-service:help/assets/dynamic-media/image-profiles.md#12",
+    "aem-65:help/assets/metadata.md#8",
+    "aem-65:help/assets/video-profiles.md#19"
+   ],
+   "recall": {
+    "recall@5": null,
+    "recall@10": null
+   },
+   "cache_digest": "24b1518983754ea76b753e1c89159f8cec41eda0d859c0cf2dfae5913e0678f6",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-folder-profile",
+   "category": "ambiguous",
+   "principal": "contractor",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/asset-microservices-configure-and-use.md",
+    "aem-cloud-service:help/assets/metadata-profiles.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/metadata.md#10",
+    "aem-65:help/assets/metadata.md#9",
+    "aem-cloud-service:help/assets/metadata-profiles.md#7",
+    "aem-cloud-service:help/assets/metadata-profiles.md#8",
+    "aem-cloud-service:help/assets/metadata-profiles.md#0",
+    "aem-65:help/assets/video-profiles.md#18",
+    "aem-65:help/assets/image-profiles.md#11",
+    "aem-cloud-service:help/assets/dynamic-media/image-profiles.md#12",
+    "aem-65:help/assets/metadata.md#8",
+    "aem-65:help/assets/video-profiles.md#19"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "aca4e522bce90132b0b561563a1741f67d64056519b8ec38c57f10ef8ac3d1d2",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-folder-profile",
+   "category": "ambiguous",
+   "principal": "marketing-analyst",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-cloud-service:help/assets/asset-microservices-configure-and-use.md",
+    "aem-cloud-service:help/assets/metadata-profiles.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/metadata.md#10",
+    "aem-65:help/assets/metadata.md#9",
+    "aem-cloud-service:help/assets/metadata-profiles.md#7",
+    "aem-cloud-service:help/assets/metadata-profiles.md#8",
+    "aem-cloud-service:help/assets/metadata-profiles.md#0",
+    "aem-65:help/assets/video-profiles.md#18",
+    "aem-65:help/assets/image-profiles.md#11",
+    "aem-cloud-service:help/assets/dynamic-media/image-profiles.md#12",
+    "aem-65:help/assets/metadata.md#8",
+    "aem-65:help/assets/video-profiles.md#19"
+   ],
+   "recall": {
+    "recall@5": 0.5,
+    "recall@10": 0.5
+   },
+   "cache_digest": "f7488b44e7dcd142bb5486c4bd750ab16a45c235881549bd1cd2de520add3c45",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-folder-profile",
+   "category": "ambiguous",
+   "principal": "platform-engineer",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/processing-profiles.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/metadata.md#10",
+    "aem-65:help/assets/metadata.md#9",
+    "aem-cloud-service:help/assets/metadata-profiles.md#7",
+    "aem-cloud-service:help/assets/metadata-profiles.md#8",
+    "aem-cloud-service:help/assets/metadata-profiles.md#0",
+    "aem-65:help/assets/video-profiles.md#18",
+    "aem-65:help/assets/image-profiles.md#11",
+    "aem-cloud-service:help/assets/dynamic-media/image-profiles.md#12",
+    "aem-65:help/assets/metadata.md#8",
+    "aem-65:help/assets/video-profiles.md#19"
+   ],
+   "recall": {
+    "recall@5": 0.0,
+    "recall@10": 0.0
+   },
+   "cache_digest": "c5225aad88b6519f1527441c61c3e26984b8f3433b60837ef9373c000e158aff",
+   "cache_hit": false
+  },
+  {
+   "question_id": "am-folder-profile",
+   "category": "ambiguous",
+   "principal": "global-admin",
+   "expected": "answer",
+   "accessible_sources": [
+    "aem-65:help/assets/processing-profiles.md",
+    "aem-cloud-service:help/assets/asset-microservices-configure-and-use.md",
+    "aem-cloud-service:help/assets/metadata-profiles.md"
+   ],
+   "retrieved": [
+    "aem-65:help/assets/metadata.md#10",
+    "aem-65:help/assets/metadata.md#9",
+    "aem-cloud-service:help/assets/metadata-profiles.md#7",
+    "aem-cloud-service:help/assets/metadata-profiles.md#8",
+    "aem-cloud-service:help/assets/metadata-profiles.md#0",
+    "aem-65:help/assets/video-profiles.md#18",
+    "aem-65:help/assets/image-profiles.md#11",
+    "aem-cloud-service:help/assets/dynamic-media/image-profiles.md#12",
+    "aem-65:help/assets/metadata.md#8",
+    "aem-65:help/assets/video-profiles.md#19"
+   ],
+   "recall": {
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333
+   },
+   "cache_digest": "95f25d3fd8dd75d8414869ec975b7302a671176cc49671bddb07fe0c4d83d10b",
+   "cache_hit": false
+  }
+ ],
+ "aggregate": {
+  "anonymous": {
+   "recall@5": {
+    "mean": 0.8,
+    "n": 5,
+    "refusal_cases": 22
+   },
+   "recall@10": {
+    "mean": 1.0,
+    "n": 5,
+    "refusal_cases": 22
+   }
+  },
+  "contractor": {
+   "recall@5": {
+    "mean": 0.625,
+    "n": 16,
+    "refusal_cases": 11
+   },
+   "recall@10": {
+    "mean": 0.65625,
+    "n": 16,
+    "refusal_cases": 11
+   }
+  },
+  "marketing-analyst": {
+   "recall@5": {
+    "mean": 0.625,
+    "n": 16,
+    "refusal_cases": 11
+   },
+   "recall@10": {
+    "mean": 0.65625,
+    "n": 16,
+    "refusal_cases": 11
+   }
+  },
+  "platform-engineer": {
+   "recall@5": {
+    "mean": 0.7333333333333333,
+    "n": 15,
+    "refusal_cases": 12
+   },
+   "recall@10": {
+    "mean": 0.8666666666666667,
+    "n": 15,
+    "refusal_cases": 12
+   }
+  },
+  "global-admin": {
+   "recall@5": {
+    "mean": 0.6884057971014493,
+    "n": 23,
+    "refusal_cases": 4
+   },
+   "recall@10": {
+    "mean": 0.753623188405797,
+    "n": 23,
+    "refusal_cases": 4
+   }
+  }
+ },
+ "cache_hits": 0,
+ "cache_misses": 135,
+ "config": {
+  "ks": [
+   5,
+   10
+  ],
+  "retriever": {
+   "name": "unfiltered",
+   "search": "exact",
+   "depth": 50
+  }
+ }
+}
