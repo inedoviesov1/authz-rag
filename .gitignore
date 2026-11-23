@@ -36,3 +36,6 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# scratch review material (other-model answers, question lists): never golden data
+evals/tmp/

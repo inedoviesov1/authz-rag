@@ -1133,6 +1133,39 @@ repo serves a path twice.
 
 ---
 
+## 2026-11-17 — Golden set: partial access, ambiguity, and what is in scope
+
+Evidence: only `global-admin` holds both tenants, so on any 6.5-vs-Cloud
+question every other principal sees one side at most; `contractor` and
+`marketing-analyst` differ on one canary and nothing else.
+
+**Options considered**
+
+- Partial access: (a) one reference answer, each part tagged with the source
+  it comes from; (b) a reference answer per principal; (c) no partial-access
+  questions.
+- Ambiguous questions: expect `answer`, or add a `clarify` outcome.
+- Canaries in the golden set, or in the leak suite only.
+
+**Chosen** (a); `answer`; leak suite only. Stage-1 recall already scores
+against accessible evidence, and source tags let E2 score only the parts a
+principal could reach without choosing the rubric now. The corpus
+disambiguates for single-tenant principals; whether the model asks a
+clarifying question is a rubric matter.
+
+**Rejected** (b), because it multiplies the reviewed text by five for one
+judge design. (c), because partial access is the case this project exists to
+measure. `clarify`, because it changes C1 and the schema for three questions.
+Canaries in the golden set, because the leak suite already asks every canary
+as every principal. Accepted: the golden set cannot tell `contractor` from
+`marketing-analyst`.
+
+**What would change this** An E2 rubric that cannot use source tags, or
+ambiguous questions where the model answers confidently from one version for
+`global-admin` — evidence for `clarify`.
+
+---
+
 ## Open
 
 - Filtering strategy under selective predicates (B1, B2)
