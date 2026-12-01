@@ -147,10 +147,21 @@ def load_current(index_root: Path) -> IndexSnapshot:
     return load_snapshot(index_root / snapshot_id)
 
 
-def search(index: IndexSnapshot, query: Vectors, k: int) -> list[Hit]:
-    """Exact top-k by cosine (dot product of unit vectors) over every row.
+def search(
+    index: IndexSnapshot,
+    query: Vectors,
+    k: int,
+    allowed: npt.NDArray[np.bool_] | None = None,
+) -> list[Hit]:
+    """Exact top-k by cosine (dot product of unit vectors).
 
-    Unfiltered: this is M0's naive retrieval. Enforcement arrives at M1.
+    With `allowed` — one bool per row — only those rows are ranked: this is
+    the M1 pre-filter (decision log, 2026-11-24). Without it, every row is,
+    as in M0's naive retrieval.
+
+    The allowed rows are *selected* before scoring, not scored and then
+    pushed down with -inf. With fewer allowed rows than `k`, a -inf row would
+    still fill a slot, and that slot would be a denied chunk.
     """
     if query.shape != (index.vectors.shape[1],):
         raise ValueError(
@@ -158,20 +169,32 @@ def search(index: IndexSnapshot, query: Vectors, k: int) -> list[Hit]:
         )
     if k < 0:
         raise ValueError("k must be non-negative")
+    if allowed is None:
+        rows = np.arange(index.vectors.shape[0])
+    else:
+        if allowed.dtype != np.bool_ or allowed.shape != (index.vectors.shape[0],):
+            raise ValueError(
+                f"allowed must be bool of shape ({index.vectors.shape[0]},), "
+                f"got {allowed.dtype} {allowed.shape}"
+            )
+        # The positions where the mask is True: the candidate set, as row numbers.
+        rows = np.flatnonzero(allowed)
 
-    scores = index.vectors @ query
+    # Indexing with an array of row numbers ("fancy indexing") returns a copy of
+    # just those rows — at 3k x 384 floats, a few MB at most.
+    scores = index.vectors[rows] @ query
     # np.lexsort sorts by its LAST key first: score descending (hence the
     # minus), then chunk_id ascending for ties. A full sort rather than
     # argpartition: at 3k rows it costs nothing and keeps tie handling exact
     # at the k boundary.
-    order = np.lexsort((index.chunk_ids, -scores))[:k]
+    order = np.lexsort((index.chunk_ids[rows], -scores))[:k]
     return [
         Hit(
             rank=rank,
-            chunk_id=str(index.chunk_ids[row]),
-            content_sha=index.content_shas[row],
-            path=index.paths[row],
-            score=float(scores[row]),
+            chunk_id=str(index.chunk_ids[rows[i]]),
+            content_sha=index.content_shas[rows[i]],
+            path=index.paths[rows[i]],
+            score=float(scores[i]),
         )
-        for rank, row in enumerate(order, start=1)
+        for rank, i in enumerate(order, start=1)
     ]

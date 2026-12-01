@@ -12,10 +12,12 @@ caller's job.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date
 from typing import Any, Final
 
-from authz_rag.labels.model import CLASSIFICATIONS, ENTITLEMENTS, TENANTS
+from authz_rag.labels.model import CLASSIFICATIONS, ENTITLEMENTS, TENANTS, Label
 
 _PRINCIPAL_KEYS: Final[frozenset[str]] = frozenset(
     {"id", "clearance", "tenants", "entitlements", "groups"}
@@ -57,6 +59,12 @@ class Decision:
     allowed: bool
     reason: str
     rule_id: str
+
+
+# The PDP's signature, so callers take `can_access` as an argument rather than
+# importing it. Callable[[A, B, C], R] is Java's functional interface
+# `(A, B, C) -> R`.
+AccessFn = Callable[[Principal, Label, date], Decision]
 
 
 def _string_set(record: dict[str, Any], key: str, where: str) -> frozenset[str]:

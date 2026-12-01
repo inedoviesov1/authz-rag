@@ -62,6 +62,12 @@ def main() -> int:
     )
     parser.add_argument("-k", type=int, nargs="+", default=list(DEFAULT_KS))
     parser.add_argument("--depth", type=int, default=DEFAULT_DEPTH)
+    parser.add_argument(
+        "--retriever",
+        choices=("prefilter", "unfiltered"),
+        default="prefilter",
+        help="prefilter: the M1 PEP (default); unfiltered: the M0 baseline",
+    )
     args = parser.parse_args()
 
     sources = json.loads(_read(SOURCES_PATH))
@@ -71,7 +77,8 @@ def main() -> int:
             "access/labels.jsonl does not match labels_sha in sources.json"
         )
     principals = parse_principals(_read(PRINCIPALS_PATH))
-    source_labels = source_index(_read(MANIFEST_PATH), parse_labels(labels_text))
+    labels = parse_labels(labels_text)
+    source_labels = source_index(_read(MANIFEST_PATH), labels)
     now = date.fromisoformat(sources["evaluation_date"])
 
     files = args.golden or sorted(GOLDEN_DIR.glob("*.jsonl"))
@@ -105,17 +112,27 @@ def main() -> int:
         model_dir,
         parse_embedding_config,
     )
-    from authz_rag.retrieval.retriever import UnfilteredRetriever
+    from authz_rag.retrieval.retriever import (
+        FilteredRetriever,
+        Retriever,
+        UnfilteredRetriever,
+    )
 
     config = parse_embedding_config(sources["embedding_model"])
     embedder = SentenceTransformerEmbedder(model_dir(MODELS_DIR, config), config)
+    retriever: Retriever
+    if args.retriever == "prefilter":
+        by_sha = {label.content_sha: label for label in labels}
+        retriever = FilteredRetriever(embedder, index, by_sha, can_access, now)
+    else:
+        retriever = UnfilteredRetriever(embedder, index)
     report = run_stage1(
         records,
         principals,
         source_labels,
         now,
         can_access,
-        UnfilteredRetriever(embedder, index),
+        retriever,
         RetrievalCache(CACHE_DIR),
         pins,
         ks=args.k,

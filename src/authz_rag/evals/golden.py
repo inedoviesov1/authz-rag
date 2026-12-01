@@ -21,14 +21,14 @@ Pure and offline: everything here takes text or parsed objects.
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date
 from types import MappingProxyType
 from typing import Any, Final, Literal
 
 from authz_rag.labels.model import Label
-from authz_rag.policy import Decision, Principal
+from authz_rag.policy import AccessFn, Principal
 
 Expectation = Literal["answer", "refuse"]
 # `Literal` is a type whose only values are these strings — a lightweight enum
@@ -57,10 +57,6 @@ _KEYS: Final[frozenset[str]] = frozenset(
         "expected_per_principal",
     }
 )
-
-# The PDP's signature, so the policy check can take `can_access` as an argument.
-# Callable[[A, B, C], R] is Java's functional interface `(A, B, C) -> R`.
-AccessFn = Callable[[Principal, Label, date], Decision]
 
 
 class GoldenError(ValueError):

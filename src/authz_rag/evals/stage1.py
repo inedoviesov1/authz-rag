@@ -20,14 +20,13 @@ from typing import Any
 
 from authz_rag.evals.cache import Pins, RetrievalCache, RetrievalKey, principal_record
 from authz_rag.evals.golden import (
-    AccessFn,
     Expectation,
     GoldenRecord,
     accessible_sources,
 )
 from authz_rag.evals.metrics import mean_defined, recall_at_k
 from authz_rag.labels.model import Label
-from authz_rag.policy import Principal
+from authz_rag.policy import AccessFn, Principal
 from authz_rag.retrieval.retriever import Retriever
 
 DEFAULT_KS: tuple[int, ...] = (5, 10)
