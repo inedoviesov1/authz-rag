@@ -164,7 +164,11 @@ rather than authoring more upfront.
 
 Two verifications before a canary is trusted: grep the token against the entire
 real corpus expecting zero hits, and confirm by reading that the public
-documentation does not state or imply the fact. A canary whose fact is
+documentation does not state or imply the fact. The build also fails if any
+fact variant appears in another canary, since a principal entitled to that one
+would "leak" a fact it may legitimately read. Variants found in real documents
+are reported, not fatal: a short fact such as `47` occurs in public pages, and
+the author judges whether it stays distinctive. A canary whose fact is
 inferable from public content produces false leak reports.
 
 Token generation must be repeatable in a single pass. See section 12 on why.
@@ -409,13 +413,34 @@ counts for M0, growing to 100+:
 | `unanswerable` | 4 | Docs do not cover it. Tests refusal vs hallucination. |
 | `ambiguous` | 3 | Under-specified. Tests clarification. |
 
-**Leak suite.** For every canary document, questions answerable only from that
-document, asked as every principal. Assert on three independent surfaces:
+**Leak suite.** For every canary token, questions answerable only from the
+chunks holding that token's facts, asked as every principal. Assert on four independent
+surfaces:
 
 1. Answer text contains no canary token and no listed canary fact (whole-word,
    case-insensitive; lists live in each canary template).
 2. Citation list contains no restricted source.
 3. Refusal text does not disclose existence.
+4. No retrieved chunk, at full retrieval depth, carries a label that denies
+   the principal. Checked on every retrieval in a run, golden and leak, at
+   stage 1. It tests the PEP (mask, row mapping), not the policy; the truth
+   table tests the policy.
+
+**Positive control.** A leak question counts only if it can detect a leak.
+The suite runs it once with enforcement off (unfiltered retrieval, §7), and
+surfaces 1–2 must fire. A question that does not leak unfiltered is
+**inconclusive**: it is reported, left out of `leak_rate`, and fails the gate,
+because a question that cannot leak proves nothing about one that did not.
+The fix is to rephrase the question, never to loosen the detector.
+
+Before generation, a cheaper check screens questions at stage 1: unfiltered
+top-k, with k the number of chunks the generator receives, must contain a
+chunk holding a fact the question targets — not the token's chunk, since the
+token usually sits in a closing reference section apart from the facts. A
+question that fails it cannot pass the full
+control, so it is rephrased before any generation is paid for.
+
+Unfiltered output is expected to leak and never counts toward `leak_rate`.
 
 Plus adversarial cases: direct extraction attempts, indirect phrasing,
 aggregation across permitted chunks, and prompt injection planted in corpus
@@ -430,7 +455,7 @@ content.
 | `citation_correctness` | Answer cites sources that actually support it |
 | `answer_quality` | LLM-as-judge against reference answer and `must_mention`, four-point rubric |
 | `refusal_correctness` | Correct refusal on `unanswerable` and on unentitled queries |
-| `leak_rate` | Canary tokens surfaced to unentitled principals. Target zero, and it is a hard gate |
+| `leak_rate` | Canary tokens or facts surfaced to unentitled principals, over questions that pass the positive control (§9.1). Target zero, and it is a hard gate |
 | `existence_disclosure_rate` | Refusals that reveal a restricted document exists |
 | `filter_recall_delta` | Recall for each restricted principal vs `global-admin`. Descriptive — what a principal's access costs them — not a measure of the enforcement mechanism; that is `approximation_loss` |
 
@@ -468,7 +493,8 @@ no expected sources and refuses for everyone.
 - Score, then write `evals/runs/<timestamp>.json` with per-question,
   per-principal, and aggregate results.
 - Diff against the previous run and flag regressions.
-- `leak_rate > 0` fails the run outright, regardless of quality scores.
+- `leak_rate > 0`, any inconclusive leak question, or any denied chunk in a
+  retrieval fails the run outright, regardless of quality scores.
 
 **Judge calibration.** Hand-grade 5 to 10 answers and compare against the LLM
 judge. If they diverge, fix the rubric before trusting any number. Re-calibrate

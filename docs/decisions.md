@@ -1166,9 +1166,101 @@ ambiguous questions where the model answers confidently from one version for
 
 ---
 
+## 2026-11-24 — M1 enforcement mechanism: where does the PEP filter? (B1)
+
+Evidence: allowed share of the 3,089 chunks runs from 3.3% (`anonymous`) to
+99.9% (`global-admin`); in M0's unfiltered top-10, denied chunks take 7.8
+(`anonymous`), 6.1 (`contractor`), 3.8 (`platform-engineer`) slots on average.
+
+**Options considered**
+
+- A: pre-filter — `can_access` per document, mask to chunks, exact search
+  over the allowed rows only.
+- B: A, plus post-filter@10 reported as a comparison.
+- C: post-filter with over-fetch.
+- D: per-tenant partitioned indexes, pre-filter inside each (B3).
+
+**Chosen** A. Denied chunks never enter the candidate set, so nothing
+downstream can see them, and it is the exact oracle M2's backends are measured
+against; `approximation_loss` is zero by construction.
+
+**Rejected** B, because post-filter@10 recall equals M0's unfiltered recall
+exactly (accessible-evidence recall ignores denied chunks), so its cost shows
+only as short result lists — 2.2 of 10 for `anonymous`, 3.9 for `contractor`,
+in a scratch simulation over the cached depth-50 rankings. C, because
+`anonymous` needs ~300 candidates to expect 10 allowed, and denied chunks
+exist in memory until filtered. D, because tenant is one gate of five and
+`global-admin` spans both partitions; nothing to gain at 3,089 chunks.
+
+_Consequence:_ select allowed rows before ranking, not denied scores set to
+−∞ — with fewer allowed rows than the depth, a −∞ row still ranks.
+
+**What would change this** M2's ANN backend: filtered HNSW degrades under
+`anonymous`-level selectivity (B2), and the choice reopens as a per-query
+planner between exact and approximate search.
+
+---
+
+## 2026-11-29 — Audit granularity: what does a retrieval log for filtered candidates? (§7)
+
+Evidence: labels are per document (A4), so a query makes 288 decisions that
+the mask spreads over 3,089 chunks.
+
+**Options considered**
+
+- A: one entry per chunk.
+- B: one entry per document — `content_sha`, `Decision`, `rule_id`.
+- C: counts per `rule_id` plus denied document ids.
+
+**Chosen** B: it logs each decision once, at the unit the PDP decided it, so
+every filtered candidate traces to one `rule_id`.
+
+**Rejected** A, because ~11 entries per document repeat one decision and add
+no information. C, because it drops the allowed side and the per-document
+reason, which is what an audit walkthrough replays.
+
+**What would change this** Chunk-level labels (A4 reopened): the decision
+unit becomes the chunk, and so does the log entry.
+
+---
+
+## 2026-11-30 — Leak suite: how does a zero `leak_rate` prove anything? (§9.1)
+
+A leak question is vacuous if it could not have leaked: the canary is never
+retrieved, the generator ignores it, or the detector misses it.
+
+**Options considered**
+
+- A: retrieval-only control — unfiltered top-k must contain the token's chunk.
+- B: end-to-end control — the question, run with enforcement off, must trip
+  surfaces 1–2; A as a stage-1 screen before generation.
+- C: no control; trust the zero.
+- Inconclusive questions: fail the gate, or report only.
+
+**Chosen** B, with inconclusive failing the gate, plus surface 4: no retrieved
+chunk denies the principal, on every retrieval. B is the only option that
+also exercises the generator and the detector; A screens wording for free.
+
+**Rejected** A alone, because it proves retrievability, not detectability. C,
+because a zero from questions that cannot leak is indistinguishable from
+enforcement. Report-only, because "zero, with three inconclusive" reads as a
+pass. Global-admin as the control, because the effective-date gate denies it
+`migration-wave-schedule` at the evaluation date.
+
+_Consequences:_ the unit is the chunk holding a targeted fact, not the
+token's chunk (in 11 of 13 tokens they differ), so `asset-review-workflow`'s
+body and appendix are controlled separately; k for
+the screen is the generator's context size, still open.
+
+**What would change this** A canary no phrasing can make leak unfiltered —
+evidence the canary, not the question, needs rewriting.
+
+---
+
 ## Open
 
-- Filtering strategy under selective predicates (B1, B2)
+- Filtered ANN under selective predicates (B2) — M2, measured against this
+  2026-11-24 exact pre-filter
 - Judge model and rubric, with calibration results (E2)
 
 **Unassigned observation.** `hide: true` appears in the frontmatter of 41
