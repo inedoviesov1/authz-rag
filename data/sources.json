@@ -37,9 +37,9 @@
         ]
       }
     ],
-    "canaries_sha": "b280fa74ae687cb4950c06f81c5fd806ce17c511448a6199f9c9ae5b08095e17"
+    "canaries_sha": "1c03a12384705109bc2ce7fc771db7602de91e989e6a4c3c6047529ab491b00a"
   },
-  "labels_sha": "3a1f26d3ee85c16f6106fc1ade95fa3dc8fd79e7b1301cdb1b7de349adf620cc",
+  "labels_sha": "0888e99577a3e397d0ab862dedc730dbc372977422b871c8062858180d4e2480",
   "evaluation_date": "2026-10-22",
   "embedding_model": {
     "id": "BAAI/bge-small-en-v1.5",

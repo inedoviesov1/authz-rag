@@ -6,6 +6,7 @@ import pytest
 
 from authz_rag.corpus.canary import (
     CanaryError,
+    cross_canary_fact_hits,
     derive_token,
     mentions,
     override_record,
@@ -218,9 +219,31 @@ def test_registry_carries_each_tokens_own_facts() -> None:
         ("approved by d. farraday", "D. Farraday", True),
         ("Farradays office", "Farraday", False),
         ("a negotiated\naddendum", "negotiated addendum", True),
+        ("fixed\nat **13**", "fixed at 13", True),
     ],
 )
 def test_mentions_is_whole_word_and_case_insensitive(
     text: str, phrase: str, found: bool
 ) -> None:
     assert mentions(text, phrase) is found
+
+
+def test_a_fact_found_in_another_canary_is_reported() -> None:
+    """Both templates now list "Bypass code" as a fact and both contain it, so
+    each side is reported against the other."""
+    clashing = TEMPLATE.replace(
+        "      - D. Farraday\n", "      - D. Farraday\n      - Bypass code\n"
+    ).replace("approved by D. Farraday.", "approved by D. Farraday. Bypass code.")
+    problems = cross_canary_fact_hits([_spec(clashing), _spec(MIXED_TEMPLATE)])
+    assert problems == [
+        "ingest-throttling/main: fact 'Bypass code' also occurs in canary review-workflow",
+        "review-workflow/appendix: fact 'Bypass code' also occurs in canary ingest-throttling",
+    ]
+
+
+def test_distinct_canaries_have_no_overlap() -> None:
+    assert cross_canary_fact_hits([_spec(), _spec(MIXED_TEMPLATE)]) == []
+
+
+def test_a_canary_does_not_overlap_with_itself() -> None:
+    assert cross_canary_fact_hits([_spec()]) == []

@@ -19,7 +19,8 @@ the canaries are absent from the manifest and every canary override fails with
     fetch_corpus.py -> build_canaries.py -> build_manifest.py -> build_labels.py
 
 It also performs the mechanical half of the docs/design.md §5.2 verification:
-every rendered token is grepped against the real corpus and must have zero hits.
+every rendered token is grepped against the real corpus and must have zero hits,
+and no fact variant may occur in another canary.
 The other half — confirming public documentation does not state or imply the
 fact — is human and cannot be automated.
 
@@ -41,6 +42,7 @@ from typing import Any
 from authz_rag.corpus.canary import (
     CanaryError,
     CanarySpec,
+    cross_canary_fact_hits,
     mentions,
     override_record,
     parse_template,
@@ -247,6 +249,7 @@ def main() -> int:
         removed = prune_stale(declared, rendered_paths)
         hits = scan_real_corpus(sources, token_owners)
         fact_hits = fact_corpus_hits(sources, specs)
+        overlaps = cross_canary_fact_hits(specs)
     except (CanaryError, RuleError, KeyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -288,6 +291,13 @@ def main() -> int:
             print(f"  {hit}", file=sys.stderr)
         return 1
     print(f"  §5.2 corpus scan: {len(token_owners)} tokens, zero hits")
+
+    if overlaps:
+        print("\nFAIL: canary facts found in another canary:", file=sys.stderr)
+        for line in overlaps:
+            print(f"  {line}", file=sys.stderr)
+        return 1
+    print("  §5.2 cross-canary facts: no overlaps")
 
     if fact_hits:
         print("\nfact variants also found in the real corpus (false-positive risk):")

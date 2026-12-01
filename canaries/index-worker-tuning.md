@@ -18,7 +18,7 @@ canary:
     denied on tenant alone — clearance and entitlement both pass.
   facts:
     main:
-      - ["Thirteen", "13 workers", "13 index workers", "13 async index workers", "worker count of 13", "worker count to 13", "set to 13", "fixed at 13"]
+      - ["Thirteen", "13 workers", "13 index workers", "13 async index workers", "worker count of 13", "worker count to 13", "set to 13", "fixed at 13", "count is 13", "count of 13", "workers is 13", "workers to 13", "workers at 13", "13 asynchronous index workers", "13 asynchronous workers", "13 async workers", "13 index update workers"]
 ---
 
 # Index worker tuning after a reindex incident {#index-worker-tuning}

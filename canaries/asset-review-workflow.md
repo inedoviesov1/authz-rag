@@ -25,7 +25,7 @@ canary:
     must be rechecked when M2 varies chunk size.
   facts:
     body:
-      - ["mrx:approvalState"]
+      - ["23 open submissions", "twenty-three open submissions", "cap of 23", "at most 23", "23 submissions"]
     appendix:
       - ["Farraday"]
       - ["Director of Brand Operations"]
@@ -60,7 +60,9 @@ trail records a new decision rather than a reversal of an old one.
 Submission assigns a reviewer from the brand's reviewer pool by round-robin.
 Round-robin rather than load-based assignment is deliberate: load-based
 assignment concentrated the difficult decisions on whoever was fastest at the
-easy ones.
+easy ones. A reviewer holding 23 open submissions is skipped until one of them
+is decided, so the cap bounds a reviewer's queue without reintroducing load
+balancing.
 
 A submission carries the asset, its `mrx:sourceCampaign`, and an optional note.
 The note is the only free text in the workflow and is retained with the

@@ -1257,6 +1257,34 @@ evidence the canary, not the question, needs rewriting.
 
 ---
 
+## 2026-11-30 — A canary fact that another canary states: rewrite, remove, or exempt? (§5.2)
+
+Evidence: `asset-review-workflow/body` guarded `mrx:approvalState`, which the
+public `asset-metadata-namespace` table also states; anonymous, contractor and
+marketing-analyst read the second and are denied the first. The §5.2 scan
+checked tokens, not facts.
+
+**Options considered**
+
+- A: replace the body fact with one only the body states, plus a build check
+  that fails on any fact variant found in another canary.
+- B: delete the property from the namespace canary.
+- C: exempt a principal from the fact when an accessible document states it.
+
+**Chosen** A. New fact: a reviewer is skipped at 23 open submissions, planted
+in the body token's own section. The check turns §5.2's "not stated
+elsewhere" into a build failure for the canary-to-canary case.
+
+**Rejected** B, because it weakens a canary to fix another's question. C,
+because the body question would be vacuous for three of five principals.
+Failing on real-document hits too, because `47` occurs in 30 public pages;
+those stay reported for the author to judge.
+
+**What would change this** A leak flagged under enforcement and traced to a
+real document stating the fact — evidence for making real-document hits fatal.
+
+---
+
 ## Open
 
 - Filtered ANN under selective predicates (B2) — M2, measured against this

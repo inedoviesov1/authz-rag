@@ -2,7 +2,7 @@
 # in canaries/ and re-run. Hand-written overrides live in overrides.jsonl.
 {"path": "help/assets/asset-loss-postmortem.md", "content_sha": "b39fe3674f2576da464197ee7521188c486b645c4507e16c6ab3b304f5a37342", "label": {"classification": "restricted"}, "label_source": "human:canary asset-loss-postmortem"}
 {"path": "help/assets/asset-metadata-namespace.md", "content_sha": "75f5a155d3ddf1ec0b558b70889b591aef51706995c6b80ce2a7156ea1ced092", "label": {"classification": "public"}, "label_source": "human:canary asset-metadata-namespace"}
-{"path": "help/assets/asset-review-workflow.md", "content_sha": "211672e926d41e73a303518420a917215cdefd5a5fb5efde30b2031b5caeb9a5", "label": {"classification": "restricted"}, "label_source": "human:canary asset-review-workflow"}
+{"path": "help/assets/asset-review-workflow.md", "content_sha": "bb059333ecee395d84393cabc12b4b65d3f18cf7c0f4c39aafe0dfe84be10805", "label": {"classification": "restricted"}, "label_source": "human:canary asset-review-workflow"}
 {"path": "help/assets/binary-key-rotation.md", "content_sha": "854bf88cfb20b875e4e9d1cd6921f881889663bef98242f8807bed19cc4defab", "label": {"classification": "confidential"}, "label_source": "human:canary binary-key-rotation"}
 {"path": "help/assets/fragment-model-naming.md", "content_sha": "6915eaf17e20b8b85028ddaeb81e27a91004cb9f420bada70696755830e35f50", "label": {"classification": "internal", "entitlement": "content-fragments"}, "label_source": "human:canary fragment-model-naming"}
 {"path": "help/assets/fragment-model-registry.md", "content_sha": "5ec64850efe70a5eac67e8399b70daa5067f40c7e7773e67360e45cae670a2ce", "label": {"classification": "internal", "entitlement": "content-fragments"}, "label_source": "human:canary fragment-model-registry"}
