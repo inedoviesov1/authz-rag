@@ -34,6 +34,11 @@ Template:
 
 **Chosen** C, because the goal of this project is for the author to learn, practice and become confident in AI system design, and not just to build something with help of AI assistant
 
+**Rejected** A, because the author learns by doing; reviewing output alone would
+not build that understanding. B, because it is a long, complex build for one
+person without a strong background, and not using AI where it speeds up the
+work is not reasonable today.
+
 **What would change this** if a delegated component turns out to carry a design decision that isn't obvious from its interface, it moves to the author's column.
 
 ---

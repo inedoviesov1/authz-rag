@@ -5,7 +5,7 @@ synthetic enterprise access-control layer, provable leak testing, and
 per-identity audit logging.
 
 Version 0.4. Working document, updated as decisions are made. Sections 13 and 14
-are the open-questions backlog. Status: M0 in progress.
+are the open-questions backlog. Status: M1 complete, M2 next.
 
 ---
 
