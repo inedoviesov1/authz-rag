@@ -53,5 +53,13 @@
   },
   "chunking": {
     "max_tokens": 512
+  },
+  "generator": {
+    "id": "claude-haiku-5-5",
+    "thinking": "disabled",
+    "effort": "medium",
+    "max_tokens": 1024,
+    "context_k": 10,
+    "prompt_sha": "bcd06c37d260dcb62a5d8c62b5c6c80cbce24b5f90904eb3f675c77bf7eb78e9"
   }
 }

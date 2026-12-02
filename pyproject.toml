@@ -11,6 +11,9 @@ dev = ["pytest", "ruff"]
 # torch has no Intel-Mac wheels (decision log, 2026-11-09). torch is listed
 # directly so [tool.uv.sources] below can route it to the CPU-only index.
 embed = ["sentence-transformers>=5", "huggingface-hub>=1", "torch>=2.6"]
+generate = [
+    "anthropic>=2.15.0",
+]
 
 [build-system]
 requires = ["hatchling"]
