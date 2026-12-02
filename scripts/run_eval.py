@@ -151,6 +151,8 @@ def main() -> int:
     out.write_text(json.dumps(run, indent=1, default=dict) + "\n", encoding="utf-8")
 
     print(f"cache: {report.cache_hits} hit, {report.cache_misses} miss")
+    # Surface 4 (§9.1, §9.4): under enforcement, any denied chunk fails the run.
+    print(f"surface 4: {report.denied_retrieved} denied chunk(s) retrieved")
     for pid, metrics in report.aggregate.items():
         cells = "  ".join(
             f"{name}={m['mean']:.3f} (n={m['n']}, refusals={m['refusal_cases']})"
@@ -160,6 +162,9 @@ def main() -> int:
         )
         print(f"  {pid:<18} {cells}")
     print(f"wrote {out.relative_to(REPO_ROOT)}")
+    if args.retriever == "prefilter" and report.denied_retrieved:
+        print("FAIL: the PEP returned chunks the PDP denies", file=sys.stderr)
+        return 1
     return 0
 
 

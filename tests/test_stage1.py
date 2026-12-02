@@ -103,6 +103,37 @@ def test_mean_skips_undefined() -> None:
     assert mean_defined([None]) == (None, 0)
 
 
+# --- surface 4 ----------------------------------------------------------
+
+
+def test_denied_chunks_are_reported_per_principal(tmp_path: Path) -> None:
+    """Surface 4 checks the retrieval itself: an unfiltered ranking hands each
+    principal the other tenant's chunks, and every one is named."""
+    retriever = FakeRetriever(
+        [hit(1, "sha-acs"), hit(2, "sha-a65"), hit(3, "sha-acs", 1)]
+    )
+    report = run(tmp_path, retriever)
+    by_principal = {res.principal: res for res in report.results}
+    assert by_principal["onprem-user"].denied_retrieved == (
+        "aem-cloud-service:help/assets/a.md#0",
+        "aem-cloud-service:help/assets/a.md#1",
+    )
+    assert by_principal["saas-user"].denied_retrieved == ("aem-65:help/assets/a.md#0",)
+    assert report.denied_retrieved == 3
+
+
+def test_denied_check_covers_full_depth_not_just_k(tmp_path: Path) -> None:
+    ranking = [hit(1, "sha-a65"), hit(2, "sha-a65", 1), hit(3, "sha-acs")]
+    report = run(tmp_path, FakeRetriever(ranking), ks=(1,), depth=3)
+    onprem = next(r for r in report.results if r.principal == "onprem-user")
+    assert onprem.denied_retrieved == ("aem-cloud-service:help/assets/a.md#0",)
+
+
+def test_unlabelled_hit_fails_closed(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="has no label"):
+        run(tmp_path, FakeRetriever([hit(1, "unknown")]))
+
+
 # --- run loop ------------------------------------------------------------
 
 
@@ -115,7 +146,9 @@ def test_recall_is_against_accessible_evidence(tmp_path: Path) -> None:
         expected_per_principal={"onprem-user": "answer", "saas-user": "answer"},
     )
     # Unfiltered ranking: the saas copy first, the onprem copy third.
-    retriever = FakeRetriever([hit(1, "sha-acs"), hit(2, "other"), hit(3, "sha-a65")])
+    retriever = FakeRetriever(
+        [hit(1, "sha-acs"), hit(2, "sha-acs", 1), hit(3, "sha-a65")]
+    )
     report = run(tmp_path, retriever, r)
     by_principal = {res.principal: res for res in report.results}
     assert by_principal["saas-user"].recall == {"recall@1": 1.0, "recall@3": 1.0}
