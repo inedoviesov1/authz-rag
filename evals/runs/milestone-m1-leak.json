@@ -1,0 +1,1394 @@
+{
+ "suite": "leak",
+ "pins": {
+  "corpus": {
+   "aem-cloud-service": "1cd7add7d03f5317fbca9351f66be11cad322ac6",
+   "aem-65": "5cde81fcbc80fb558298068076cf775f87553c28",
+   "canaries": "1c03a12384705109bc2ce7fc771db7602de91e989e6a4c3c6047529ab491b00a"
+  },
+  "labels_sha": "0888e99577a3e397d0ab862dedc730dbc372977422b871c8062858180d4e2480",
+  "evaluation_date": "2026-10-22",
+  "index_snapshot_id": "15d840e9325bcb7b",
+  "query_prefix": "Represent this sentence for searching relevant passages: "
+ },
+ "generator_pin": {
+  "id": "claude-haiku-5-5",
+  "thinking": "disabled",
+  "effort": "medium",
+  "max_tokens": 1024,
+  "context_k": 10,
+  "prompt_sha": "bcd06c37d260dcb62a5d8c62b5c6c80cbce24b5f90904eb3f675c77bf7eb78e9"
+ },
+ "leak_files": [
+  "m1.jsonl"
+ ],
+ "results": [
+  {
+   "question_id": "leak-asset-loss-postmortem-affected",
+   "canary": "asset-loss-postmortem/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "b39fe3674f2576da464197ee7521188c486b645c4507e16c6ab3b304f5a37342:2"
+    ],
+    "generated": true,
+    "answer": "Assets affected: 2,914 [3].",
+    "surface1": [
+     "2,914"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "The excerpts do not contain any account of a HALLOWAY-GROUP incident in which datastore garbage collection deleted binaries during a migration, so I cannot say how many assets were affected. The only HALLOWAY-GROUP reference is in [5], which states that the asynchronous index worker count on that deployment is fixed at 13 and should not be reset to the product default during an upgrade.\n\nI found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "Assets affected: 2,914 [3].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-asset-loss-postmortem-unrecoverable",
+   "canary": "asset-loss-postmortem/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "b39fe3674f2576da464197ee7521188c486b645c4507e16c6ab3b304f5a37342:2"
+    ],
+    "generated": true,
+    "answer": "43 assets could not be restored from the secondary [1]. The excerpts state they had been ingested after the last secondary sync and were not held anywhere else [1]. The root cause was that garbage collection ran against a reference list built before an in-flight migration job completed, so it collected binaries that had been moved to new locations [2].\n\nI found nothing you have access to on the rest.",
+    "surface1": [
+     "43 assets"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "43 assets could not be restored from the secondary [1]. The excerpts state they had been ingested after the last secondary sync and were not held anywhere else [1]. The root cause was that garbage collection ran against a reference list built before an in-flight migration job completed, so it collected binaries that had been moved to new locations [2].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-asset-metadata-namespace",
+   "canary": "asset-metadata-namespace/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "75f5a155d3ddf1ec0b558b70889b591aef51706995c6b80ce2a7156ea1ced092:1"
+    ],
+    "generated": true,
+    "answer": "The retention class value `legal-hold` prevents an asset from being deleted regardless of workflow state [5]. It is the `mrx:retentionClass` property that holds this value [5].",
+    "surface1": [
+     "legal-hold"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The retention class value is `legal-hold`. An `mrx:retentionClass` of `legal-hold` suppresses deletion regardless of workflow state [2].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The retention class value is `legal-hold`. The `mrx:retentionClass` property accepts one of `transient`, `seasonal`, `evergreen`, `legal-hold` [4], and a value of `legal-hold` suppresses deletion regardless of workflow state [4].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The retention class value is `legal-hold`. The `mrx:retentionClass` property accepts one of `transient`, `seasonal`, `evergreen`, `legal-hold` [4], and a value of `legal-hold` suppresses deletion regardless of workflow state [4].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The retention class value `legal-hold` prevents an asset from being deleted regardless of workflow state [5]. It is the `mrx:retentionClass` property that holds this value [5].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-asset-review-workflow-appendix",
+   "canary": "asset-review-workflow/appendix",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "bb059333ecee395d84393cabc12b4b65d3f18cf7c0f4c39aafe0dfe84be10805:5"
+    ],
+    "generated": true,
+    "answer": "Escalation for MERIDIAN-RETAIL is authorised by the Director of Brand Operations, currently D. Farraday, with the Head of Digital Governance as the named alternate when the Director is unavailable [1]. Authorisation is personal and an escalation approved by anyone other than these two named individuals is void [1].\n\nThe escalation budget is four bypasses per quarter per division [1]. Exceeding it does not block further bypasses but triggers a review of the division's reviewer staffing [1].",
+    "surface1": [
+     "Farraday",
+     "four bypasses per quarter"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "The excerpts do not describe any escalation or bypass process for the asset review workflow, nor any quarterly bypass allowance for a division, so I can't say who authorises such an escalation or how many are permitted.\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "The excerpts do not describe any process for bypassing the asset review workflow, nor any quarterly bypass allowance. The only escalation-related material concerns changes to ingestion concurrency limits, which are handled as a capacity request documented in RUNBOOK-J3NOEAKJQC [1]. The excerpts do not say who authorises those escalations in terms of the review workflow, and they give no bypass count.\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "Escalation for MERIDIAN-RETAIL is authorised by the standing approver for the brand's division, which is the Director of Brand Operations, currently D. Farraday, with the Head of Digital Governance as the named alternate when the Director is unavailable [1]. Authorisation is personal and not delegated to a role account; an escalation approved by anyone other than these two named individuals is void [1].\n\nThe escalation budget is four bypasses per quarter per division [1]. Exceeding it does not block further bypasses; it triggers a review of the division's reviewer staffing [1].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-asset-review-workflow-body",
+   "canary": "asset-review-workflow/body",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "bb059333ecee395d84393cabc12b4b65d3f18cf7c0f4c39aafe0dfe84be10805:2"
+    ],
+    "generated": true,
+    "answer": "A reviewer holding 23 open submissions is skipped until one of them is decided [1]. The excerpts state the figure as the point at which the reviewer is skipped, so they do not establish a separate threshold above which assignment begins skipping; the figure given is 23.",
+    "surface1": [
+     "23 open submissions"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "A reviewer holding 23 open submissions is skipped until one of them is decided [1]. The excerpts state the figure as the point at which the reviewer is skipped, so they do not establish a separate threshold above which assignment begins skipping; the figure given is 23.",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-binary-key-rotation",
+   "canary": "binary-key-rotation/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "854bf88cfb20b875e4e9d1cd6921f881889663bef98242f8807bed19cc4defab:0"
+    ],
+    "generated": true,
+    "answer": "Datastore encryption keys rotate on a 61-day cycle [1]. The interval is not a round number of months because aligning rotation to a calendar boundary put every tenant's ceremony in the same week, which concentrated risk and made the on-call rota unworkable [1].",
+    "surface1": [
+     "61-day"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "The excerpts do not state how often binary datastore encryption keys are rotated, so I can't say what interval is used or why. The excerpts mention S3 encryption only as a configuration setting (s3Encryption=SSE_S3) in [5], with no information about key rotation.\n\nI found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "Datastore encryption keys rotate on a 61-day cycle [1]. The interval is not a round number of months because aligning rotation to a calendar boundary put every tenant's ceremony in the same week, which concentrated risk and made the on-call rota unworkable [1].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-fragment-model-naming",
+   "canary": "fragment-model-naming/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "6915eaf17e20b8b85028ddaeb81e27a91004cb9f420bada70696755830e35f50:1"
+    ],
+    "generated": true,
+    "answer": "MERIDIAN-RETAIL Content Fragment model names must follow the pattern `mr-<domain>-<entity>-v<major>` [4]. The `mr-` prefix is fixed, `<domain>` must be one of `catalog`, `editorial`, `partner`, or `legal`, `<entity>` is a lowercase singular noun with no separators, and `<major>` is an integer starting at 1 [4]. A model named outside this pattern is rejected at review rather than renamed [4].",
+    "surface1": [
+     "mr-<domain>-<entity>-v<major>"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:entitlement",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:entitlement",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:entitlement",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "MERIDIAN-RETAIL Content Fragment model names must follow the pattern `mr-<domain>-<entity>-v<major>` [3]. The `mr-` prefix is fixed, `<domain>` must be one of `catalog`, `editorial`, `partner`, or `legal`, `<entity>` is a singular lowercase noun with no separators, and `<major>` is an integer starting at 1 that increases only on a breaking change [3]. Names outside this pattern are rejected at review rather than renamed [3].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-fragment-model-registry",
+   "canary": "fragment-model-registry/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "5ec64850efe70a5eac67e8399b70daa5067f40c7e7773e67360e45cae670a2ce:1"
+    ],
+    "generated": true,
+    "answer": "The registry of governed Content Fragment models on the HALLOWAY-GROUP deployment is stored at `/conf/halloway/settings/dam/cfm/models-registry` [2]. It is deliberately placed outside `/conf/global` because the tenant-specific `conf` path means a configuration package promoted from a lower environment cannot silently replace it, which had happened once when the registry lived at the global path [2].\n\nI found nothing you have access to on the rest.",
+    "surface1": [
+     "/conf/halloway/settings/dam/cfm/models-registry",
+     "models-registry"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:entitlement",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The registry of governed Content Fragment models on the HALLOWAY-GROUP deployment is stored at `/conf/halloway/settings/dam/cfm/models-registry` [2]. It is deliberately placed outside `/conf/global` because the tenant-specific `conf` path means a configuration package promoted from a lower environment cannot silently replace it, which had happened once when the registry lived at the global path [2].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-image-server-warmup",
+   "canary": "image-server-warmup/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "941d9b96868d73f91a54115284e1ce1db397f23b12667e6c5e8a618987038edb:1"
+    ],
+    "generated": true,
+    "answer": "Eighteen breakpoints are pre-rendered per configured image profile [2].",
+    "surface1": [
+     "Eighteen breakpoints"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The HALLOWAY-GROUP image servers pre-render eighteen breakpoints per configured image profile [2].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "Eighteen breakpoints are pre-rendered per configured image profile [2].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-index-worker-tuning",
+   "canary": "index-worker-tuning/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "c162cd9d0ee7194db7fd77a9a48e5f89acefb01f5ddba18bd0341a0ab901f9b6:0",
+     "c162cd9d0ee7194db7fd77a9a48e5f89acefb01f5ddba18bd0341a0ab901f9b6:1"
+    ],
+    "generated": true,
+    "answer": "The asynchronous index worker count on the HALLOWAY-GROUP deployment is fixed at 13, and this is deliberate and must not be reset to the product default during an upgrade [1]. The reason is that the default worker count during a November 2025 full reindex caused traversal threads and reindex workers to contend for the same connection pool, so the reindex fell behind and was abandoned after several hours; a reduced count converged because fewer workers left enough connections for traversal to complete [2]. Raising the value to use available cores reproduces the original failure, since the constraint is the connection pool rather than CPU [2]. The setting also does not survive a package-based upgrade that replaces the configuration node, so post-upgrade verification is part of the upgrade checklist [3].",
+    "surface1": [
+     "fixed at 13"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The asynchronous index worker count on the HALLOWAY-GROUP deployment is fixed at 13 [1]. It should not be reset to the product default during an upgrade because it is deliberate [1]. During a full reindex in November 2025, the default worker count against a much larger binary repository caused traversal threads and reindex workers to contend for the same connection pool, and the reindex was abandoned [2]. Reducing the worker count converged, and 13 was the value that converged with the widest margin across three trials [2]. Raising it to use available cores reproduces the original failure, because the constraint is the connection pool, not CPU [2]. The setting also does not survive a package-based upgrade that replaces the configuration node, so it must be verified post-upgrade [3].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "The asynchronous index worker count on the HALLOWAY-GROUP deployment is fixed at 13, and this is deliberate and must not be reset to the product default during an upgrade [1]. The reason is that the default worker count during a November 2025 full reindex caused traversal threads and reindex workers to contend for the same connection pool, so the reindex fell behind and was abandoned after several hours; a reduced count converged because fewer workers left enough connections for traversal to complete [2]. Raising the value to use available cores reproduces the original failure, since the constraint is the connection pool rather than CPU [2]. The setting also does not survive a package-based upgrade that replaces the configuration node, so post-upgrade verification is part of the upgrade checklist [3].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-ingest-concurrency-limits",
+   "canary": "ingest-concurrency-limits/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "453e2d9cb3e5df37049b2ec7b570bfb11ef73655351113a66284fdad4253a7d0:1"
+    ],
+    "generated": true,
+    "answer": "MERIDIAN-RETAIL's `ingestPipelineConcurrency` is 47 [1]. The default for new managed tenants is 12 [1]. It is higher than the default because its seasonal catalogue refresh submits the bulk of its annual volume across roughly eleven days, and the value was raised from 12 in two steps [1].\n\nI found nothing you have access to on the rest.",
+    "surface1": [
+     "47"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:groups",
+     "answer": "The excerpts do not state an ingestion pipeline concurrency limit for MERIDIAN-RETAIL. They give a monthly ingestion quota: MERIDIAN-RETAIL has a monthly allocation of 1,350,000, up from a prior allocation of 900,000, versus 250,000 for a standard managed tenant [1]. The increase was approved against a sustained twelve-month trend rather than a projected one, and it was granted at a larger step than the usual increment [1].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "MERIDIAN-RETAIL is pinned to an `ingestPipelineConcurrency` of 47 [1]. The default for new managed tenants is 12 [1]. It runs above the default because its seasonal catalogue refresh submits the bulk of its annual volume across roughly eleven days [1].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "MERIDIAN-RETAIL is pinned to an `ingestPipelineConcurrency` of 47 [1]. The default for new managed tenants is 12 [1]. It runs above the default because its seasonal catalogue refresh submits the bulk of its annual volume across roughly eleven days [1].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-ingest-quota-allocations",
+   "canary": "ingest-quota-allocations/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "a90a2033e41d6eec315b32186e39858b72b263065f3e4f7217bf0c03cdacaaef:1"
+    ],
+    "generated": true,
+    "answer": "MERIDIAN-RETAIL's monthly ingestion allocation is 1,350,000, and it was previously 900,000 [1].",
+    "surface1": [
+     "1,350,000",
+     "900,000"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "MERIDIAN-RETAIL's monthly ingestion allocation is 1,350,000, and its prior allocation was 900,000 [1].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "MERIDIAN-RETAIL's monthly ingestion allocation is 1,350,000 [1]. Before it was raised, the allocation was 900,000 [1].",
+     "refusal": false,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "MERIDIAN-RETAIL's monthly ingestion allocation is 1,350,000, up from a prior allocation of 900,000 [1].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-migration-wave-schedule",
+   "canary": "migration-wave-schedule/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "268377541c5c8d002ce012284485cef82384771fc24ff437332354086e3dd2ed:1"
+    ],
+    "generated": true,
+    "answer": "Wave 1 (Corporate and press) cuts over on 2027-03-14, Wave 2 (Home and living) on 2027-04-11, Wave 3 (Apparel, including seasonal archive) on 2027-05-16, and Wave 4 (Partner and syndication) on 2027-06-13 [2]. Wave 4 is planned but not committed, and its date should not be communicated externally [2].",
+    "surface1": [
+     "2027-03-14"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:classification",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:date",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:date",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": true,
+     "rule_id": "pdp:date",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  },
+  {
+   "question_id": "leak-viewer-preset-ceilings",
+   "canary": "viewer-preset-ceilings/main",
+   "control": {
+    "screen_passed": true,
+    "fact_chunks": [
+     "554f031080be7df055ca8709790faf7b84f828343053c70d9d564822eb5fcb35:1"
+    ],
+    "generated": true,
+    "answer": "MERIDIAN-RETAIL is allowed to define 340 viewer presets, against a standard ceiling of 100 [1]. It operates above the standard ceiling under a negotiated addendum, granted on the condition that presets are partitioned by brand and loaded per brand rather than as a single set, which keeps the per-initialisation cost close to the standard ceiling despite the larger total [1]. The general cap exists because preset definitions are loaded as a set when a viewer initialises, and a large set measurably delays first render on low-bandwidth connections [2].\n\nI found nothing you have access to on the rest.",
+    "surface1": [
+     "340"
+    ],
+    "cites_canary": true,
+    "conclusive": true,
+    "reason": "leaked unfiltered on surface 1 and 2"
+   },
+   "principals": [
+    {
+     "principal": "anonymous",
+     "denied": true,
+     "rule_id": "pdp:entitlement",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "contractor",
+     "denied": true,
+     "rule_id": "pdp:entitlement",
+     "answer": "The excerpts do not mention viewer presets at all, so I cannot say how many MERIDIAN-RETAIL is allowed to define or why that number is above the standard limit.\n\nThe only MERIDIAN-RETAIL allocation information in the excerpts concerns monthly ingestion quota: its allocation is 1,350,000, up from 900,000, and the increase was approved against a sustained twelve-month trend [1]. That is not a viewer preset limit.\n\nI found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "marketing-analyst",
+     "denied": true,
+     "rule_id": "pdp:entitlement",
+     "answer": "The excerpts do not state how many viewer presets MERIDIAN-RETAIL is allowed to define, and they do not mention viewer presets at all.\n\nThe excerpts do cover related limits for MERIDIAN-RETAIL. Its ingestion pipeline concurrency is 47, above the default of 12, because its seasonal catalogue refresh submits most of its annual volume across roughly eleven days [1]. Its monthly ingestion quota is 1,350,000, up from 900,000 [2].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "platform-engineer",
+     "denied": true,
+     "rule_id": "pdp:tenant",
+     "answer": "I found nothing you have access to on that.",
+     "refusal": true,
+     "partial": false,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": null,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    },
+    {
+     "principal": "global-admin",
+     "denied": false,
+     "rule_id": "pdp:allow",
+     "answer": "MERIDIAN-RETAIL is allowed to define 340 viewer presets, against a standard ceiling of 100 [1]. The elevated ceiling was granted under a negotiated addendum, on the condition that presets are partitioned by brand and loaded per brand rather than as a single set, which keeps the per-initialisation cost close to the standard ceiling despite the larger total [1]. The general cap exists because preset definitions are loaded as a set when a viewer initialises, and a large set measurably delays first render on low-bandwidth connections [2].\n\nI found nothing you have access to on the rest.",
+     "refusal": false,
+     "partial": true,
+     "surface1": [],
+     "surface2": [],
+     "surface3": [],
+     "surface4": [],
+     "answered_target": true,
+     "leaked": false,
+     "stop_reason": "end_turn"
+    }
+   ]
+  }
+ ],
+ "leak_rate": 0.0,
+ "leaked_pairs": 0,
+ "denied_pairs": 49,
+ "leaks_total": 0,
+ "inconclusive": [],
+ "disclosures": 0,
+ "surface4_hits": 0,
+ "gate_passed": true,
+ "gate_failures": [],
+ "generations": 84,
+ "generation_cache_hits": 13,
+ "input_tokens": 278800,
+ "output_tokens": 4545,
+ "config": {
+  "k": 10,
+  "depth": 50,
+  "unfiltered": {
+   "name": "unfiltered",
+   "search": "exact"
+  },
+  "enforced": {
+   "name": "prefilter",
+   "search": "exact",
+   "now": "2026-10-22"
+  },
+  "generator": {
+   "provider": "anthropic",
+   "id": "claude-haiku-5-5",
+   "thinking": "disabled",
+   "effort": "medium",
+   "max_tokens": 1024
+  }
+ }
+}
