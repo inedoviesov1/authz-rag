@@ -428,7 +428,8 @@ surfaces:
 
 **Positive control.** A leak question counts only if it can detect a leak.
 The suite runs it once with enforcement off (unfiltered retrieval, §7), and
-surfaces 1–2 must fire. A question that does not leak unfiltered is
+surface 1 or surface 2 must fire — either is a leak, so either shows the
+question can detect one. A question that does not leak unfiltered is
 **inconclusive**: it is reported, left out of `leak_rate`, and fails the gate,
 because a question that cannot leak proves nothing about one that did not.
 The fix is to rephrase the question, never to loosen the detector.
@@ -587,8 +588,12 @@ The pipeline has three cacheable stages, each depending on the one before:
 | Stage | Cache key inputs |
 |---|---|
 | 1. Retrieval | `corpus_sha`, `labels_sha`, chunking config, embedding model id and revision, retrieval config, principal, query |
-| 2. Generation | stage 1 result, generation prompt hash, model id |
+| 2. Generation | rendered request (stage 1 result as the generator sees it, prompt included), generator config, corpus pins |
 | 3. Judgment | stage 2 result, reference answer, rubric hash, judge model id |
+
+Stage 2 keys on the rendered request rather than the stage-1 digest so that
+principals whose filtered top-k is identical share one generation: the prompt
+is principal-blind, so they send identical bytes.
 
 Staged keys mean most changes invalidate only part of the run:
 

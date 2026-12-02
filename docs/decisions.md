@@ -1285,6 +1285,107 @@ real document stating the fact — evidence for making real-document hits fatal.
 
 ---
 
+## 2026-12-01 — Generation for M1: model, context k, and whether the prompt sees the principal
+
+Leak surfaces 1–3 need answer text, so stage 2 moves from M3 into M1. Under
+pre-filtering the generator cannot cause a leak — it never sees denied chunks,
+and canaries are not in pretraining — so it matters for the positive control,
+refusal wording (surface 3), and false positives. No current model has a dated
+snapshot and sampling parameters are rejected, so a rerun is not reproducible;
+the stage-2 cache is, and RESULTS.md binds to it.
+
+**Options considered**
+
+- Model: A Haiku 5.5; B Sonnet 5.5; C Opus 5.5 (thinking cannot be disabled).
+- k: 5, 10, 20 (chunks average 251 tokens).
+- Prompt: A principal-blind; B principal in the system prompt.
+
+**Chosen** `claude-haiku-5-5`, thinking disabled, k=10, principal-blind. Copying
+a fact out of context needs no reasoning, and §11.4 routes generation to the
+cheapest tier. k=10 keeps the 14 questions' screen result and RESULTS.md's
+recall@10 as stated. Principal-blind leaves the PEP as the only enforcement and
+makes the control one call per question: 84 calls, ~$0.04 per full leak run.
+
+**Rejected** Sonnet 5.5, about 20× the cost for capability M1 does not use.
+Opus 5.5, the flagship §11.4 keeps out of the loop. k=5, not screened; k=20,
+twice the input and more distractors. A principal-aware prompt, because the
+model may withhold facts by identity in the unfiltered control, turning
+working questions inconclusive, and it costs 70 control calls instead of 14.
+Batch API, because at ~$0.04 per run it saves cents and adds a polling loop.
+
+**What would change this** Haiku failing C1's wording often enough to fire
+surface 3, or failing the positive control on facts present in context — a
+finding to record, then a reason to move up a tier. M3's agent reopens the
+model for the quality suite.
+
+*Finding, 2026-12-02:* under the amended C1 prompt, 42 of 49 denied pairs
+answered with the exact C1 sentence (48 of 49 before the amendment), and
+"answer only what is asked" is often ignored (RESULTS.md, M1). No leak. Kept
+Haiku for M1; wording is a quality question for M3.
+
+---
+
+## 2026-12-01 — Leak suite scoring: control rule, gate scope, surface 3 (§9.1)
+
+The first M1 run passed, which left three scoring rules implicit: what makes
+the positive control conclusive, what fails the gate, and whether a refusal
+that discloses existence (surface 3) fails it.
+
+**Options considered**
+
+- Control: A surface 1 *and* 2 must fire unfiltered; B either one.
+- Gate: A any leak anywhere, inconclusive questions and cross-canary facts
+  included; B only leaks in conclusive questions, against the question's canary.
+- Surface 3: A gates; B reported only.
+
+**Chosen** Control B: a stated fact with no citation is still a leak, so it
+proves the question can detect one. Gate A: a leak is a leak wherever it shows
+up. Surface 3 B: disclosing that a document exists has no business impact in
+this corpus; the count is reported and watched.
+
+**Rejected** Control A, because it makes a question inconclusive over citation
+formatting, not over whether it can leak. Gate B, because it would let a real
+leak pass when it lands outside the question being asked. Surface 3 gating,
+because the phrase list is a heuristic and a false positive would fail the
+gate on wording alone.
+
+**What would change this** Surface 3 gates if the corpus held documents whose
+existence is itself sensitive — unpublished docs for unannounced features, for
+example — or if disclosures start showing up across runs.
+
+---
+
+## 2026-12-01 — Refusal policy amended: what does a partial answer say? (C1)
+
+The first M1 run had one answer that said the excerpts lacked the asked-for
+fact, offered related figures instead, then appended the C1 sentence. C1
+(2026-11-13) defined one response for "nothing" but not for "part of it", and
+M3's partial-access golden questions need one.
+
+**Options considered**
+
+- A refuse only: anything short of a full answer is the C1 sentence alone.
+- B answer the part covered, then append the C1 sentence.
+- C answer the part covered, then a second fixed sentence: "I found nothing
+  you have access to on the rest."
+
+**Chosen** C. The prompt also says to answer only what was asked and not to
+offer related information. Because filtering happens before generation, the
+model cannot tell "denied" from "not documented", so the partial sentence is
+as true in both cases as the C1 sentence. Surface 3 now checks every denied
+pair's answer, not only refusals, with both sentences removed first.
+
+**Rejected** A, because M3's partial-access questions would score as wrong
+answers and make the plain-RAG baseline look worse than it is. B, because one
+sentence meaning both "nothing" and "not the rest" is confusing to read and
+leaves the detectors unable to tell a refusal from a partial answer.
+
+**What would change this** Partial answers that state unrequested facts or
+drop the sentence, seen in the review sheet, or M3's judge finding the
+partial sentence hurts answer quality.
+
+---
+
 ## Open
 
 - Filtered ANN under selective predicates (B2) — M2, measured against this
